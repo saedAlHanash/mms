@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:mms/core/widgets/ds/ds_gallery_page.dart';
 import 'package:mms/core/widgets/mc/mc_preview_page.dart';
 import 'package:mms/features/annual_report/bloc/annual_report_cubit/annual_report_cubit.dart';
 import 'package:mms/features/annual_report/ui/pages/annual_report_page.dart';
@@ -109,6 +110,7 @@ class RouteName {
 
   /// Debug only: every MeetCore widget (design plan D0).
   static const mcPreview = '/mc-preview';
+  static const dsGallery = '/ds-gallery';
 }
 
 /// Query parameter keys used by the routes.
@@ -187,6 +189,7 @@ final goRouter = GoRouter(
       (_, state) => DonePage(kind: state.extra is DoneKind ? state.extra! as DoneKind : DoneKind.passwordChanged),
     ),
     if (kDebugMode) _route(RouteName.mcPreview, (_, _) => const McPreviewPage()),
+    if (kDebugMode) _route(RouteName.dsGallery, (_, _) => const DsGalleryPage()),
     //endregion
 
     //region home & settings

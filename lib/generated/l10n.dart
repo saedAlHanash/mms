@@ -1,6 +1,7 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+
 import 'intl/messages_all.dart';
 
 // **************************************************************************
@@ -12242,6 +12243,476 @@ class S {
     return Intl.message(
       'Secure Sign-In',
       name: 'auSecureSignIn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `More options`
+  String get moreOptions {
+    return Intl.message(
+      'More options',
+      name: 'moreOptions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Appearance`
+  String get appearance {
+    return Intl.message('Appearance', name: 'appearance', desc: '', args: []);
+  }
+
+  /// `Light`
+  String get themeLight {
+    return Intl.message('Light', name: 'themeLight', desc: '', args: []);
+  }
+
+  /// `Dark`
+  String get themeDark {
+    return Intl.message('Dark', name: 'themeDark', desc: '', args: []);
+  }
+
+  /// `System`
+  String get themeSystem {
+    return Intl.message('System', name: 'themeSystem', desc: '', args: []);
+  }
+
+  /// `Loading`
+  String get loading {
+    return Intl.message('Loading', name: 'loading', desc: '', args: []);
+  }
+
+  /// `Widget gallery`
+  String get dsGalleryTitle {
+    return Intl.message(
+      'Widget gallery',
+      name: 'dsGalleryTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Buttons`
+  String get dsGalButtons {
+    return Intl.message('Buttons', name: 'dsGalButtons', desc: '', args: []);
+  }
+
+  /// `Inputs`
+  String get dsGalInputs {
+    return Intl.message('Inputs', name: 'dsGalInputs', desc: '', args: []);
+  }
+
+  /// `Lists`
+  String get dsGalLists {
+    return Intl.message('Lists', name: 'dsGalLists', desc: '', args: []);
+  }
+
+  /// `Status`
+  String get dsGalStatus {
+    return Intl.message('Status', name: 'dsGalStatus', desc: '', args: []);
+  }
+
+  /// `Calendar`
+  String get dsGalCalendar {
+    return Intl.message('Calendar', name: 'dsGalCalendar', desc: '', args: []);
+  }
+
+  /// `Feedback`
+  String get dsGalFeedback {
+    return Intl.message('Feedback', name: 'dsGalFeedback', desc: '', args: []);
+  }
+
+  /// `Open sheet`
+  String get dsGalOpenSheet {
+    return Intl.message(
+      'Open sheet',
+      name: 'dsGalOpenSheet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Show toast`
+  String get dsGalShowToast {
+    return Intl.message(
+      'Show toast',
+      name: 'dsGalShowToast',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Check in`
+  String get dsSampleCheckIn {
+    return Intl.message(
+      'Check in',
+      name: 'dsSampleCheckIn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Join online`
+  String get dsSampleJoin {
+    return Intl.message(
+      'Join online',
+      name: 'dsSampleJoin',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Next meeting`
+  String get dsSampleNextMeeting {
+    return Intl.message(
+      'Next meeting',
+      name: 'dsSampleNextMeeting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fourth Quarterly Meeting`
+  String get dsSampleMeeting {
+    return Intl.message(
+      'Fourth Quarterly Meeting',
+      name: 'dsSampleMeeting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Audit Committee · Board Room, 3rd Floor`
+  String get dsSampleMeetingSub {
+    return Intl.message(
+      'Audit Committee · Board Room, 3rd Floor',
+      name: 'dsSampleMeetingSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Starts in 25 min`
+  String get dsSampleStartsIn {
+    return Intl.message(
+      'Starts in 25 min',
+      name: 'dsSampleStartsIn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Live · 38 min`
+  String get dsSampleLiveFor {
+    return Intl.message(
+      'Live · 38 min',
+      name: 'dsSampleLiveFor',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Work email`
+  String get dsSampleWorkEmail {
+    return Intl.message(
+      'Work email',
+      name: 'dsSampleWorkEmail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your password`
+  String get dsSamplePassword {
+    return Intl.message(
+      'Your password',
+      name: 'dsSamplePassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Show password`
+  String get dsSampleShowPassword {
+    return Intl.message(
+      'Show password',
+      name: 'dsSampleShowPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Wrong email or password. 2 tries left before the account locks for 15 minutes.`
+  String get dsSampleSignInError {
+    return Intl.message(
+      'Wrong email or password. 2 tries left before the account locks for 15 minutes.',
+      name: 'dsSampleSignInError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Needs you · 3`
+  String get dsSampleNeedsYou {
+    return Intl.message(
+      'Needs you · 3',
+      name: 'dsSampleNeedsYou',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `See all`
+  String get dsSampleSeeAll {
+    return Intl.message('See all', name: 'dsSampleSeeAll', desc: '', args: []);
+  }
+
+  /// `2 votes are open`
+  String get dsSampleVotesOpen {
+    return Intl.message(
+      '2 votes are open',
+      name: 'dsSampleVotesOpen',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fourth Quarterly Meeting · closes 12:00`
+  String get dsSampleVotesOpenSub {
+    return Intl.message(
+      'Fourth Quarterly Meeting · closes 12:00',
+      name: 'dsSampleVotesOpenSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Approve the 2027 budget`
+  String get dsSampleBudget {
+    return Intl.message(
+      'Approve the 2027 budget',
+      name: 'dsSampleBudget',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `By circulation · closes in 2 days`
+  String get dsSampleBudgetSub {
+    return Intl.message(
+      'By circulation · closes in 2 days',
+      name: 'dsSampleBudgetSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Lina Hassan`
+  String get dsSampleName {
+    return Intl.message(
+      'Lina Hassan',
+      name: 'dsSampleName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Head of Risk`
+  String get dsSampleJob {
+    return Intl.message(
+      'Head of Risk',
+      name: 'dsSampleJob',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Push notifications`
+  String get dsSamplePush {
+    return Intl.message(
+      'Push notifications',
+      name: 'dsSamplePush',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Dates show in both Gregorian and Hijri in either language.`
+  String get dsSampleLangNote {
+    return Intl.message(
+      'Dates show in both Gregorian and Hijri in either language.',
+      name: 'dsSampleLangNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `For`
+  String get dsSampleFor {
+    return Intl.message('For', name: 'dsSampleFor', desc: '', args: []);
+  }
+
+  /// `Against`
+  String get dsSampleAgainst {
+    return Intl.message('Against', name: 'dsSampleAgainst', desc: '', args: []);
+  }
+
+  /// `Abstain`
+  String get dsSampleAbstain {
+    return Intl.message('Abstain', name: 'dsSampleAbstain', desc: '', args: []);
+  }
+
+  /// `Submit vote`
+  String get dsSampleSubmitVote {
+    return Intl.message(
+      'Submit vote',
+      name: 'dsSampleSubmitVote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open`
+  String get dsSampleOpen {
+    return Intl.message('Open', name: 'dsSampleOpen', desc: '', args: []);
+  }
+
+  /// `Secret`
+  String get dsSampleSecret {
+    return Intl.message('Secret', name: 'dsSampleSecret', desc: '', args: []);
+  }
+
+  /// `Overdue`
+  String get dsSampleOverdue {
+    return Intl.message('Overdue', name: 'dsSampleOverdue', desc: '', args: []);
+  }
+
+  /// `Passed`
+  String get dsSamplePassed {
+    return Intl.message('Passed', name: 'dsSamplePassed', desc: '', args: []);
+  }
+
+  /// `All caught up`
+  String get dsSampleCaughtTitle {
+    return Intl.message(
+      'All caught up',
+      name: 'dsSampleCaughtTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No votes, minutes or tasks are waiting for you.`
+  String get dsSampleCaughtSub {
+    return Intl.message(
+      'No votes, minutes or tasks are waiting for you.',
+      name: 'dsSampleCaughtSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Refresh`
+  String get dsSampleRefresh {
+    return Intl.message('Refresh', name: 'dsSampleRefresh', desc: '', args: []);
+  }
+
+  /// `Profile saved`
+  String get dsSampleSaved {
+    return Intl.message(
+      'Profile saved',
+      name: 'dsSampleSaved',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `now`
+  String get dsSampleNow {
+    return Intl.message('now', name: 'dsSampleNow', desc: '', args: []);
+  }
+
+  /// `Your vote is needed`
+  String get dsSamplePushTitle {
+    return Intl.message(
+      'Your vote is needed',
+      name: 'dsSamplePushTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Approve the updated delegation of authority matrix.`
+  String get dsSamplePushBody {
+    return Intl.message(
+      'Approve the updated delegation of authority matrix.',
+      name: 'dsSamplePushBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Log out of MeetCore?`
+  String get dsSampleLogoutTitle {
+    return Intl.message(
+      'Log out of MeetCore?',
+      name: 'dsSampleLogoutTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You’ll need your email and password to sign in again.`
+  String get dsSampleLogoutBody {
+    return Intl.message(
+      'You’ll need your email and password to sign in again.',
+      name: 'dsSampleLogoutBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Log out`
+  String get dsSampleLogout {
+    return Intl.message('Log out', name: 'dsSampleLogout', desc: '', args: []);
+  }
+
+  /// `Cancel`
+  String get dsSampleCancel {
+    return Intl.message('Cancel', name: 'dsSampleCancel', desc: '', args: []);
+  }
+
+  /// `Verification code`
+  String get dsSampleCode {
+    return Intl.message(
+      'Verification code',
+      name: 'dsSampleCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Send to`
+  String get dsSampleSendTo {
+    return Intl.message('Send to', name: 'dsSampleSendTo', desc: '', args: []);
+  }
+
+  /// `Board of Directors`
+  String get dsSampleBoard {
+    return Intl.message(
+      'Board of Directors',
+      name: 'dsSampleBoard',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add a short note`
+  String get dsSampleNote {
+    return Intl.message(
+      'Add a short note',
+      name: 'dsSampleNote',
       desc: '',
       args: [],
     );

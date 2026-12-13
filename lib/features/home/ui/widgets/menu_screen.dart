@@ -531,7 +531,7 @@ class _Footer extends StatelessWidget {
         ),
         const SizedBox(height: 6),
         GestureDetector(
-          onLongPress: kDebugMode ? () => context.pushNamed(RouteName.mcPreview) : null,
+          onLongPress: kDebugMode ? () => context.pushNamed(RouteName.dsGallery) : null,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
             decoration: BoxDecoration(color: c.sub, borderRadius: BorderRadius.circular(99)),

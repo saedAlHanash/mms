@@ -470,6 +470,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "alreadyHaveAnAccount": MessageLookupByLibrary.simpleMessage(
       "Already Have An Account?",
     ),
+    "appearance": MessageLookupByLibrary.simpleMessage("Appearance"),
     "apply": MessageLookupByLibrary.simpleMessage("Apply"),
     "apply_filters": MessageLookupByLibrary.simpleMessage("Apply filters"),
     "approvalNeedsHalf": MessageLookupByLibrary.simpleMessage(
@@ -1089,6 +1090,91 @@ class MessageLookup extends MessageLookupByLibrary {
     "draftHiddenFromMembers": MessageLookupByLibrary.simpleMessage(
       "Members can\'t see this yet.",
     ),
+    "dsGalButtons": MessageLookupByLibrary.simpleMessage("Buttons"),
+    "dsGalCalendar": MessageLookupByLibrary.simpleMessage("Calendar"),
+    "dsGalFeedback": MessageLookupByLibrary.simpleMessage("Feedback"),
+    "dsGalInputs": MessageLookupByLibrary.simpleMessage("Inputs"),
+    "dsGalLists": MessageLookupByLibrary.simpleMessage("Lists"),
+    "dsGalOpenSheet": MessageLookupByLibrary.simpleMessage("Open sheet"),
+    "dsGalShowToast": MessageLookupByLibrary.simpleMessage("Show toast"),
+    "dsGalStatus": MessageLookupByLibrary.simpleMessage("Status"),
+    "dsGalleryTitle": MessageLookupByLibrary.simpleMessage("Widget gallery"),
+    "dsSampleAbstain": MessageLookupByLibrary.simpleMessage("Abstain"),
+    "dsSampleAgainst": MessageLookupByLibrary.simpleMessage("Against"),
+    "dsSampleBoard": MessageLookupByLibrary.simpleMessage("Board of Directors"),
+    "dsSampleBudget": MessageLookupByLibrary.simpleMessage(
+      "Approve the 2027 budget",
+    ),
+    "dsSampleBudgetSub": MessageLookupByLibrary.simpleMessage(
+      "By circulation · closes in 2 days",
+    ),
+    "dsSampleCancel": MessageLookupByLibrary.simpleMessage("Cancel"),
+    "dsSampleCaughtSub": MessageLookupByLibrary.simpleMessage(
+      "No votes, minutes or tasks are waiting for you.",
+    ),
+    "dsSampleCaughtTitle": MessageLookupByLibrary.simpleMessage(
+      "All caught up",
+    ),
+    "dsSampleCheckIn": MessageLookupByLibrary.simpleMessage("Check in"),
+    "dsSampleCode": MessageLookupByLibrary.simpleMessage("Verification code"),
+    "dsSampleFor": MessageLookupByLibrary.simpleMessage("For"),
+    "dsSampleJob": MessageLookupByLibrary.simpleMessage("Head of Risk"),
+    "dsSampleJoin": MessageLookupByLibrary.simpleMessage("Join online"),
+    "dsSampleLangNote": MessageLookupByLibrary.simpleMessage(
+      "Dates show in both Gregorian and Hijri in either language.",
+    ),
+    "dsSampleLiveFor": MessageLookupByLibrary.simpleMessage("Live · 38 min"),
+    "dsSampleLogout": MessageLookupByLibrary.simpleMessage("Log out"),
+    "dsSampleLogoutBody": MessageLookupByLibrary.simpleMessage(
+      "You’ll need your email and password to sign in again.",
+    ),
+    "dsSampleLogoutTitle": MessageLookupByLibrary.simpleMessage(
+      "Log out of MeetCore?",
+    ),
+    "dsSampleMeeting": MessageLookupByLibrary.simpleMessage(
+      "Fourth Quarterly Meeting",
+    ),
+    "dsSampleMeetingSub": MessageLookupByLibrary.simpleMessage(
+      "Audit Committee · Board Room, 3rd Floor",
+    ),
+    "dsSampleName": MessageLookupByLibrary.simpleMessage("Lina Hassan"),
+    "dsSampleNeedsYou": MessageLookupByLibrary.simpleMessage("Needs you · 3"),
+    "dsSampleNextMeeting": MessageLookupByLibrary.simpleMessage("Next meeting"),
+    "dsSampleNote": MessageLookupByLibrary.simpleMessage("Add a short note"),
+    "dsSampleNow": MessageLookupByLibrary.simpleMessage("now"),
+    "dsSampleOpen": MessageLookupByLibrary.simpleMessage("Open"),
+    "dsSampleOverdue": MessageLookupByLibrary.simpleMessage("Overdue"),
+    "dsSamplePassed": MessageLookupByLibrary.simpleMessage("Passed"),
+    "dsSamplePassword": MessageLookupByLibrary.simpleMessage("Your password"),
+    "dsSamplePush": MessageLookupByLibrary.simpleMessage("Push notifications"),
+    "dsSamplePushBody": MessageLookupByLibrary.simpleMessage(
+      "Approve the updated delegation of authority matrix.",
+    ),
+    "dsSamplePushTitle": MessageLookupByLibrary.simpleMessage(
+      "Your vote is needed",
+    ),
+    "dsSampleRefresh": MessageLookupByLibrary.simpleMessage("Refresh"),
+    "dsSampleSaved": MessageLookupByLibrary.simpleMessage("Profile saved"),
+    "dsSampleSecret": MessageLookupByLibrary.simpleMessage("Secret"),
+    "dsSampleSeeAll": MessageLookupByLibrary.simpleMessage("See all"),
+    "dsSampleSendTo": MessageLookupByLibrary.simpleMessage("Send to"),
+    "dsSampleShowPassword": MessageLookupByLibrary.simpleMessage(
+      "Show password",
+    ),
+    "dsSampleSignInError": MessageLookupByLibrary.simpleMessage(
+      "Wrong email or password. 2 tries left before the account locks for 15 minutes.",
+    ),
+    "dsSampleStartsIn": MessageLookupByLibrary.simpleMessage(
+      "Starts in 25 min",
+    ),
+    "dsSampleSubmitVote": MessageLookupByLibrary.simpleMessage("Submit vote"),
+    "dsSampleVotesOpen": MessageLookupByLibrary.simpleMessage(
+      "2 votes are open",
+    ),
+    "dsSampleVotesOpenSub": MessageLookupByLibrary.simpleMessage(
+      "Fourth Quarterly Meeting · closes 12:00",
+    ),
+    "dsSampleWorkEmail": MessageLookupByLibrary.simpleMessage("Work email"),
     "dueDate": MessageLookupByLibrary.simpleMessage("Due date"),
     "dueOn": m46,
     "ePayment": MessageLookupByLibrary.simpleMessage("E-Payment"),
@@ -1585,6 +1671,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "liveYourPlace": m73,
     "liveYourTurn": MessageLookupByLibrary.simpleMessage("You have the floor"),
+    "loading": MessageLookupByLibrary.simpleMessage("Loading"),
     "location": MessageLookupByLibrary.simpleMessage("Location"),
     "login": MessageLookupByLibrary.simpleMessage("Login"),
     "loginSubtitle": MessageLookupByLibrary.simpleMessage(
@@ -1781,6 +1868,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Your rejection was sent",
     ),
     "minutesUnderReview": MessageLookupByLibrary.simpleMessage("Under review"),
+    "moreOptions": MessageLookupByLibrary.simpleMessage("More options"),
     "mtAbsent": MessageLookupByLibrary.simpleMessage("Absent"),
     "mtAgenda": MessageLookupByLibrary.simpleMessage("Agenda"),
     "mtAskExcused": MessageLookupByLibrary.simpleMessage("Ask to be excused"),
@@ -2613,6 +2701,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "termsAndConditions": MessageLookupByLibrary.simpleMessage(
       "Terms And Conditions",
     ),
+    "themeDark": MessageLookupByLibrary.simpleMessage("Dark"),
+    "themeLight": MessageLookupByLibrary.simpleMessage("Light"),
+    "themeSystem": MessageLookupByLibrary.simpleMessage("System"),
     "toCommittee": m154,
     "toLabel": MessageLookupByLibrary.simpleMessage("To"),
     "today": MessageLookupByLibrary.simpleMessage("Today"),

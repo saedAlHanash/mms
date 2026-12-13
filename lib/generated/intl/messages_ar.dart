@@ -468,6 +468,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "alreadyHaveAnAccount": MessageLookupByLibrary.simpleMessage(
       "هل لديك حساب بالفعل؟",
     ),
+    "appearance": MessageLookupByLibrary.simpleMessage("المظهر"),
     "apply": MessageLookupByLibrary.simpleMessage("تطبيق"),
     "apply_filters": MessageLookupByLibrary.simpleMessage("تطبيق الفلاتر"),
     "approvalNeedsHalf": MessageLookupByLibrary.simpleMessage(
@@ -1067,6 +1068,95 @@ class MessageLookup extends MessageLookupByLibrary {
     "draftHiddenFromMembers": MessageLookupByLibrary.simpleMessage(
       "لا يراه الأعضاء بعد.",
     ),
+    "dsGalButtons": MessageLookupByLibrary.simpleMessage("الأزرار"),
+    "dsGalCalendar": MessageLookupByLibrary.simpleMessage("التقويم"),
+    "dsGalFeedback": MessageLookupByLibrary.simpleMessage("الرسائل والحالات"),
+    "dsGalInputs": MessageLookupByLibrary.simpleMessage("الحقول"),
+    "dsGalLists": MessageLookupByLibrary.simpleMessage("القوائم"),
+    "dsGalOpenSheet": MessageLookupByLibrary.simpleMessage(
+      "فتح النافذة السفلية",
+    ),
+    "dsGalShowToast": MessageLookupByLibrary.simpleMessage("إظهار تنبيه"),
+    "dsGalStatus": MessageLookupByLibrary.simpleMessage("الحالات"),
+    "dsGalleryTitle": MessageLookupByLibrary.simpleMessage("معرض المكونات"),
+    "dsSampleAbstain": MessageLookupByLibrary.simpleMessage("ممتنع"),
+    "dsSampleAgainst": MessageLookupByLibrary.simpleMessage("غير موافق"),
+    "dsSampleBoard": MessageLookupByLibrary.simpleMessage("مجلس الإدارة"),
+    "dsSampleBudget": MessageLookupByLibrary.simpleMessage(
+      "اعتماد موازنة 2027",
+    ),
+    "dsSampleBudgetSub": MessageLookupByLibrary.simpleMessage(
+      "قرار بالتمرير · يغلق بعد يومين",
+    ),
+    "dsSampleCancel": MessageLookupByLibrary.simpleMessage("إلغاء"),
+    "dsSampleCaughtSub": MessageLookupByLibrary.simpleMessage(
+      "لا تصويت ولا محاضر ولا مهام بانتظار إجرائك.",
+    ),
+    "dsSampleCaughtTitle": MessageLookupByLibrary.simpleMessage(
+      "لا شيء بانتظارك",
+    ),
+    "dsSampleCheckIn": MessageLookupByLibrary.simpleMessage("تسجيل الحضور"),
+    "dsSampleCode": MessageLookupByLibrary.simpleMessage("رمز التحقق"),
+    "dsSampleFor": MessageLookupByLibrary.simpleMessage("موافق"),
+    "dsSampleJob": MessageLookupByLibrary.simpleMessage("رئيسة المخاطر"),
+    "dsSampleJoin": MessageLookupByLibrary.simpleMessage("انضمام عن بعد"),
+    "dsSampleLangNote": MessageLookupByLibrary.simpleMessage(
+      "تظهر التواريخ بالميلادي والهجري في اللغتين.",
+    ),
+    "dsSampleLiveFor": MessageLookupByLibrary.simpleMessage("مباشر · 38 دقيقة"),
+    "dsSampleLogout": MessageLookupByLibrary.simpleMessage("تسجيل الخروج"),
+    "dsSampleLogoutBody": MessageLookupByLibrary.simpleMessage(
+      "ستحتاج بريدك وكلمة المرور للدخول مجدداً.",
+    ),
+    "dsSampleLogoutTitle": MessageLookupByLibrary.simpleMessage(
+      "هل تريد تسجيل الخروج؟",
+    ),
+    "dsSampleMeeting": MessageLookupByLibrary.simpleMessage(
+      "الاجتماع الربعي الرابع",
+    ),
+    "dsSampleMeetingSub": MessageLookupByLibrary.simpleMessage(
+      "لجنة التدقيق · قاعة الاجتماعات، الطابق 3",
+    ),
+    "dsSampleName": MessageLookupByLibrary.simpleMessage("لينا حسن"),
+    "dsSampleNeedsYou": MessageLookupByLibrary.simpleMessage("بانتظارك · 3"),
+    "dsSampleNextMeeting": MessageLookupByLibrary.simpleMessage(
+      "الاجتماع القادم",
+    ),
+    "dsSampleNote": MessageLookupByLibrary.simpleMessage("أضف ملاحظة قصيرة"),
+    "dsSampleNow": MessageLookupByLibrary.simpleMessage("الآن"),
+    "dsSampleOpen": MessageLookupByLibrary.simpleMessage("علني"),
+    "dsSampleOverdue": MessageLookupByLibrary.simpleMessage("متأخرة"),
+    "dsSamplePassed": MessageLookupByLibrary.simpleMessage("أُقرّ"),
+    "dsSamplePassword": MessageLookupByLibrary.simpleMessage("كلمة المرور"),
+    "dsSamplePush": MessageLookupByLibrary.simpleMessage("إشعارات الهاتف"),
+    "dsSamplePushBody": MessageLookupByLibrary.simpleMessage(
+      "اعتماد مصفوفة الصلاحيات المحدّثة.",
+    ),
+    "dsSamplePushTitle": MessageLookupByLibrary.simpleMessage("مطلوب صوتك"),
+    "dsSampleRefresh": MessageLookupByLibrary.simpleMessage("تحديث"),
+    "dsSampleSaved": MessageLookupByLibrary.simpleMessage(
+      "تم حفظ الملف الشخصي",
+    ),
+    "dsSampleSecret": MessageLookupByLibrary.simpleMessage("سري"),
+    "dsSampleSeeAll": MessageLookupByLibrary.simpleMessage("عرض الكل"),
+    "dsSampleSendTo": MessageLookupByLibrary.simpleMessage("إرسال إلى"),
+    "dsSampleShowPassword": MessageLookupByLibrary.simpleMessage(
+      "إظهار كلمة المرور",
+    ),
+    "dsSampleSignInError": MessageLookupByLibrary.simpleMessage(
+      "البريد أو كلمة المرور غير صحيحة. بقيت محاولتان قبل قفل الحساب 15 دقيقة.",
+    ),
+    "dsSampleStartsIn": MessageLookupByLibrary.simpleMessage(
+      "يبدأ بعد 25 دقيقة",
+    ),
+    "dsSampleSubmitVote": MessageLookupByLibrary.simpleMessage("إرسال الصوت"),
+    "dsSampleVotesOpen": MessageLookupByLibrary.simpleMessage(
+      "تصويتان مفتوحان",
+    ),
+    "dsSampleVotesOpenSub": MessageLookupByLibrary.simpleMessage(
+      "الاجتماع الربعي الرابع · يغلق 12:00",
+    ),
+    "dsSampleWorkEmail": MessageLookupByLibrary.simpleMessage("بريد العمل"),
     "dueDate": MessageLookupByLibrary.simpleMessage("تاريخ الاستحقاق"),
     "dueOn": m46,
     "ePayment": MessageLookupByLibrary.simpleMessage("دفع إلكتروني"),
@@ -1529,6 +1619,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "liveYourPlace": m73,
     "liveYourTurn": MessageLookupByLibrary.simpleMessage("الكلمة لك الآن"),
+    "loading": MessageLookupByLibrary.simpleMessage("جارٍ التحميل"),
     "location": MessageLookupByLibrary.simpleMessage("الموقع"),
     "login": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
     "loginSubtitle": MessageLookupByLibrary.simpleMessage(
@@ -1723,6 +1814,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "تم إرسال الرفض",
     ),
     "minutesUnderReview": MessageLookupByLibrary.simpleMessage("قيد المراجعة"),
+    "moreOptions": MessageLookupByLibrary.simpleMessage("خيارات أخرى"),
     "mtAbsent": MessageLookupByLibrary.simpleMessage("غائب"),
     "mtAgenda": MessageLookupByLibrary.simpleMessage("الجدول"),
     "mtAskExcused": MessageLookupByLibrary.simpleMessage("اطلب اعتذارًا"),
@@ -2479,6 +2571,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "termsAndConditions": MessageLookupByLibrary.simpleMessage(
       "الشروط والأحكام",
     ),
+    "themeDark": MessageLookupByLibrary.simpleMessage("داكن"),
+    "themeLight": MessageLookupByLibrary.simpleMessage("فاتح"),
+    "themeSystem": MessageLookupByLibrary.simpleMessage("حسب النظام"),
     "toCommittee": m154,
     "toLabel": MessageLookupByLibrary.simpleMessage("إلى"),
     "today": MessageLookupByLibrary.simpleMessage("اليوم"),
