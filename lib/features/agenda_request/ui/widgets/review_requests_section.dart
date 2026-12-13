@@ -1,11 +1,11 @@
 import 'package:drawable_text/drawable_text.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_multi_type/image_multi_type.dart';
 import 'package:mms/core/extensions/extensions.dart';
 import 'package:mms/core/helper/launcher_helper.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:mms/core/strings/enum_manager.dart';
 import 'package:mms/core/util/snack_bar_message.dart';
 import 'package:mms/core/widgets/icon_tile.dart';
@@ -55,13 +55,13 @@ class ReviewRequestsSection extends StatelessWidget {
                             text: S.of(context).reviewProposals,
                             size: 15.0.sp,
                             fontWeight: .w700,
-                            color: AppColorManager.neutral900,
+                            color: context.mc.ink,
                           ),
                           2.0.verticalSpace,
                           DrawableText(
                             text: S.of(context).reviewProposalsHint,
                             size: 13.0.sp,
-                            color: AppColorManager.neutral500,
+                            color: context.mc.muted,
                           ),
                         ],
                       ),
@@ -74,9 +74,9 @@ class ReviewRequestsSection extends StatelessWidget {
                   ],
                 ),
                 for (final item in list) ...[
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.symmetric(vertical: 12),
-                    child: Divider(height: 1, color: AppColorManager.neutral100),
+                    child: Divider(height: 1, color: context.mc.sub),
                   ),
                   _ReviewItem(item: item, meeting: meeting, busy: state.busyId == item.id),
                 ],
@@ -113,7 +113,7 @@ class _ReviewItem extends StatelessWidget {
                 text: item.title,
                 size: 14.0.sp,
                 fontWeight: .w700,
-                color: AppColorManager.neutral900,
+                color: context.mc.ink,
                 maxLines: 3,
               ),
             ),
@@ -127,11 +127,11 @@ class _ReviewItem extends StatelessWidget {
               ? item.proposerName
               : '${item.proposerName} · ${item.created!.formatDate}',
           size: 12.0.sp,
-          color: AppColorManager.neutral500,
+          color: context.mc.muted,
         ),
         if (item.note.isNotEmpty) ...[
           6.0.verticalSpace,
-          DrawableText(text: item.note, size: 13.0.sp, color: AppColorManager.neutral700, maxLines: 4),
+          DrawableText(text: item.note, size: 13.0.sp, color: context.mc.ink2, maxLines: 4),
         ],
         if (item.mediaSavedPath.isNotEmpty) ...[
           6.0.verticalSpace,
@@ -145,7 +145,7 @@ class _ReviewItem extends StatelessWidget {
                 url: Icons.attach_file_rounded,
                 width: 16.0.r,
                 height: 16.0.r,
-                color: AppColorManager.primary500,
+                color: context.mc.p,
               ),
               onTap: () => LauncherHelper.openPage(item.mediaSavedPath),
             ),
@@ -156,7 +156,7 @@ class _ReviewItem extends StatelessWidget {
           DrawableText(
             text: '${s.rejectionReason}: ${item.reason}',
             size: 13.0.sp,
-            color: AppColorManager.dangerText,
+            color: context.mc.bad,
           ),
         ],
         if (pending) ...[
@@ -244,16 +244,16 @@ class _AgendaPicker extends StatelessWidget {
             text: S.of(context).acceptProposalTitle,
             size: 17.0.sp,
             fontWeight: .w700,
-            color: AppColorManager.neutral900,
+            color: context.mc.ink,
           ),
           4.0.verticalSpace,
-          DrawableText(text: S.of(context).acceptProposalHint, size: 13.0.sp, color: AppColorManager.neutral500),
+          DrawableText(text: S.of(context).acceptProposalHint, size: 13.0.sp, color: context.mc.muted),
           12.0.verticalSpace,
           Flexible(
             child: ListView.separated(
               shrinkWrap: true,
               itemCount: items.length,
-              separatorBuilder: (_, _) => const Divider(height: 1, color: AppColorManager.neutral100),
+              separatorBuilder: (_, _) => Divider(height: 1, color: context.mc.sub),
               itemBuilder: (context, i) {
                 final agenda = items[i];
                 final same = agenda.title.trim() == proposal.title.trim();
@@ -274,7 +274,7 @@ class _AgendaPicker extends StatelessWidget {
                               text: agenda.title,
                               size: 14.0.sp,
                               fontWeight: same ? .w700 : .w500,
-                              color: AppColorManager.neutral900,
+                              color: context.mc.ink,
                               maxLines: 2,
                             ),
                           ),
@@ -283,7 +283,7 @@ class _AgendaPicker extends StatelessWidget {
                               url: Icons.auto_awesome_outlined,
                               width: 18.0.r,
                               height: 18.0.r,
-                              color: AppColorManager.primary500,
+                              color: context.mc.p,
                             ),
                         ],
                       ),

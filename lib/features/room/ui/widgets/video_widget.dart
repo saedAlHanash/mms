@@ -1,15 +1,16 @@
 import 'package:drawable_text/drawable_text.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mms/core/extensions/extensions.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 
 import 'package:mms/features/room/ui/widgets/users/dynamic_user.dart';
 
 import 'package:mms/generated/l10n.dart';
 import 'package:mms/features/room/bloc/room_cubit/room_cubit.dart';
 import 'package:mms/features/room/ui/widgets/no_video.dart';
+import 'package:mms/core/widgets/mc/mc_logo.dart';
 
 class VideoCallWidget extends StatefulWidget {
   const VideoCallWidget({super.key});
@@ -28,7 +29,7 @@ class _VideoCallWidgetState extends State<VideoCallWidget> {
           return Container(
             padding: EdgeInsets.all(16.0.r),
             decoration: BoxDecoration(
-              color: AppColorManager.warningSoft,
+              color: context.mc.warnSoft,
               borderRadius: BorderRadius.circular(12.0.r),
             ),
             child: Row(
@@ -36,7 +37,7 @@ class _VideoCallWidgetState extends State<VideoCallWidget> {
                 SizedBox(
                   width: 28.0.r,
                   height: 28.0.r,
-                  child: const CircularProgressIndicator(strokeWidth: 3, color: AppColorManager.warningText),
+                  child: McLogoLoader(size: 28, color: context.mc.warn),
                 ),
                 14.0.horizontalSpace,
                 Expanded(
@@ -48,12 +49,12 @@ class _VideoCallWidgetState extends State<VideoCallWidget> {
                         text: S.of(context).connectionSuspendedTitle,
                         size: 15.0.sp,
                         fontWeight: .w700,
-                        color: AppColorManager.warningText,
+                        color: context.mc.warn,
                       ),
                       DrawableText(
                         text: S.of(context).yourConnectionHasBeenSuspendedByTheAdminButYou,
                         size: 13.0.sp,
-                        color: AppColorManager.neutral700,
+                        color: context.mc.ink2,
                         matchParent: true,
                       ),
                     ],
@@ -69,7 +70,7 @@ class _VideoCallWidgetState extends State<VideoCallWidget> {
         return ClipRRect(
           borderRadius: BorderRadius.circular(12.0.r),
           child: Container(
-            color: AppColorManager.neutral900,
+            color: context.mc.ink,
             child: Stack(
               children: [
                 const Center(child: VideoRemoteWidget()),
@@ -80,7 +81,7 @@ class _VideoCallWidgetState extends State<VideoCallWidget> {
                     end: 0,
                     bottom: 0,
                     child: Container(
-                      color: AppColorManager.black.withValues(alpha: 0.5),
+                      color: context.mc.ink.withValues(alpha: 0.5),
                       padding: EdgeInsets.symmetric(horizontal: 12.0.w, vertical: 6.0.h),
                       child: Row(
                         children: [
@@ -88,7 +89,7 @@ class _VideoCallWidgetState extends State<VideoCallWidget> {
                             child: DrawableText(
                               text: selected.displayName,
                               size: 13.0.sp,
-                              color: AppColorManager.neutral0,
+                              color: Colors.white,
                               maxLines: 1,
                             ),
                           ),
@@ -119,9 +120,9 @@ class _VideoCallWidgetState extends State<VideoCallWidget> {
                             height: 48.0.r,
                             clipBehavior: Clip.antiAlias,
                             decoration: BoxDecoration(
-                              color: AppColorManager.neutral700,
+                              color: context.mc.ink2,
                               borderRadius: BorderRadius.circular(8.0.r),
-                              border: Border.all(color: AppColorManager.neutral0.withValues(alpha: 0.25)),
+                              border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
                             ),
                             child: DynamicUser(participant: participant),
                           ),

@@ -1,9 +1,9 @@
 import 'package:drawable_text/drawable_text.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mms/core/extensions/extensions.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:mms/core/strings/enum_manager.dart';
 import 'package:mms/core/util/snack_bar_message.dart';
 import 'package:mms/core/widgets/icon_tile.dart';
@@ -64,13 +64,13 @@ class AbsenceRequestsSection extends StatelessWidget {
                             text: S.of(context).absenceRequests,
                             size: 15.0.sp,
                             fontWeight: .w700,
-                            color: AppColorManager.neutral900,
+                            color: context.mc.ink,
                           ),
                           2.0.verticalSpace,
                           DrawableText(
                             text: S.of(context).absenceRequestsHint,
                             size: 13.0.sp,
-                            color: AppColorManager.neutral500,
+                            color: context.mc.muted,
                           ),
                         ],
                       ),
@@ -80,9 +80,9 @@ class AbsenceRequestsSection extends StatelessWidget {
                   ],
                 ),
                 for (final item in list) ...[
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.symmetric(vertical: 12),
-                    child: Divider(height: 1, color: AppColorManager.neutral100),
+                    child: Divider(height: 1, color: context.mc.sub),
                   ),
                   _AbsenceItem(item: item, status: statusOf(item), busy: state.busyId == item.id),
                 ],
@@ -140,11 +140,11 @@ class _AbsenceItem extends StatelessWidget {
                     text: item.name,
                     size: 14.0.sp,
                     fontWeight: .w700,
-                    color: AppColorManager.neutral900,
+                    color: context.mc.ink,
                     maxLines: 2,
                   ),
                   if (item.date != null)
-                    DrawableText(text: item.date!.formatDate, size: 12.0.sp, color: AppColorManager.neutral500),
+                    DrawableText(text: item.date!.formatDate, size: 12.0.sp, color: context.mc.muted),
                 ],
               ),
             ),
@@ -154,7 +154,7 @@ class _AbsenceItem extends StatelessWidget {
         ),
         if (item.reason.isNotEmpty) ...[
           8.0.verticalSpace,
-          DrawableText(text: item.reason, size: 13.0.sp, color: AppColorManager.neutral700, maxLines: 5),
+          DrawableText(text: item.reason, size: 13.0.sp, color: context.mc.ink2, maxLines: 5),
         ],
         if (status == AbsenceStatus.pending) ...[
           10.0.verticalSpace,

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_multi_type/image_multi_type.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 
 enum IconTileTone { primary, neutral, danger }
 
@@ -24,9 +24,9 @@ class IconTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (background, foreground) = switch (tone) {
-      .primary => (AppColorManager.primary50, AppColorManager.primary500),
-      .neutral => (AppColorManager.neutral50, AppColorManager.neutral500),
-      .danger => (AppColorManager.dangerSoft, AppColorManager.danger),
+      .primary => (context.mc.pSoft, context.mc.p),
+      .neutral => (context.mc.bg, context.mc.muted),
+      .danger => (context.mc.badSoft, context.mc.bad),
     };
 
     final glyph = (iconSize ?? size / 2).r;

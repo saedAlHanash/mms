@@ -1,11 +1,11 @@
 import 'package:go_router/go_router.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:drawable_text/drawable_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_multi_type/image_multi_type.dart';
 import 'package:mms/core/app/app_provider.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:mms/core/widgets/initials_avatar.dart';
 import 'package:mms/core/widgets/small_widgets.dart';
 import 'package:mms/features/auth/bloc/get_me_cubit/get_me_cubit.dart';
@@ -29,10 +29,10 @@ class HiWidget extends StatelessWidget {
               // 48 avatar with a 2px white gap and a 2px primary ring.
               Container(
                 padding: EdgeInsets.all(2.0.r),
-                decoration: const BoxDecoration(shape: BoxShape.circle, color: AppColorManager.primary500),
+                decoration: BoxDecoration(shape: BoxShape.circle, color: context.mc.p),
                 child: Container(
                   padding: EdgeInsets.all(2.0.r),
-                  decoration: const BoxDecoration(shape: BoxShape.circle, color: AppColorManager.neutral0),
+                  decoration: BoxDecoration(shape: BoxShape.circle, color: context.mc.surf),
                   child: AppAvatar(url: party.personalPhoto, name: party.name, size: 48),
                 ),
               ),
@@ -45,13 +45,13 @@ class HiWidget extends StatelessWidget {
                     DrawableText(
                       text: S.of(context).welcomeBack,
                       size: 14.0.sp,
-                      color: AppColorManager.neutral500,
+                      color: context.mc.muted,
                     ),
                     DrawableText(
                       text: party.name,
                       size: 20.0.sp,
                       fontWeight: .w700,
-                      color: AppColorManager.neutral900,
+                      color: context.mc.ink,
                       maxLines: 1,
                     ),
                   ],
@@ -74,14 +74,14 @@ class HiWidget extends StatelessWidget {
                             height: 44.0.r,
                             alignment: .center,
                             decoration: BoxDecoration(
-                              color: AppColorManager.neutral50,
+                              color: context.mc.bg,
                               borderRadius: BorderRadius.circular(12.0.r),
                             ),
                             child: ImageMultiType(
                               url: Icons.notifications_none_rounded,
                               width: 22.0.r,
                               height: 22.0.r,
-                              color: AppColorManager.neutral700,
+                              color: context.mc.ink2,
                             ),
                           ),
                           if (unread > 0)

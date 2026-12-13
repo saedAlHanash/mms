@@ -1,9 +1,9 @@
 import 'dart:async';
+import 'package:mms/core/theme/mc_colors.dart';
 
 import 'package:drawable_text/drawable_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 
 /// A clock that ticks locally between live-state refreshes.
 ///
@@ -18,7 +18,7 @@ class LiveClock extends StatefulWidget {
     required this.running,
     this.countUp = false,
     this.size = 28,
-    this.color = AppColorManager.neutral900,
+    this.color,
   });
 
   final int seconds;
@@ -26,7 +26,7 @@ class LiveClock extends StatefulWidget {
   final bool running;
   final bool countUp;
   final double size;
-  final Color color;
+  final Color? color;
 
   @override
   State<LiveClock> createState() => _LiveClockState();
@@ -76,7 +76,7 @@ class _LiveClockState extends State<LiveClock> {
         text: format(value),
         size: widget.size.sp,
         fontWeight: .w700,
-        color: value < 0 ? AppColorManager.danger : widget.color,
+        color: value < 0 ? context.mc.bad : (widget.color ?? context.mc.ink),
       ),
     );
   }

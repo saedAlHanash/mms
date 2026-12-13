@@ -1,9 +1,9 @@
 import 'dart:async';
+import 'package:mms/core/theme/mc_colors.dart';
 
 import 'package:drawable_text/drawable_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:mms/core/util/my_style.dart';
 import 'package:mms/core/widgets/icon_tile.dart';
 
@@ -138,9 +138,9 @@ class _InAppBannerState extends State<_InAppBanner> with SingleTickerProviderSta
                 child: Container(
                   padding: EdgeInsets.all(12.0.r),
                   decoration: BoxDecoration(
-                    color: AppColorManager.neutral0,
+                    color: context.mc.surf,
                     borderRadius: BorderRadius.circular(16.0.r),
-                    border: Border.all(color: AppColorManager.neutral100),
+                    border: Border.all(color: context.mc.sub),
                     boxShadow: MyStyle.elevation2,
                   ),
                   child: Row(
@@ -156,14 +156,14 @@ class _InAppBannerState extends State<_InAppBanner> with SingleTickerProviderSta
                               text: widget.title,
                               size: 15.0.sp,
                               fontWeight: .w700,
-                              color: AppColorManager.neutral900,
+                              color: context.mc.ink,
                               maxLines: 1,
                             ),
                             if (body != null && body.isNotEmpty)
                               DrawableText(
                                 text: body,
                                 size: 13.0.sp,
-                                color: AppColorManager.neutral700,
+                                color: context.mc.ink2,
                                 maxLines: 2,
                               ),
                           ],

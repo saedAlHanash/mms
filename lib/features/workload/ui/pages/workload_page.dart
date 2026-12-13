@@ -1,263 +1,253 @@
+import 'dart:math' as math;
+
 import 'package:drawable_text/drawable_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:image_multi_type/image_multi_type.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 import 'package:m_cubit/m_cubit.dart';
-import 'package:mms/core/extensions/extensions.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:mms/core/strings/enum_manager.dart';
-import 'package:mms/core/widgets/app_bar/app_bar_widget.dart';
-import 'package:mms/core/widgets/empty_state_widget.dart';
-import 'package:mms/core/widgets/initials_avatar.dart';
-import 'package:mms/core/widgets/membership_badge.dart';
+import 'package:mms/core/widgets/mc/mc.dart';
 import 'package:mms/core/widgets/refresh_widget/refresh_widget.dart';
-import 'package:mms/core/widgets/small_widgets.dart';
-import 'package:mms/core/widgets/status_chip.dart';
+import 'package:mms/features/committees/ui/widgets/committee_kit.dart';
+import 'package:mms/features/committees/ui/widgets/report_kit.dart';
 import 'package:mms/features/workload/bloc/workload_cubit/workload_cubit.dart';
 import 'package:mms/features/workload/data/response/workload_response.dart';
 import 'package:mms/generated/l10n.dart';
 import 'package:mms/router/go_router.dart';
 
-/// A committee's workload: totals, then each member's open / overdue / due-soon tasks.
-/// A plain member sees only their own row.
-class WorkloadPage extends StatelessWidget {
-  const WorkloadPage({super.key});
+/// A committee's workload (S10): totals, then the members from the busiest,
+/// each with a bar of overdue / due this week / the rest and a red edge
+/// when something is overdue; a member's tasks open in a sheet. A plain
+/// member sees their own figures and tasks.
+class WorkloadPage extends StatefulWidget {
+  const WorkloadPage({super.key, this.committeeName = ''});
+
+  final String committeeName;
+
+  @override
+  State<WorkloadPage> createState() => _WorkloadPageState();
+}
+
+class _WorkloadPageState extends State<WorkloadPage> {
+  /// Whose tasks were asked for on the "mine" view.
+  String _asked = '';
+
+  void _askMine(Workload data) {
+    if (!data.onlyMine) return;
+    final id = data.members.first.partyId;
+    if (_asked == id) return;
+    _asked = id;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) context.read<WorkloadCubit>().getTasks(id);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
+    final c = context.mc;
+    final s = S.of(context);
     final cubit = context.read<WorkloadCubit>();
 
     return Scaffold(
-      appBar: AppBarWidget(titleText: S.of(context).workload),
+      backgroundColor: c.bg,
       body: BlocBuilder<WorkloadCubit, WorkloadInitial>(
-        buildWhen: (p, c) => p.result != c.result || p.statuses != c.statuses,
         builder: (context, state) {
           final data = state.result;
-          final Widget body;
+          final mine = data.onlyMine;
+          _askMine(data);
 
+          final Widget content;
           if (state.loading && data.isEmpty) {
-            body = ListView(
-              padding: EdgeInsets.all(20.0.r),
-              children: [
-                const SkeletonBox(height: 84, radius: 14),
-                16.0.verticalSpace,
-                for (var i = 0; i < 4; i++) ...[const SkeletonBox(height: 92, radius: 14), 12.0.verticalSpace],
-              ],
+            content = const ReportSkeleton();
+          } else if (state.statuses == CubitStatuses.error && data.isEmpty) {
+            content = McEmpty(
+              icon: Symbols.cloud_off_rounded,
+              tone: McTone.bad,
+              title: s.workloadUnavailable,
+              text: s.crNfS,
+              actionText: s.retry,
+              onAction: cubit.getData,
             );
           } else if (data.members.isEmpty) {
-            body = ListView(
-              padding: EdgeInsets.only(top: 80.0.h),
-              children: [
-                EmptyStateWidget.large(
-                  icon: Icons.assignment_outlined,
-                  title: state.statuses == CubitStatuses.error ? S.of(context).workloadUnavailable : S.of(context).noWorkload,
-                  description: state.statuses == CubitStatuses.error ? state.error : S.of(context).noWorkloadDescription,
-                ),
-              ],
+            content = McEmpty(
+              icon: Symbols.assignment_ind_rounded,
+              tone: McTone.p,
+              title: s.noWorkload,
+              text: s.noWorkloadDescription,
             );
+          } else if (mine) {
+            content = _Mine(row: data.members.first, state: state);
           } else {
-            body = ListView(
-              padding: EdgeInsets.fromLTRB(20.0.w, 16.0.h, 20.0.w, 32.0.h),
+            final maxOpen = data.members.fold<int>(1, (m, e) => math.max(m, e.open));
+            content = Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (!data.onlyMine) ...[
-                  _Totals(data: data),
-                  20.0.verticalSpace,
-                  SectionHeader(title: S.of(context).members, trailing: S.of(context).membersCount(data.members.length)),
-                  10.0.verticalSpace,
-                ],
-                for (final row in data.members) ...[
-                  _RowCard(row: row, onTap: () => _TasksSheet.show(context, cubit: cubit, row: row)),
-                  12.0.verticalSpace,
-                ],
+                McCounterRow(
+                  children: [
+                    McCounterCard(
+                      icon: Symbols.assignment_rounded,
+                      value: data.openTasks,
+                      label: s.workloadOpen,
+                      tone: McTone.p,
+                    ),
+                    McCounterCard(
+                      icon: Symbols.assignment_late_rounded,
+                      value: data.overdueTasks,
+                      label: s.workloadOverdue,
+                      tone: McTone.bad,
+                      delay: const Duration(milliseconds: 80),
+                    ),
+                    McCounterCard(
+                      icon: Symbols.person_off_rounded,
+                      value: data.unassigned,
+                      label: s.workloadUnassigned,
+                      tone: McTone.muted,
+                      delay: const Duration(milliseconds: 160),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 18),
+                CommitteeSectionHeader(
+                  icon: Symbols.groups_rounded,
+                  title: s.members,
+                  count: data.members.length,
+                ),
+                const SizedBox(height: 10),
+                McCardGrid(
+                  children: [
+                    for (final (i, row) in data.members.indexed)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: McRise(
+                          step: math.min(i + 2, 8),
+                          child: _MemberCard(row: row, maxOpen: maxOpen, onTap: () => _showTasks(context, cubit, row)),
+                        ),
+                      ),
+                  ],
+                ),
               ],
             );
           }
 
-          return RefreshWidget(isLoading: state.loading, onRefresh: cubit.getData, child: body);
+          final facts = <(IconData?, String)>[
+            if (mine)
+              (Symbols.person_rounded, s.rpYourTasks)
+            else if (data.members.isEmpty)
+              (Symbols.assignment_ind_rounded, s.rpPerMember)
+            else ...[
+              (Symbols.groups_rounded, s.membersCount(data.members.length)),
+              (Symbols.assignment_rounded, s.rpOpenTasksN(data.openTasks)),
+            ],
+          ];
+
+          return RefreshWidget(
+            isLoading: state.loading,
+            onRefresh: () {
+              _asked = '';
+              return cubit.getData();
+            },
+            child: CustomScrollView(
+              slivers: [
+                SliverToBoxAdapter(
+                  child: ReportBand(
+                    title: s.workload,
+                    icon: Symbols.assignment_ind_rounded,
+                    name: widget.committeeName,
+                    facts: facts,
+                  ),
+                ),
+                SliverPadding(
+                  padding: EdgeInsets.fromLTRB(
+                    McLayout.gutter(context, max: 1040),
+                    16,
+                    McLayout.gutter(context, max: 1040),
+                    MediaQuery.paddingOf(context).bottom + 28,
+                  ),
+                  sliver: SliverToBoxAdapter(child: content),
+                ),
+              ],
+            ),
+          );
         },
       ),
     );
   }
-}
 
-class _Totals extends StatelessWidget {
-  const _Totals({required this.data});
-
-  final Workload data;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(vertical: 14.0.h),
-      decoration: BoxDecoration(
-        color: AppColorManager.neutral0,
-        borderRadius: BorderRadius.circular(14.0.r),
-        border: Border.all(color: AppColorManager.neutral100),
-      ),
-      child: Row(
-        children: [
-          _Figure(value: data.openTasks, label: S.of(context).workloadOpen, color: AppColorManager.neutral900),
-          _Figure(value: data.overdueTasks, label: S.of(context).workloadOverdue, color: AppColorManager.dangerText),
-          _Figure(value: data.unassigned, label: S.of(context).workloadUnassigned, color: AppColorManager.neutral500),
-        ],
-      ),
+  Future<void> _showTasks(BuildContext context, WorkloadCubit cubit, WorkloadRow row) {
+    final s = S.of(context);
+    cubit.getTasks(row.partyId);
+    return showMcSheet<void>(
+      context,
+      title: row.isMe ? s.myTasks : s.tasksOf(row.name),
+      subtitle: s.rpTasksSub(row.open, row.overdue, row.dueSoon),
+      icon: Symbols.assignment_ind_rounded,
+      tone: row.overdue > 0 ? McTone.bad : McTone.p,
+      child: BlocProvider.value(value: cubit, child: const _TaskList(inSheet: true)),
     );
   }
 }
 
-class _Figure extends StatelessWidget {
-  const _Figure({required this.value, required this.label, required this.color});
+// --------------------------------------------------------------- member --
 
-  final int value;
-  final String label;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Expanded(
-      child: Column(
-        children: [
-          DrawableText(text: '$value', size: 22.0.sp, fontWeight: .w700, color: value == 0 ? AppColorManager.neutral500 : color),
-          2.0.verticalSpace,
-          DrawableText(text: label, size: 12.0.sp, color: AppColorManager.neutral500, textAlign: .center),
-        ],
-      ),
-    );
-  }
-}
-
-class _RowCard extends StatelessWidget {
-  const _RowCard({required this.row, required this.onTap});
+/// One member (`.wr10`): avatar, name, role, the bar and four figures.
+class _MemberCard extends StatelessWidget {
+  const _MemberCard({required this.row, required this.maxOpen, required this.onTap});
 
   final WorkloadRow row;
+  final int maxOpen;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
+    final c = context.mc;
     final s = S.of(context);
-    final radius = BorderRadius.circular(14.0.r);
+    final late = row.overdue > 0;
+    final rest = math.max(0, row.open - row.overdue - row.dueSoon);
 
-    return Material(
-      color: AppColorManager.neutral0,
-      borderRadius: radius,
-      child: InkWell(
-        borderRadius: radius,
-        onTap: onTap,
-        child: Ink(
-          padding: EdgeInsets.all(14.0.r),
-          decoration: BoxDecoration(
-            borderRadius: radius,
-            border: Border.all(color: row.overdue > 0 ? AppColorManager.dangerSoft : AppColorManager.neutral100),
-          ),
-          child: Column(
-            crossAxisAlignment: .stretch,
+    return McCard(
+      onTap: onTap,
+      edge: late ? c.bad : null,
+      padding: const EdgeInsets.all(14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
             children: [
-              Row(
-                children: [
-                  InitialsAvatar(name: row.name, size: 40),
-                  10.0.horizontalSpace,
-                  Expanded(
-                    child: DrawableText(
-                      text: row.isMe ? '${row.name} (${s.you})' : row.name,
-                      size: 15.0.sp,
-                      fontWeight: .w700,
-                      color: AppColorManager.neutral900,
-                      maxLines: 1,
-                    ),
-                  ),
-                  MembershipBadge(type: row.membershipType),
-                ],
+              CommitteeAvatar(name: row.name, tone: committeeTone(row.membershipType), size: 42),
+              const SizedBox(width: 10),
+              Expanded(
+                child: DrawableText(
+                  text: row.isMe ? '${row.name} (${s.you})' : row.name,
+                  size: 14.5,
+                  fontWeight: FontWeight.w700,
+                  color: c.ink,
+                  maxLines: 1,
+                ),
               ),
-              12.0.verticalSpace,
-              Wrap(
-                spacing: 6.0.w,
-                runSpacing: 6.0.h,
-                children: [
-                  _Count(label: s.workloadOpenCount(row.open), tone: _Tone.neutral),
-                  if (row.overdue > 0) _Count(label: s.workloadOverdueCount(row.overdue), tone: _Tone.danger),
-                  if (row.dueSoon > 0) _Count(label: s.workloadDueSoonCount(row.dueSoon), tone: _Tone.warning),
-                  _Count(label: s.workloadDoneCount(row.completedThisYear), tone: _Tone.success),
-                ],
-              ),
+              RoleChip(row.membershipType),
+              const SizedBox(width: 4),
+              McIcon(Symbols.chevron_right_rounded, size: 20, color: c.faint, mirror: true),
             ],
           ),
-        ),
-      ),
-    );
-  }
-}
-
-enum _Tone { neutral, danger, warning, success }
-
-class _Count extends StatelessWidget {
-  const _Count({required this.label, required this.tone});
-
-  final String label;
-  final _Tone tone;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = switch (tone) {
-      _Tone.neutral => const StatusColors(dot: AppColorManager.neutral500, bg: AppColorManager.neutral50, fg: AppColorManager.neutral700),
-      _Tone.danger => const StatusColors(dot: AppColorManager.danger, bg: AppColorManager.dangerSoft, fg: AppColorManager.dangerText),
-      _Tone.warning => const StatusColors(dot: AppColorManager.warning, bg: AppColorManager.warningSoft, fg: AppColorManager.warningText),
-      _Tone.success => const StatusColors(dot: AppColorManager.success, bg: AppColorManager.successSoft, fg: AppColorManager.successText),
-    };
-    return StatusChip(colors: colors, label: label);
-  }
-}
-
-/// One member's tasks; tapping one opens its meeting.
-class _TasksSheet extends StatelessWidget {
-  const _TasksSheet({required this.row});
-
-  final WorkloadRow row;
-
-  static Future<void> show(BuildContext context, {required WorkloadCubit cubit, required WorkloadRow row}) {
-    cubit.getTasks(row.partyId);
-    return AppBottomSheet.show(context, child: BlocProvider.value(value: cubit, child: _TasksSheet(row: row)));
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.75),
-      child: Column(
-        mainAxisSize: .min,
-        crossAxisAlignment: .stretch,
-        children: [
-          DrawableText(
-            text: row.isMe ? S.of(context).myTasks : S.of(context).tasksOf(row.name),
-            size: 17.0.sp,
-            fontWeight: .w700,
-            color: AppColorManager.neutral900,
-          ),
-          12.0.verticalSpace,
-          Flexible(
-            child: BlocBuilder<WorkloadCubit, WorkloadInitial>(
-              builder: (context, state) {
-                if (state.tasksLoading) {
-                  return Column(
-                    mainAxisSize: .min,
-                    children: [for (var i = 0; i < 3; i++) ...[const SkeletonBox(height: 64, radius: 12), 8.0.verticalSpace]],
-                  );
-                }
-                if (state.tasks.isEmpty) {
-                  return EmptyStateWidget.inline(
-                    icon: Icons.task_alt_rounded,
-                    title: state.tasksError.isNotEmpty ? state.tasksError : S.of(context).noTasks,
-                  );
-                }
-                return ListView.separated(
-                  shrinkWrap: true,
-                  itemCount: state.tasks.length,
-                  separatorBuilder: (_, _) => 8.0.verticalSpace,
-                  itemBuilder: (context, i) => _TaskTile(task: state.tasks[i]),
-                );
-              },
-            ),
+          const SizedBox(height: 12),
+          _LoadBar(overdue: row.overdue, soon: row.dueSoon, rest: rest, max: maxOpen),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Expanded(
+                child: ReportFigure(value: row.open, label: s.workloadOpen, color: c.ink),
+              ),
+              Expanded(
+                child: ReportFigure(value: row.overdue, label: s.workloadOverdue, color: c.bad),
+              ),
+              Expanded(
+                child: ReportFigure(value: row.dueSoon, label: s.rpThisWeek, color: c.warn),
+              ),
+              Expanded(
+                child: ReportFigure(value: row.completedThisYear, label: s.rpDoneYear, color: c.ok),
+              ),
+            ],
           ),
         ],
       ),
@@ -265,72 +255,290 @@ class _TasksSheet extends StatelessWidget {
   }
 }
 
-class _TaskTile extends StatelessWidget {
-  const _TaskTile({required this.task});
+/// Overdue, due this week and the rest, against the busiest member (`.lb10`).
+class _LoadBar extends StatelessWidget {
+  const _LoadBar({required this.overdue, required this.soon, required this.rest, required this.max});
 
-  final WorkloadTask task;
+  final int overdue, soon, rest, max;
 
   @override
   Widget build(BuildContext context) {
-    final radius = BorderRadius.circular(12.0.r);
-    final canOpen = task.meetingId.isNotEmpty;
+    final c = context.mc;
+    final parts = [(overdue, c.bad), (soon, c.warn), (rest, c.pBright)].where((e) => e.$1 > 0).toList();
+    final used = overdue + soon + rest;
+    final still = MediaQuery.disableAnimationsOf(context);
 
-    return Material(
-      color: AppColorManager.neutral0,
-      borderRadius: radius,
-      child: InkWell(
-        borderRadius: radius,
-        onTap: canOpen
-            ? () {
-                Navigator.pop(context);
-                context.pushNamed(RouteName.meeting, queryParameters: {RouteParam.id: task.meetingId});
-              }
-            : null,
-        child: Ink(
-          padding: EdgeInsets.all(12.0.r),
-          decoration: BoxDecoration(
-            borderRadius: radius,
-            border: Border.all(color: task.overdue ? AppColorManager.dangerSoft : AppColorManager.neutral100),
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: .start,
-                  children: [
-                    DrawableText(
-                      text: task.code.isEmpty ? task.name : '${task.code} · ${task.name}',
-                      size: 14.0.sp,
-                      fontWeight: .w600,
-                      color: AppColorManager.neutral900,
-                      maxLines: 2,
+    return ExcludeSemantics(
+      child: Container(
+        height: 8,
+        decoration: BoxDecoration(color: c.sub, borderRadius: BorderRadius.circular(99)),
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(begin: still ? 1 : 0, end: 1),
+          duration: const Duration(milliseconds: 700),
+          curve: Curves.easeOutCubic,
+          builder: (context, t, _) => FractionallySizedBox(
+            alignment: AlignmentDirectional.centerStart,
+            widthFactor: (used / math.max(1, max)).clamp(0.0, 1.0) * t,
+            child: Row(
+              children: [
+                for (final (i, (n, color)) in parts.indexed) ...[
+                  if (i > 0) const SizedBox(width: 2),
+                  Expanded(
+                    flex: n,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(99)),
+                      child: const SizedBox.expand(),
                     ),
-                    if (task.dueDate case final due?) ...[
-                      4.0.verticalSpace,
-                      DrawableText(
-                        text: S.of(context).dueOn(due.formatDate),
-                        size: 12.0.sp,
-                        fontWeight: task.overdue ? .w700 : .w400,
-                        color: task.overdue ? AppColorManager.dangerText : AppColorManager.neutral500,
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-              8.0.horizontalSpace,
-              StatusChip(colors: task.status.colors, label: task.status.label),
-              if (canOpen) ...[
-                4.0.horizontalSpace,
-                ImageMultiType(
-                  url: Directionality.of(context) == .rtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
-                  width: 20.0.r,
-                  height: 20.0.r,
-                  color: AppColorManager.neutral500,
-                ),
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+// ----------------------------------------------------------------- mine --
+
+/// A member's own figures and tasks (`.me10`).
+class _Mine extends StatelessWidget {
+  const _Mine({required this.row, required this.state});
+
+  final WorkloadRow row;
+  final WorkloadInitial state;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.mc;
+    final s = S.of(context);
+    final figs = [
+      (Symbols.assignment_rounded, McTone.p, row.open, s.workloadOpen),
+      (Symbols.assignment_late_rounded, McTone.bad, row.overdue, s.workloadOverdue),
+      (Symbols.event_upcoming_rounded, McTone.warn, row.dueSoon, s.rpDueWeek),
+      (Symbols.task_alt_rounded, McTone.ok, row.completedThisYear, s.rpDoneYear),
+    ];
+
+    Widget tile((IconData, McTone, int, String) f) {
+      final (icon, tone, n, label) = f;
+      final (soft, strong) = c.tone(tone);
+      return Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(color: soft.withValues(alpha: .55), borderRadius: BorderRadius.circular(16)),
+        child: Row(
+          children: [
+            McTile(icon, tone: tone, size: McTileSize.sm),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  DrawableText(text: '$n', size: 20, fontWeight: FontWeight.w800, color: n == 0 ? c.faint : strong),
+                  DrawableText(text: label, size: 11, fontWeight: FontWeight.w600, color: c.muted, maxLines: 2),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        McRise(
+          step: 1,
+          child: McCard(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    CommitteeAvatar(name: row.name, tone: committeeTone(row.membershipType), size: 44),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          DrawableText(
+                            text: '${row.name} (${s.you})',
+                            size: 15,
+                            fontWeight: FontWeight.w700,
+                            color: c.ink,
+                            maxLines: 1,
+                          ),
+                          const SizedBox(height: 4),
+                          RoleChip(row.membershipType),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                Row(
+                  children: [
+                    Expanded(child: tile(figs[0])),
+                    const SizedBox(width: 8),
+                    Expanded(child: tile(figs[1])),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(child: tile(figs[2])),
+                    const SizedBox(width: 8),
+                    Expanded(child: tile(figs[3])),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 18),
+        CommitteeSectionHeader(
+          icon: Symbols.assignment_rounded,
+          title: s.myTasks,
+          count: state.tasksLoading ? null : state.tasks.length,
+        ),
+        const SizedBox(height: 10),
+        const _TaskList(),
+      ],
+    );
+  }
+}
+
+// ---------------------------------------------------------------- tasks --
+
+/// The tasks loaded into the cubit: overdue first, then by due date (`.tk10l`).
+class _TaskList extends StatelessWidget {
+  const _TaskList({this.inSheet = false});
+
+  final bool inSheet;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    return BlocBuilder<WorkloadCubit, WorkloadInitial>(
+      buildWhen: (p, n) => p.tasks != n.tasks || p.tasksLoading != n.tasksLoading || p.tasksError != n.tasksError,
+      builder: (context, state) {
+        if (state.tasksLoading) {
+          return const Column(
+            children: [
+              McSkel(height: 84, radius: 18),
+              SizedBox(height: 8),
+              McSkel(height: 84, radius: 18),
+            ],
+          );
+        }
+        if (state.tasks.isEmpty) {
+          return McEmpty(
+            icon: state.tasksError.isNotEmpty ? Symbols.cloud_off_rounded : Symbols.task_alt_rounded,
+            tone: state.tasksError.isNotEmpty ? McTone.bad : McTone.ok,
+            title: state.tasksError.isNotEmpty ? state.tasksError : s.rpNoTasksMember,
+          );
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final (i, task) in state.tasks.indexed)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: McRise(
+                  step: math.min(i + 1, 6),
+                  child: _TaskTile(task: task, inSheet: inSheet),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// A task (`.tk10`): its state tile, code and status, name and when it's due;
+/// opens its meeting.
+class _TaskTile extends StatelessWidget {
+  const _TaskTile({required this.task, required this.inSheet});
+
+  final WorkloadTask task;
+  final bool inSheet;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.mc;
+    final s = S.of(context);
+    final locale = Localizations.localeOf(context).toString();
+    final due = task.dueDate;
+    final soon = !task.overdue && due != null && due.difference(DateTime.now()).inDays < 7;
+    final (tone, icon, dueIcon) = task.overdue
+        ? (McTone.bad, Symbols.assignment_late_rounded, Symbols.event_busy_rounded)
+        : soon
+        ? (McTone.warn, Symbols.event_upcoming_rounded, Symbols.event_upcoming_rounded)
+        : (McTone.p, Symbols.assignment_rounded, Symbols.event_rounded);
+    final dueColor = task.overdue ? c.bad : (soon ? c.warn : c.muted);
+    final statusTone = switch (task.status) {
+      MeetingTaskStatus.onHold => McTone.warn,
+      MeetingTaskStatus.inProgress => McTone.p,
+      MeetingTaskStatus.cancelled => McTone.muted,
+      MeetingTaskStatus.completed => McTone.ok,
+    };
+    final canOpen = task.meetingId.isNotEmpty;
+
+    return McCard(
+      edge: task.overdue ? c.bad : null,
+      padding: const EdgeInsets.all(12),
+      onTap: canOpen
+          ? () {
+              if (inSheet) Navigator.of(context).pop();
+              context.pushNamed(RouteName.meeting, queryParameters: {RouteParam.id: task.meetingId});
+            }
+          : null,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          McTile(icon, tone: tone),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    if (task.code.isNotEmpty) ...[
+                      Directionality(
+                        textDirection: TextDirection.ltr,
+                        child: DrawableText(text: task.code, size: 11.5, fontWeight: FontWeight.w800, color: c.muted),
+                      ),
+                      const SizedBox(width: 6),
+                    ],
+                    McChip(task.status.label, tone: statusTone),
+                  ],
+                ),
+                const SizedBox(height: 5),
+                DrawableText(text: task.name, size: 13.5, fontWeight: FontWeight.w700, color: c.ink, maxLines: 3),
+                if (due != null) ...[
+                  const SizedBox(height: 5),
+                  DrawableText(
+                    text: task.overdue
+                        ? s.rpOverdueDue(DateFormat.yMMMd(locale).format(due))
+                        : s.dueOn(DateFormat.yMMMd(locale).format(due)),
+                    size: 12,
+                    fontWeight: FontWeight.w700,
+                    color: dueColor,
+                    drawablePadding: 5,
+                    drawableStart: McIcon(dueIcon, size: 15, color: dueColor),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          if (canOpen) ...[
+            const SizedBox(width: 4),
+            McIcon(Symbols.chevron_right_rounded, size: 20, color: c.faint, mirror: true),
+          ],
+        ],
       ),
     );
   }

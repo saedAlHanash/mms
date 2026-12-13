@@ -1,8 +1,8 @@
 import 'package:drawable_text/drawable_text.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_multi_type/image_multi_type.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:mms/generated/l10n.dart';
 
 /// Outlined text field with the label **above** the field (redesign).
@@ -111,7 +111,7 @@ class _MyTextFormOutLineWidgetState extends State<MyTextFormOutLineWidget> {
   Widget build(BuildContext context) {
     final hasError = _errorText != null && _errorText!.isNotEmpty;
     final focused = _hasFocus && _enabled;
-    final iconColor = focused ? AppColorManager.primary500 : AppColorManager.neutral500;
+    final iconColor = focused ? context.mc.p : context.mc.muted;
 
     Widget? prefix = widget.iconWidget;
     if (prefix == null && widget.icon != null) {
@@ -138,7 +138,7 @@ class _MyTextFormOutLineWidgetState extends State<MyTextFormOutLineWidget> {
           text: _obscure ? S.of(context).showPassword : S.of(context).hidePassword,
           size: 13.0.sp,
           fontWeight: .w600,
-          color: AppColorManager.primary600,
+          color: context.mc.pIco,
         ),
       );
     }
@@ -147,11 +147,11 @@ class _MyTextFormOutLineWidgetState extends State<MyTextFormOutLineWidget> {
       isDense: true,
       contentPadding: widget.innerPadding ?? EdgeInsets.symmetric(horizontal: 14.0.w, vertical: 13.0.h),
       filled: true,
-      fillColor: _enabled ? AppColorManager.neutral0 : AppColorManager.neutral25,
+      fillColor: _enabled ? context.mc.surf : context.mc.bg,
       hintText: widget.hint,
-      hintStyle: TextStyle(color: AppColorManager.neutral500, fontSize: 16.0.sp),
+      hintStyle: TextStyle(color: context.mc.muted, fontSize: 16.0.sp),
       helperText: (widget.helperText ?? '').isEmpty ? null : widget.helperText,
-      helperStyle: TextStyle(color: AppColorManager.neutral500, fontSize: 13.0.sp),
+      helperStyle: TextStyle(color: context.mc.muted, fontSize: 13.0.sp),
       // The message is drawn below the field (icon + text), so hide the default one.
       errorStyle: const TextStyle(fontSize: 0, height: 0),
       counter: const SizedBox(),
@@ -159,12 +159,12 @@ class _MyTextFormOutLineWidgetState extends State<MyTextFormOutLineWidget> {
       prefixIconConstraints: BoxConstraints(minWidth: 44.0.w, minHeight: 44.0.h),
       suffixIcon: suffix,
       suffixIconConstraints: BoxConstraints(minWidth: 44.0.w, minHeight: 44.0.h),
-      border: _border(AppColorManager.neutral200, 1),
-      enabledBorder: _border(AppColorManager.neutral200, 1),
-      focusedBorder: _border(_enabled ? AppColorManager.primary500 : AppColorManager.neutral200, _enabled ? 2 : 1),
-      errorBorder: _border(AppColorManager.danger, 1),
-      focusedErrorBorder: _border(AppColorManager.danger, 2),
-      disabledBorder: _border(AppColorManager.neutral100, 1),
+      border: _border(context.mc.line, 1),
+      enabledBorder: _border(context.mc.line, 1),
+      focusedBorder: _border(_enabled ? context.mc.p : context.mc.line, _enabled ? 2 : 1),
+      errorBorder: _border(context.mc.bad, 1),
+      focusedErrorBorder: _border(context.mc.bad, 2),
+      disabledBorder: _border(context.mc.sub, 1),
     );
 
     final field = TextFormField(
@@ -181,9 +181,9 @@ class _MyTextFormOutLineWidgetState extends State<MyTextFormOutLineWidget> {
       style: TextStyle(
         fontSize: 16.0.sp,
         height: 26 / 16,
-        color: _enabled ? AppColorManager.neutral900 : AppColorManager.neutral700,
+        color: _enabled ? context.mc.ink : context.mc.ink2,
       ),
-      cursorColor: AppColorManager.primary500,
+      cursorColor: context.mc.p,
       focusNode: _focusNode,
       textDirection: widget.textDirection,
       maxLength: widget.maxLength,
@@ -202,7 +202,7 @@ class _MyTextFormOutLineWidgetState extends State<MyTextFormOutLineWidget> {
               text: widget.label,
               size: 14.0.sp,
               fontWeight: .w600,
-              color: focused ? AppColorManager.primary700 : AppColorManager.neutral700,
+              color: focused ? context.mc.pIco : context.mc.ink2,
             ),
             6.0.verticalSpace,
           ],
@@ -212,7 +212,7 @@ class _MyTextFormOutLineWidgetState extends State<MyTextFormOutLineWidget> {
               borderRadius: BorderRadius.circular(8.0.r),
               boxShadow: [
                 if (focused && !hasError)
-                  BoxShadow(color: AppColorManager.primary100, spreadRadius: 4.0.r),
+                  BoxShadow(color: context.mc.pSoft2, spreadRadius: 4.0.r),
               ],
             ),
             child: field,
@@ -222,14 +222,14 @@ class _MyTextFormOutLineWidgetState extends State<MyTextFormOutLineWidget> {
             DrawableText(
               text: _errorText!,
               size: 13.0.sp,
-              color: AppColorManager.dangerText,
+              color: context.mc.bad,
               matchParent: true,
               drawablePadding: 6.0.w,
               drawableStart: ImageMultiType(
                 url: Icons.error_outline,
                 width: 16.0.r,
                 height: 16.0.r,
-                color: AppColorManager.dangerText,
+                color: context.mc.bad,
               ),
             ),
           ],

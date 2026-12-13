@@ -7322,6 +7322,4930 @@ class S {
       args: [],
     );
   }
+
+  /// `Committees, Meetings and Decisions in One Place`
+  String get authTagline {
+    return Intl.message(
+      'Committees, Meetings and Decisions in One Place',
+      name: 'authTagline',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Version {version}`
+  String authVersion(Object version) {
+    return Intl.message(
+      'Version $version',
+      name: 'authVersion',
+      desc: '',
+      args: [version],
+    );
+  }
+
+  /// `Change Language`
+  String get authChangeLanguage {
+    return Intl.message(
+      'Change Language',
+      name: 'authChangeLanguage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `العربية`
+  String get authOtherLanguage {
+    return Intl.message(
+      'العربية',
+      name: 'authOtherLanguage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Welcome Back`
+  String get authWelcome {
+    return Intl.message(
+      'Welcome Back',
+      name: 'authWelcome',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your committees, meetings and votes, ready when you are.`
+  String get authWelcomeSub {
+    return Intl.message(
+      'Your committees, meetings and votes, ready when you are.',
+      name: 'authWelcomeSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Secure`
+  String get authSecure {
+    return Intl.message('Secure', name: 'authSecure', desc: '', args: []);
+  }
+
+  /// `Secure sign-in by CoreTech-MENA`
+  String get authSecureLine {
+    return Intl.message(
+      'Secure sign-in by CoreTech-MENA',
+      name: 'authSecureLine',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sign In`
+  String get authSignIn {
+    return Intl.message('Sign In', name: 'authSignIn', desc: '', args: []);
+  }
+
+  /// `Enter your account details to continue.`
+  String get authSignInSub {
+    return Intl.message(
+      'Enter your account details to continue.',
+      name: 'authSignInSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Couldn’t sign you in`
+  String get authErrTitle {
+    return Intl.message(
+      'Couldn’t sign you in',
+      name: 'authErrTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The username or password is wrong.`
+  String get authErrBody {
+    return Intl.message(
+      'The username or password is wrong.',
+      name: 'authErrBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Show password`
+  String get authShowPassword {
+    return Intl.message(
+      'Show password',
+      name: 'authShowPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hide password`
+  String get authHidePassword {
+    return Intl.message(
+      'Hide password',
+      name: 'authHidePassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Passwords are case sensitive.`
+  String get authPassHint {
+    return Intl.message(
+      'Passwords are case sensitive.',
+      name: 'authPassHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The number registered to your account.`
+  String get authPhoneHint {
+    return Intl.message(
+      'The number registered to your account.',
+      name: 'authPhoneHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Change`
+  String get authChange {
+    return Intl.message('Change', name: 'authChange', desc: '', args: []);
+  }
+
+  /// `Six-Digit Code`
+  String get authCodeLabel {
+    return Intl.message(
+      'Six-Digit Code',
+      name: 'authCodeLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No Code Yet?`
+  String get authNoCode {
+    return Intl.message('No Code Yet?', name: 'authNoCode', desc: '', args: []);
+  }
+
+  /// `Resend in`
+  String get authResendIn {
+    return Intl.message('Resend in', name: 'authResendIn', desc: '', args: []);
+  }
+
+  /// `Paste`
+  String get authPaste {
+    return Intl.message('Paste', name: 'authPaste', desc: '', args: []);
+  }
+
+  /// `New Password`
+  String get authNewPass {
+    return Intl.message(
+      'New Password',
+      name: 'authNewPass',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirm New Password`
+  String get authConfirmPass {
+    return Intl.message(
+      'Confirm New Password',
+      name: 'authConfirmPass',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Passwords match`
+  String get authMatch {
+    return Intl.message(
+      'Passwords match',
+      name: 'authMatch',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Password Strength`
+  String get authStrength {
+    return Intl.message(
+      'Password Strength',
+      name: 'authStrength',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Weak`
+  String get authWeak {
+    return Intl.message('Weak', name: 'authWeak', desc: '', args: []);
+  }
+
+  /// `Fair`
+  String get authFair {
+    return Intl.message('Fair', name: 'authFair', desc: '', args: []);
+  }
+
+  /// `Almost There`
+  String get authAlmost {
+    return Intl.message('Almost There', name: 'authAlmost', desc: '', args: []);
+  }
+
+  /// `Strong`
+  String get authStrong {
+    return Intl.message('Strong', name: 'authStrong', desc: '', args: []);
+  }
+
+  /// `8+ Characters`
+  String get authRule8 {
+    return Intl.message('8+ Characters', name: 'authRule8', desc: '', args: []);
+  }
+
+  /// `Uppercase A–Z`
+  String get authRuleUpper {
+    return Intl.message(
+      'Uppercase A–Z',
+      name: 'authRuleUpper',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Lowercase a–z`
+  String get authRuleLower {
+    return Intl.message(
+      'Lowercase a–z',
+      name: 'authRuleLower',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `A Number 0–9`
+  String get authRuleDigit {
+    return Intl.message(
+      'A Number 0–9',
+      name: 'authRuleDigit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `A Symbol ! @ #`
+  String get authRuleSymbol {
+    return Intl.message(
+      'A Symbol ! @ #',
+      name: 'authRuleSymbol',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `How It Works`
+  String get authHowTitle {
+    return Intl.message(
+      'How It Works',
+      name: 'authHowTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter your phone number`
+  String get authHow1 {
+    return Intl.message(
+      'Enter your phone number',
+      name: 'authHow1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The one registered to your account`
+  String get authHow1Sub {
+    return Intl.message(
+      'The one registered to your account',
+      name: 'authHow1Sub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Type the code we text you`
+  String get authHow2 {
+    return Intl.message(
+      'Type the code we text you',
+      name: 'authHow2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Six digits, sent by text message`
+  String get authHow2Sub {
+    return Intl.message(
+      'Six digits, sent by text message',
+      name: 'authHow2Sub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose a new password`
+  String get authHow3 {
+    return Intl.message(
+      'Choose a new password',
+      name: 'authHow3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Then sign in with it`
+  String get authHow3Sub {
+    return Intl.message(
+      'Then sign in with it',
+      name: 'authHow3Sub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Check that the number above is yours.`
+  String get authTip1 {
+    return Intl.message(
+      'Check that the number above is yours.',
+      name: 'authTip1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The message can take up to a minute.`
+  String get authTip2 {
+    return Intl.message(
+      'The message can take up to a minute.',
+      name: 'authTip2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Still nothing? Ask your secretary to update your number.`
+  String get authTip3 {
+    return Intl.message(
+      'Still nothing? Ask your secretary to update your number.',
+      name: 'authTip3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Phone`
+  String get authStepPhone {
+    return Intl.message('Phone', name: 'authStepPhone', desc: '', args: []);
+  }
+
+  /// `Code`
+  String get authStepCode {
+    return Intl.message('Code', name: 'authStepCode', desc: '', args: []);
+  }
+
+  /// `Password`
+  String get authStepPassword {
+    return Intl.message(
+      'Password',
+      name: 'authStepPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Step {n} of 3`
+  String authStepOf(Object n) {
+    return Intl.message(
+      'Step $n of 3',
+      name: 'authStepOf',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `Forgot Password`
+  String get authForgotBar {
+    return Intl.message(
+      'Forgot Password',
+      name: 'authForgotBar',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reset Password`
+  String get authResetBar {
+    return Intl.message(
+      'Reset Password',
+      name: 'authResetBar',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Recover Your Password`
+  String get authRecoverTitle {
+    return Intl.message(
+      'Recover Your Password',
+      name: 'authRecoverTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter your registered phone number and we’ll text you a 6-digit code.`
+  String get authRecoverBody {
+    return Intl.message(
+      'Enter your registered phone number and we’ll text you a 6-digit code.',
+      name: 'authRecoverBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Send Code`
+  String get authSendCode {
+    return Intl.message('Send Code', name: 'authSendCode', desc: '', args: []);
+  }
+
+  /// `Enter the Code`
+  String get authEnterCode {
+    return Intl.message(
+      'Enter the Code',
+      name: 'authEnterCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We sent a 6-digit code by SMS to this number.`
+  String get authEnterCodeBody {
+    return Intl.message(
+      'We sent a 6-digit code by SMS to this number.',
+      name: 'authEnterCodeBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Verify`
+  String get authVerify {
+    return Intl.message('Verify', name: 'authVerify', desc: '', args: []);
+  }
+
+  /// `Create a New Password`
+  String get authNewPassTitle {
+    return Intl.message(
+      'Create a New Password',
+      name: 'authNewPassTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `It has to meet every rule below.`
+  String get authNewPassBody {
+    return Intl.message(
+      'It has to meet every rule below.',
+      name: 'authNewPassBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Change Password`
+  String get authChangePassword {
+    return Intl.message(
+      'Change Password',
+      name: 'authChangePassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Back to Sign In`
+  String get authBackToSignIn {
+    return Intl.message(
+      'Back to Sign In',
+      name: 'authBackToSignIn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirm Your Account`
+  String get authConfirmBar {
+    return Intl.message(
+      'Confirm Your Account',
+      name: 'authConfirmBar',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Password Changed`
+  String get authDoneTitle {
+    return Intl.message(
+      'Password Changed',
+      name: 'authDoneTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You’re all set. Your account is safe and ready.`
+  String get authDoneBody {
+    return Intl.message(
+      'You’re all set. Your account is safe and ready.',
+      name: 'authDoneBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Account Confirmed`
+  String get authVerifiedTitle {
+    return Intl.message(
+      'Account Confirmed',
+      name: 'authVerifiedTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your account is ready. Sign in to continue.`
+  String get authVerifiedBody {
+    return Intl.message(
+      'Your account is ready. Sign in to continue.',
+      name: 'authVerifiedBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New password saved`
+  String get authDoneSaved {
+    return Intl.message(
+      'New password saved',
+      name: 'authDoneSaved',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Account confirmed`
+  String get authDoneConfirmed {
+    return Intl.message(
+      'Account confirmed',
+      name: 'authDoneConfirmed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Today at {time}`
+  String authTodayAt(Object time) {
+    return Intl.message(
+      'Today at $time',
+      name: 'authTodayAt',
+      desc: '',
+      args: [time],
+    );
+  }
+
+  /// `Your account`
+  String get authYourAccount {
+    return Intl.message(
+      'Your account',
+      name: 'authYourAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Taking you to Sign In`
+  String get authTakingYou {
+    return Intl.message(
+      'Taking you to Sign In',
+      name: 'authTakingYou',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{n} s`
+  String authSecondsShort(Object n) {
+    return Intl.message('$n s', name: 'authSecondsShort', desc: '', args: [n]);
+  }
+
+  /// `Sign In Now`
+  String get authSignInNow {
+    return Intl.message(
+      'Sign In Now',
+      name: 'authSignInNow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Didn’t do this? Contact your committee secretary.`
+  String get authNotYou {
+    return Intl.message(
+      'Didn’t do this? Contact your committee secretary.',
+      name: 'authNotYou',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Code sent again`
+  String get authCodeResent {
+    return Intl.message(
+      'Code sent again',
+      name: 'authCodeResent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No code to paste`
+  String get authNothingToPaste {
+    return Intl.message(
+      'No code to paste',
+      name: 'authNothingToPaste',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Home`
+  String get navHome {
+    return Intl.message('Home', name: 'navHome', desc: '', args: []);
+  }
+
+  /// `Meeting Management System`
+  String get homeProduct {
+    return Intl.message(
+      'Meeting Management System',
+      name: 'homeProduct',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Good Morning, {name}`
+  String homeGoodMorning(Object name) {
+    return Intl.message(
+      'Good Morning, $name',
+      name: 'homeGoodMorning',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Good Afternoon, {name}`
+  String homeGoodAfternoon(Object name) {
+    return Intl.message(
+      'Good Afternoon, $name',
+      name: 'homeGoodAfternoon',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Good Evening, {name}`
+  String homeGoodEvening(Object name) {
+    return Intl.message(
+      'Good Evening, $name',
+      name: 'homeGoodEvening',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Welcome, {name}`
+  String homeWelcome(Object name) {
+    return Intl.message(
+      'Welcome, $name',
+      name: 'homeWelcome',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Your account is ready.`
+  String get homeEmptyHero {
+    return Intl.message(
+      'Your account is ready.',
+      name: 'homeEmptyHero',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Meetings Today`
+  String get homeStatToday {
+    return Intl.message(
+      'Meetings Today',
+      name: 'homeStatToday',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Waiting for You`
+  String get homeStatWaiting {
+    return Intl.message(
+      'Waiting for You',
+      name: 'homeStatWaiting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `My Committees`
+  String get homeStatCommittees {
+    return Intl.message(
+      'My Committees',
+      name: 'homeStatCommittees',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Today`
+  String get homeToday {
+    return Intl.message('Today', name: 'homeToday', desc: '', args: []);
+  }
+
+  /// `Your role: {role}`
+  String homeYourRole(Object role) {
+    return Intl.message(
+      'Your role: $role',
+      name: 'homeYourRole',
+      desc: '',
+      args: [role],
+    );
+  }
+
+  /// `Starts in`
+  String get homeStartsIn {
+    return Intl.message('Starts in', name: 'homeStartsIn', desc: '', args: []);
+  }
+
+  /// `min`
+  String get homeMin {
+    return Intl.message('min', name: 'homeMin', desc: '', args: []);
+  }
+
+  /// `h`
+  String get homeHour {
+    return Intl.message('h', name: 'homeHour', desc: '', args: []);
+  }
+
+  /// `now`
+  String get homeNow {
+    return Intl.message('now', name: 'homeNow', desc: '', args: []);
+  }
+
+  /// `Time`
+  String get homeTime {
+    return Intl.message('Time', name: 'homeTime', desc: '', args: []);
+  }
+
+  /// `Place`
+  String get homePlace {
+    return Intl.message('Place', name: 'homePlace', desc: '', args: []);
+  }
+
+  /// `Mode`
+  String get homeMode {
+    return Intl.message('Mode', name: 'homeMode', desc: '', args: []);
+  }
+
+  /// `{count, plural, =0{No one invited yet} =1{1 invited} other{{count} invited}}`
+  String homeInvited(num count) {
+    return Intl.plural(
+      count,
+      zero: 'No one invited yet',
+      one: '1 invited',
+      other: '$count invited',
+      name: 'homeInvited',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{count, plural, =0{no agenda yet} =1{1 agenda item} other{{count} agenda items}}`
+  String homeItems(num count) {
+    return Intl.plural(
+      count,
+      zero: 'no agenda yet',
+      one: '1 agenda item',
+      other: '$count agenda items',
+      name: 'homeItems',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Open Meeting`
+  String get homeOpenMeeting {
+    return Intl.message(
+      'Open Meeting',
+      name: 'homeOpenMeeting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `View Agenda`
+  String get homeViewAgenda {
+    return Intl.message(
+      'View Agenda',
+      name: 'homeViewAgenda',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Live Now`
+  String get homeLiveNow {
+    return Intl.message('Live Now', name: 'homeLiveNow', desc: '', args: []);
+  }
+
+  /// `{n} min`
+  String homeLiveFor(Object n) {
+    return Intl.message('$n min', name: 'homeLiveFor', desc: '', args: [n]);
+  }
+
+  /// `{count, plural, =0{Today} =1{Tomorrow} other{In {count} Days}}`
+  String homeInDays(num count) {
+    return Intl.plural(
+      count,
+      zero: 'Today',
+      one: 'Tomorrow',
+      other: 'In $count Days',
+      name: 'homeInDays',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Hijri Date`
+  String get homeHijri {
+    return Intl.message('Hijri Date', name: 'homeHijri', desc: '', args: []);
+  }
+
+  /// `Needs Your Attention`
+  String get homeAttention {
+    return Intl.message(
+      'Needs Your Attention',
+      name: 'homeAttention',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Meeting Vote`
+  String get homeMeetingVote {
+    return Intl.message(
+      'Meeting Vote',
+      name: 'homeMeetingVote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count, plural, =1{1 vote is open} other{{count} votes are open}}`
+  String homeVotesOpen(num count) {
+    return Intl.plural(
+      count,
+      one: '1 vote is open',
+      other: '$count votes are open',
+      name: 'homeVotesOpen',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Vote`
+  String get homeVote {
+    return Intl.message('Vote', name: 'homeVote', desc: '', args: []);
+  }
+
+  /// `Task`
+  String get homeTask {
+    return Intl.message('Task', name: 'homeTask', desc: '', args: []);
+  }
+
+  /// `Open`
+  String get homeOpen {
+    return Intl.message('Open', name: 'homeOpen', desc: '', args: []);
+  }
+
+  /// `Due {date}`
+  String homeDue(Object date) {
+    return Intl.message('Due $date', name: 'homeDue', desc: '', args: [date]);
+  }
+
+  /// `No due date`
+  String get homeNoDue {
+    return Intl.message('No due date', name: 'homeNoDue', desc: '', args: []);
+  }
+
+  /// `All Caught Up`
+  String get homeCaughtTitle {
+    return Intl.message(
+      'All Caught Up',
+      name: 'homeCaughtTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No votes or tasks are waiting for you.`
+  String get homeCaughtSub {
+    return Intl.message(
+      'No votes or tasks are waiting for you.',
+      name: 'homeCaughtSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `My Committees`
+  String get homeMyCommittees {
+    return Intl.message(
+      'My Committees',
+      name: 'homeMyCommittees',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Calendar`
+  String get homeCalendar {
+    return Intl.message('Calendar', name: 'homeCalendar', desc: '', args: []);
+  }
+
+  /// `Next`
+  String get homeNext {
+    return Intl.message('Next', name: 'homeNext', desc: '', args: []);
+  }
+
+  /// `Next meeting`
+  String get homeNextMeeting {
+    return Intl.message(
+      'Next meeting',
+      name: 'homeNextMeeting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `None set`
+  String get homeNoNext {
+    return Intl.message('None set', name: 'homeNoNext', desc: '', args: []);
+  }
+
+  /// `{count, plural, =1{1 member} other{{count} members}}`
+  String homeMembers(num count) {
+    return Intl.plural(
+      count,
+      one: '1 member',
+      other: '$count members',
+      name: 'homeMembers',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Meetings held in {year}`
+  String homeHeldIn(Object year) {
+    return Intl.message(
+      'Meetings held in $year',
+      name: 'homeHeldIn',
+      desc: '',
+      args: [year],
+    );
+  }
+
+  /// `{held} of {total}`
+  String homeHeldOf(Object held, Object total) {
+    return Intl.message(
+      '$held of $total',
+      name: 'homeHeldOf',
+      desc: '',
+      args: [held, total],
+    );
+  }
+
+  /// `No meetings this year yet`
+  String get homeNoMeetingsYear {
+    return Intl.message(
+      'No meetings this year yet',
+      name: 'homeNoMeetingsYear',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your Seat`
+  String get homeYourSeat {
+    return Intl.message('Your Seat', name: 'homeYourSeat', desc: '', args: []);
+  }
+
+  /// `Meetings`
+  String get homeEMeet {
+    return Intl.message('Meetings', name: 'homeEMeet', desc: '', args: []);
+  }
+
+  /// `Votes`
+  String get homeEVote {
+    return Intl.message('Votes', name: 'homeEVote', desc: '', args: []);
+  }
+
+  /// `Minutes`
+  String get homeEMin {
+    return Intl.message('Minutes', name: 'homeEMin', desc: '', args: []);
+  }
+
+  /// `No Committees Yet`
+  String get homeEmptyTitle {
+    return Intl.message(
+      'No Committees Yet',
+      name: 'homeEmptyTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `When a committee secretary adds you, your committee shows here with its:`
+  String get homeEmptySub {
+    return Intl.message(
+      'When a committee secretary adds you, your committee shows here with its:',
+      name: 'homeEmptySub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Refresh`
+  String get homeRefresh {
+    return Intl.message('Refresh', name: 'homeRefresh', desc: '', args: []);
+  }
+
+  /// `While You Wait`
+  String get homeHelpTitle {
+    return Intl.message(
+      'While You Wait',
+      name: 'homeHelpTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Check Your Profile`
+  String get homeH1 {
+    return Intl.message(
+      'Check Your Profile',
+      name: 'homeH1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your name, phone and email are what the secretary uses to add you.`
+  String get homeH1s {
+    return Intl.message(
+      'Your name, phone and email are what the secretary uses to add you.',
+      name: 'homeH1s',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Turn On Notifications`
+  String get homeH2 {
+    return Intl.message(
+      'Turn On Notifications',
+      name: 'homeH2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `So you hear about your first meeting invite right away.`
+  String get homeH2s {
+    return Intl.message(
+      'So you hear about your first meeting invite right away.',
+      name: 'homeH2s',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count, plural, =0{no meetings this month} =1{1 meeting this month} other{{count} meetings this month}}`
+  String cmtMeetingsMonth(num count) {
+    return Intl.plural(
+      count,
+      zero: 'no meetings this month',
+      one: '1 meeting this month',
+      other: '$count meetings this month',
+      name: 'cmtMeetingsMonth',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `All`
+  String get cmtAll {
+    return Intl.message('All', name: 'cmtAll', desc: '', args: []);
+  }
+
+  /// `Pull down to refresh the list.`
+  String get cmtPullHint {
+    return Intl.message(
+      'Pull down to refresh the list.',
+      name: 'cmtPullHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No committees with this role.`
+  String get cmtNoneInFilter {
+    return Intl.message(
+      'No committees with this role.',
+      name: 'cmtNoneInFilter',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Committee`
+  String get cmtTitle {
+    return Intl.message('Committee', name: 'cmtTitle', desc: '', args: []);
+  }
+
+  /// `Formed {date}`
+  String cmtFormed(Object date) {
+    return Intl.message(
+      'Formed $date',
+      name: 'cmtFormed',
+      desc: '',
+      args: [date],
+    );
+  }
+
+  /// `{count, plural, =0{no leads} =1{1 lead} other{{count} leads}}`
+  String cmtLeads(num count) {
+    return Intl.plural(
+      count,
+      zero: 'no leads',
+      one: '1 lead',
+      other: '$count leads',
+      name: 'cmtLeads',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{leads}, {members}`
+  String cmtLeadsAndMembers(Object leads, Object members) {
+    return Intl.message(
+      '$leads, $members',
+      name: 'cmtLeadsAndMembers',
+      desc: '',
+      args: [leads, members],
+    );
+  }
+
+  /// `Meetings in {year}`
+  String cmtMeetingsIn(Object year) {
+    return Intl.message(
+      'Meetings in $year',
+      name: 'cmtMeetingsIn',
+      desc: '',
+      args: [year],
+    );
+  }
+
+  /// `Next on {date}`
+  String cmtNextOn(Object date) {
+    return Intl.message(
+      'Next on $date',
+      name: 'cmtNextOn',
+      desc: '',
+      args: [date],
+    );
+  }
+
+  /// `Next today at {time}`
+  String cmtNextToday(Object time) {
+    return Intl.message(
+      'Next today at $time',
+      name: 'cmtNextToday',
+      desc: '',
+      args: [time],
+    );
+  }
+
+  /// `Nothing scheduled`
+  String get cmtNoNext {
+    return Intl.message(
+      'Nothing scheduled',
+      name: 'cmtNoNext',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Circulations`
+  String get cmtCirculations {
+    return Intl.message(
+      'Circulations',
+      name: 'cmtCirculations',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Waiting for your vote`
+  String get cmtWaitingVote {
+    return Intl.message(
+      'Waiting for your vote',
+      name: 'cmtWaitingVote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open for votes`
+  String get cmtOpenVotes {
+    return Intl.message(
+      'Open for votes',
+      name: 'cmtOpenVotes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `None open`
+  String get cmtNoneOpen {
+    return Intl.message('None open', name: 'cmtNoneOpen', desc: '', args: []);
+  }
+
+  /// `Attendance`
+  String get cmtAttendance {
+    return Intl.message(
+      'Attendance',
+      name: 'cmtAttendance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{attended} of {held} attended`
+  String cmtAttendedOf(Object attended, Object held) {
+    return Intl.message(
+      '$attended of $held attended',
+      name: 'cmtAttendedOf',
+      desc: '',
+      args: [attended, held],
+    );
+  }
+
+  /// `Committee average`
+  String get cmtCommitteeAvg {
+    return Intl.message(
+      'Committee average',
+      name: 'cmtCommitteeAvg',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `None held yet`
+  String get cmtNoneHeld {
+    return Intl.message(
+      'None held yet',
+      name: 'cmtNoneHeld',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Committee sections`
+  String get cmtSections {
+    return Intl.message(
+      'Committee sections',
+      name: 'cmtSections',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Overview`
+  String get cmtOverview {
+    return Intl.message('Overview', name: 'cmtOverview', desc: '', args: []);
+  }
+
+  /// `Goals`
+  String get cmtGoals {
+    return Intl.message('Goals', name: 'cmtGoals', desc: '', args: []);
+  }
+
+  /// `Documents`
+  String get cmtDocs {
+    return Intl.message('Documents', name: 'cmtDocs', desc: '', args: []);
+  }
+
+  /// `Lead Tools`
+  String get cmtLeadTools {
+    return Intl.message('Lead Tools', name: 'cmtLeadTools', desc: '', args: []);
+  }
+
+  /// `Tools`
+  String get cmtTools {
+    return Intl.message('Tools', name: 'cmtTools', desc: '', args: []);
+  }
+
+  /// `Description`
+  String get cmtDescription {
+    return Intl.message(
+      'Description',
+      name: 'cmtDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Committee Statement`
+  String get cmtStatement {
+    return Intl.message(
+      'Committee Statement',
+      name: 'cmtStatement',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count, plural, =0{No tasks yet} =1{1 task} other{{count} tasks}}`
+  String cmtGoalTasks(num count) {
+    return Intl.plural(
+      count,
+      zero: 'No tasks yet',
+      one: '1 task',
+      other: '$count tasks',
+      name: 'cmtGoalTasks',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{pct}% of the time used`
+  String cmtGoalTimeUsed(Object pct) {
+    return Intl.message(
+      '$pct% of the time used',
+      name: 'cmtGoalTimeUsed',
+      desc: '',
+      args: [pct],
+    );
+  }
+
+  /// `Past its date`
+  String get cmtGoalOverdue {
+    return Intl.message(
+      'Past its date',
+      name: 'cmtGoalOverdue',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No date set`
+  String get cmtGoalNoDate {
+    return Intl.message(
+      'No date set',
+      name: 'cmtGoalNoDate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Time used`
+  String get cmtGoalRing {
+    return Intl.message('Time used', name: 'cmtGoalRing', desc: '', args: []);
+  }
+
+  /// `Not published yet`
+  String get cmtDocNotPublished {
+    return Intl.message(
+      'Not published yet',
+      name: 'cmtDocNotPublished',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Attendance and Compliance`
+  String get cmtToolCompliance {
+    return Intl.message(
+      'Attendance and Compliance',
+      name: 'cmtToolCompliance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Each member against the rules`
+  String get cmtToolComplianceSub {
+    return Intl.message(
+      'Each member against the rules',
+      name: 'cmtToolComplianceSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `My Attendance`
+  String get cmtToolMyAttendance {
+    return Intl.message(
+      'My Attendance',
+      name: 'cmtToolMyAttendance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your record against the rules`
+  String get cmtToolMyAttendanceSub {
+    return Intl.message(
+      'Your record against the rules',
+      name: 'cmtToolMyAttendanceSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Annual Report`
+  String get cmtToolReport {
+    return Intl.message(
+      'Annual Report',
+      name: 'cmtToolReport',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Meetings, decisions and tasks`
+  String get cmtToolReportSub {
+    return Intl.message(
+      'Meetings, decisions and tasks',
+      name: 'cmtToolReportSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Workload`
+  String get cmtToolWorkload {
+    return Intl.message(
+      'Workload',
+      name: 'cmtToolWorkload',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tasks per member`
+  String get cmtToolWorkloadSub {
+    return Intl.message(
+      'Tasks per member',
+      name: 'cmtToolWorkloadSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Recommendations`
+  String get cmtToolRecs {
+    return Intl.message(
+      'Recommendations',
+      name: 'cmtToolRecs',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `From sub-committees · you answer`
+  String get cmtToolRecsLeadSub {
+    return Intl.message(
+      'From sub-committees · you answer',
+      name: 'cmtToolRecsLeadSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `From sub-committees · to read`
+  String get cmtToolRecsSub {
+    return Intl.message(
+      'From sub-committees · to read',
+      name: 'cmtToolRecsSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Search by name or job`
+  String get cmtSearchMembers {
+    return Intl.message(
+      'Search by name or job',
+      name: 'cmtSearchMembers',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Leadership`
+  String get cmtLeadership {
+    return Intl.message(
+      'Leadership',
+      name: 'cmtLeadership',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Call`
+  String get cmtCall {
+    return Intl.message('Call', name: 'cmtCall', desc: '', args: []);
+  }
+
+  /// `Email`
+  String get cmtMail {
+    return Intl.message('Email', name: 'cmtMail', desc: '', args: []);
+  }
+
+  /// `No one matches “{query}”.`
+  String cmtNoMatch(Object query) {
+    return Intl.message(
+      'No one matches “$query”.',
+      name: 'cmtNoMatch',
+      desc: '',
+      args: [query],
+    );
+  }
+
+  /// `Clear search`
+  String get cmtClearSearch {
+    return Intl.message(
+      'Clear search',
+      name: 'cmtClearSearch',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No members yet`
+  String get cmtNoMembers {
+    return Intl.message(
+      'No members yet',
+      name: 'cmtNoMembers',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count, plural, =0{No committees yet} =1{Meetings of your committee} other{Meetings across your {count} committees}}`
+  String calSub(num count) {
+    return Intl.plural(
+      count,
+      zero: 'No committees yet',
+      one: 'Meetings of your committee',
+      other: 'Meetings across your $count committees',
+      name: 'calSub',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Go to Date`
+  String get calGoTo {
+    return Intl.message('Go to Date', name: 'calGoTo', desc: '', args: []);
+  }
+
+  /// `Previous month`
+  String get calPrevMonth {
+    return Intl.message(
+      'Previous month',
+      name: 'calPrevMonth',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Next month`
+  String get calNextMonth {
+    return Intl.message('Next month', name: 'calNextMonth', desc: '', args: []);
+  }
+
+  /// `Choose a Month`
+  String get calChooseMonth {
+    return Intl.message(
+      'Choose a Month',
+      name: 'calChooseMonth',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pick a month, or change the year`
+  String get calChooseMonthSub {
+    return Intl.message(
+      'Pick a month, or change the year',
+      name: 'calChooseMonthSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open {month}`
+  String calOpenMonth(Object month) {
+    return Intl.message(
+      'Open $month',
+      name: 'calOpenMonth',
+      desc: '',
+      args: [month],
+    );
+  }
+
+  /// `Show Day`
+  String get calShowDay {
+    return Intl.message('Show Day', name: 'calShowDay', desc: '', args: []);
+  }
+
+  /// `Tomorrow`
+  String get calTomorrow {
+    return Intl.message('Tomorrow', name: 'calTomorrow', desc: '', args: []);
+  }
+
+  /// `Next Meeting`
+  String get calNextMeeting {
+    return Intl.message(
+      'Next Meeting',
+      name: 'calNextMeeting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Meeting`
+  String get calLegendMeeting {
+    return Intl.message(
+      'Meeting',
+      name: 'calLegendMeeting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Weekend`
+  String get calLegendWeekend {
+    return Intl.message(
+      'Weekend',
+      name: 'calLegendWeekend',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Show meetings of`
+  String get calFilterBy {
+    return Intl.message(
+      'Show meetings of',
+      name: 'calFilterBy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No Meetings on {day}`
+  String calEmptyDay(Object day) {
+    return Intl.message(
+      'No Meetings on $day',
+      name: 'calEmptyDay',
+      desc: '',
+      args: [day],
+    );
+  }
+
+  /// `Days with a dot have meetings. Pick one to see them.`
+  String get calEmptyHint {
+    return Intl.message(
+      'Days with a dot have meetings. Pick one to see them.',
+      name: 'calEmptyHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Next Meeting · {date}`
+  String calNextOn(Object date) {
+    return Intl.message(
+      'Next Meeting · $date',
+      name: 'calNextOn',
+      desc: '',
+      args: [date],
+    );
+  }
+
+  /// `No meetings are coming up.`
+  String get calNoUpcoming {
+    return Intl.message(
+      'No meetings are coming up.',
+      name: 'calNoUpcoming',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{day} · Today`
+  String calDayToday(Object day) {
+    return Intl.message(
+      '$day · Today',
+      name: 'calDayToday',
+      desc: '',
+      args: [day],
+    );
+  }
+
+  /// `{count, plural, =1{In 1 min} other{In {count} min}}`
+  String calInMinutes(num count) {
+    return Intl.plural(
+      count,
+      one: 'In 1 min',
+      other: 'In $count min',
+      name: 'calInMinutes',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Live Now`
+  String get calLiveNow {
+    return Intl.message('Live Now', name: 'calLiveNow', desc: '', args: []);
+  }
+
+  /// `Minutes Published`
+  String get calMinutesPublished {
+    return Intl.message(
+      'Minutes Published',
+      name: 'calMinutesPublished',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Committee Meetings`
+  String get calCommitteeTitle {
+    return Intl.message(
+      'Committee Meetings',
+      name: 'calCommitteeTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Starts`
+  String get mtStarts {
+    return Intl.message('Starts', name: 'mtStarts', desc: '', args: []);
+  }
+
+  /// `Ends`
+  String get mtEnds {
+    return Intl.message('Ends', name: 'mtEnds', desc: '', args: []);
+  }
+
+  /// `Place`
+  String get mtPlace {
+    return Intl.message('Place', name: 'mtPlace', desc: '', args: []);
+  }
+
+  /// `Mode`
+  String get mtMode {
+    return Intl.message('Mode', name: 'mtMode', desc: '', args: []);
+  }
+
+  /// `Not set yet`
+  String get mtNoPlace {
+    return Intl.message('Not set yet', name: 'mtNoPlace', desc: '', args: []);
+  }
+
+  /// `{h} h {m} min`
+  String mtDurHm(Object h, Object m) {
+    return Intl.message('$h h $m min', name: 'mtDurHm', desc: '', args: [h, m]);
+  }
+
+  /// `{n, plural, one{1 hour} other{{n} hours}}`
+  String mtHours(num n) {
+    return Intl.plural(
+      n,
+      one: '1 hour',
+      other: '$n hours',
+      name: 'mtHours',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `{n} min`
+  String mtMins(Object n) {
+    return Intl.message('$n min', name: 'mtMins', desc: '', args: [n]);
+  }
+
+  /// `Starts in`
+  String get mtStartsIn {
+    return Intl.message('Starts in', name: 'mtStartsIn', desc: '', args: []);
+  }
+
+  /// `{n, plural, one{min} other{min}}`
+  String mtUnitMin(num n) {
+    return Intl.plural(
+      n,
+      one: 'min',
+      other: 'min',
+      name: 'mtUnitMin',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `{n, plural, one{hour} other{hours}}`
+  String mtUnitHour(num n) {
+    return Intl.plural(
+      n,
+      one: 'hour',
+      other: 'hours',
+      name: 'mtUnitHour',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `{n, plural, one{day} other{days}}`
+  String mtUnitDay(num n) {
+    return Intl.plural(
+      n,
+      one: 'day',
+      other: 'days',
+      name: 'mtUnitDay',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `Running for`
+  String get mtLiveFor {
+    return Intl.message('Running for', name: 'mtLiveFor', desc: '', args: []);
+  }
+
+  /// `Attendance`
+  String get mtAttendance {
+    return Intl.message('Attendance', name: 'mtAttendance', desc: '', args: []);
+  }
+
+  /// `attended`
+  String get mtAttended {
+    return Intl.message('attended', name: 'mtAttended', desc: '', args: []);
+  }
+
+  /// `Status`
+  String get mtStatus {
+    return Intl.message('Status', name: 'mtStatus', desc: '', args: []);
+  }
+
+  /// `Check In`
+  String get mtCheckIn {
+    return Intl.message('Check In', name: 'mtCheckIn', desc: '', args: []);
+  }
+
+  /// `Checked in {time}`
+  String mtCheckedIn(Object time) {
+    return Intl.message(
+      'Checked in $time',
+      name: 'mtCheckedIn',
+      desc: '',
+      args: [time],
+    );
+  }
+
+  /// `Join Online`
+  String get mtJoinOnline {
+    return Intl.message(
+      'Join Online',
+      name: 'mtJoinOnline',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Join as Host`
+  String get mtJoinHost {
+    return Intl.message('Join as Host', name: 'mtJoinHost', desc: '', args: []);
+  }
+
+  /// `Show Hall QR`
+  String get mtHallQr {
+    return Intl.message('Show Hall QR', name: 'mtHallQr', desc: '', args: []);
+  }
+
+  /// `Sign Minutes`
+  String get mtSignMinutes {
+    return Intl.message(
+      'Sign Minutes',
+      name: 'mtSignMinutes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `View Minutes`
+  String get mtViewMinutes {
+    return Intl.message(
+      'View Minutes',
+      name: 'mtViewMinutes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Download`
+  String get mtDownload {
+    return Intl.message('Download', name: 'mtDownload', desc: '', args: []);
+  }
+
+  /// `Can’t attend?`
+  String get mtCantAttend {
+    return Intl.message(
+      'Can’t attend?',
+      name: 'mtCantAttend',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Ask to be excused`
+  String get mtAskExcused {
+    return Intl.message(
+      'Ask to be excused',
+      name: 'mtAskExcused',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your absence request`
+  String get mtExcuseState {
+    return Intl.message(
+      'Your absence request',
+      name: 'mtExcuseState',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{n, plural, =0{No requests} one{1 request} other{{n} requests}}`
+  String mtRequestsN(num n) {
+    return Intl.plural(
+      n,
+      zero: 'No requests',
+      one: '1 request',
+      other: '$n requests',
+      name: 'mtRequestsN',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `waiting for you`
+  String get mtNeedsYou {
+    return Intl.message(
+      'waiting for you',
+      name: 'mtNeedsYou',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Manage`
+  String get mtManage {
+    return Intl.message('Manage', name: 'mtManage', desc: '', args: []);
+  }
+
+  /// `Review`
+  String get mtReview {
+    return Intl.message('Review', name: 'mtReview', desc: '', args: []);
+  }
+
+  /// `{n, plural, one{1 decision} other{{n} decisions}}`
+  String mtDecisionsN(num n) {
+    return Intl.plural(
+      n,
+      one: '1 decision',
+      other: '$n decisions',
+      name: 'mtDecisionsN',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `View`
+  String get mtView {
+    return Intl.message('View', name: 'mtView', desc: '', args: []);
+  }
+
+  /// `Agenda`
+  String get mtAgenda {
+    return Intl.message('Agenda', name: 'mtAgenda', desc: '', args: []);
+  }
+
+  /// `People`
+  String get mtPeople {
+    return Intl.message('People', name: 'mtPeople', desc: '', args: []);
+  }
+
+  /// `Files`
+  String get mtFiles {
+    return Intl.message('Files', name: 'mtFiles', desc: '', args: []);
+  }
+
+  /// `Votes`
+  String get mtVotes {
+    return Intl.message('Votes', name: 'mtVotes', desc: '', args: []);
+  }
+
+  /// `Manage`
+  String get mtManageTab {
+    return Intl.message('Manage', name: 'mtManageTab', desc: '', args: []);
+  }
+
+  /// `Decisions`
+  String get mtDecisions {
+    return Intl.message('Decisions', name: 'mtDecisions', desc: '', args: []);
+  }
+
+  /// `Minutes`
+  String get mtMinutes {
+    return Intl.message('Minutes', name: 'mtMinutes', desc: '', args: []);
+  }
+
+  /// `Meeting sections`
+  String get mtSections {
+    return Intl.message(
+      'Meeting sections',
+      name: 'mtSections',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{n, plural, one{1 item} other{{n} items}}`
+  String mtItems(num n) {
+    return Intl.plural(
+      n,
+      one: '1 item',
+      other: '$n items',
+      name: 'mtItems',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `First up`
+  String get mtFirstUp {
+    return Intl.message('First up', name: 'mtFirstUp', desc: '', args: []);
+  }
+
+  /// `Now`
+  String get mtNowOn {
+    return Intl.message('Now', name: 'mtNowOn', desc: '', args: []);
+  }
+
+  /// `No agenda yet`
+  String get mtNoAgenda {
+    return Intl.message(
+      'No agenda yet',
+      name: 'mtNoAgenda',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Items show here once the secretary adds them.`
+  String get mtNoAgendaSub {
+    return Intl.message(
+      'Items show here once the secretary adds them.',
+      name: 'mtNoAgendaSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{n, plural, one{1 comment} other{{n} comments}}`
+  String mtComments(num n) {
+    return Intl.plural(
+      n,
+      one: '1 comment',
+      other: '$n comments',
+      name: 'mtComments',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `{n} invited`
+  String mtInvitedN(Object n) {
+    return Intl.message('$n invited', name: 'mtInvitedN', desc: '', args: [n]);
+  }
+
+  /// `present`
+  String get mtPresent {
+    return Intl.message('present', name: 'mtPresent', desc: '', args: []);
+  }
+
+  /// `Checked in`
+  String get mtCheckedInL {
+    return Intl.message('Checked in', name: 'mtCheckedInL', desc: '', args: []);
+  }
+
+  /// `Excused`
+  String get mtExcused {
+    return Intl.message('Excused', name: 'mtExcused', desc: '', args: []);
+  }
+
+  /// `Not yet`
+  String get mtNotYet {
+    return Intl.message('Not yet', name: 'mtNotYet', desc: '', args: []);
+  }
+
+  /// `Absent`
+  String get mtAbsent {
+    return Intl.message('Absent', name: 'mtAbsent', desc: '', args: []);
+  }
+
+  /// `Attended`
+  String get mtAttendedL {
+    return Intl.message('Attended', name: 'mtAttendedL', desc: '', args: []);
+  }
+
+  /// `Online`
+  String get mtOnline {
+    return Intl.message('Online', name: 'mtOnline', desc: '', args: []);
+  }
+
+  /// `In the hall`
+  String get mtInHall {
+    return Intl.message('In the hall', name: 'mtInHall', desc: '', args: []);
+  }
+
+  /// `You`
+  String get mtYou {
+    return Intl.message('You', name: 'mtYou', desc: '', args: []);
+  }
+
+  /// `Members`
+  String get mtMembers {
+    return Intl.message('Members', name: 'mtMembers', desc: '', args: []);
+  }
+
+  /// `Guests`
+  String get mtGuests {
+    return Intl.message('Guests', name: 'mtGuests', desc: '', args: []);
+  }
+
+  /// `Suggested`
+  String get mtSuggested {
+    return Intl.message('Suggested', name: 'mtSuggested', desc: '', args: []);
+  }
+
+  /// `No attendees yet`
+  String get mtNoPeople {
+    return Intl.message(
+      'No attendees yet',
+      name: 'mtNoPeople',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No files yet`
+  String get mtNoFiles {
+    return Intl.message('No files yet', name: 'mtNoFiles', desc: '', args: []);
+  }
+
+  /// `Meeting papers show here when they are shared.`
+  String get mtNoFilesSub {
+    return Intl.message(
+      'Meeting papers show here when they are shared.',
+      name: 'mtNoFilesSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Not published`
+  String get mtNotPublished {
+    return Intl.message(
+      'Not published',
+      name: 'mtNotPublished',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Discussions`
+  String get mtDiscussions {
+    return Intl.message(
+      'Discussions',
+      name: 'mtDiscussions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Each vote opens when the chair reaches its item. You will get a notice.`
+  String get mtVotesNote {
+    return Intl.message(
+      'Each vote opens when the chair reaches its item. You will get a notice.',
+      name: 'mtVotesNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No votes in this meeting`
+  String get mtNoVotes {
+    return Intl.message(
+      'No votes in this meeting',
+      name: 'mtNoVotes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Votes show here when the secretary adds them.`
+  String get mtNoVotesSub {
+    return Intl.message(
+      'Votes show here when the secretary adds them.',
+      name: 'mtNoVotesSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Vote Now`
+  String get mtVoteNow {
+    return Intl.message('Vote Now', name: 'mtVoteNow', desc: '', args: []);
+  }
+
+  /// `You voted: {option}`
+  String mtYouVoted(Object option) {
+    return Intl.message(
+      'You voted: $option',
+      name: 'mtYouVoted',
+      desc: '',
+      args: [option],
+    );
+  }
+
+  /// `Results`
+  String get mtResults {
+    return Intl.message('Results', name: 'mtResults', desc: '', args: []);
+  }
+
+  /// `Not open yet`
+  String get mtPollPending {
+    return Intl.message(
+      'Not open yet',
+      name: 'mtPollPending',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open now`
+  String get mtPollOpen {
+    return Intl.message('Open now', name: 'mtPollOpen', desc: '', args: []);
+  }
+
+  /// `Closed`
+  String get mtPollClosed {
+    return Intl.message('Closed', name: 'mtPollClosed', desc: '', args: []);
+  }
+
+  /// `Nothing needs you`
+  String get mtNoRequests {
+    return Intl.message(
+      'Nothing needs you',
+      name: 'mtNoRequests',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Requests for this meeting show here.`
+  String get mtNoRequestsSub {
+    return Intl.message(
+      'Requests for this meeting show here.',
+      name: 'mtNoRequestsSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No decisions yet`
+  String get mtNoDecisions {
+    return Intl.message(
+      'No decisions yet',
+      name: 'mtNoDecisions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The minutes are not ready yet`
+  String get mtNoMinutes {
+    return Intl.message(
+      'The minutes are not ready yet',
+      name: 'mtNoMinutes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Today`
+  String get mtToday {
+    return Intl.message('Today', name: 'mtToday', desc: '', args: []);
+  }
+
+  /// `Tomorrow`
+  String get mtTomorrow {
+    return Intl.message('Tomorrow', name: 'mtTomorrow', desc: '', args: []);
+  }
+
+  /// `Live now`
+  String get mtLive {
+    return Intl.message('Live now', name: 'mtLive', desc: '', args: []);
+  }
+
+  /// `Attendees`
+  String get mtAttendees {
+    return Intl.message('Attendees', name: 'mtAttendees', desc: '', args: []);
+  }
+
+  /// `Live Meeting`
+  String get lvTitle {
+    return Intl.message('Live Meeting', name: 'lvTitle', desc: '', args: []);
+  }
+
+  /// `Live`
+  String get lvLive {
+    return Intl.message('Live', name: 'lvLive', desc: '', args: []);
+  }
+
+  /// `Reconnecting…`
+  String get lvReconnecting {
+    return Intl.message(
+      'Reconnecting…',
+      name: 'lvReconnecting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Offline`
+  String get lvOffline {
+    return Intl.message('Offline', name: 'lvOffline', desc: '', args: []);
+  }
+
+  /// `Live updates are off. Tap to reconnect.`
+  String get lvOff {
+    return Intl.message(
+      'Live updates are off. Tap to reconnect.',
+      name: 'lvOff',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Retry`
+  String get lvRetry {
+    return Intl.message('Retry', name: 'lvRetry', desc: '', args: []);
+  }
+
+  /// `Quorum met: {present} of {required}`
+  String lvQuorumMet(Object present, Object required) {
+    return Intl.message(
+      'Quorum met: $present of $required',
+      name: 'lvQuorumMet',
+      desc: '',
+      args: [present, required],
+    );
+  }
+
+  /// `No quorum: {present} of {required}`
+  String lvQuorumNotMet(Object present, Object required) {
+    return Intl.message(
+      'No quorum: $present of $required',
+      name: 'lvQuorumNotMet',
+      desc: '',
+      args: [present, required],
+    );
+  }
+
+  /// `{present} present of {required} required`
+  String lvQuorumSub(Object present, Object required) {
+    return Intl.message(
+      '$present present of $required required',
+      name: 'lvQuorumSub',
+      desc: '',
+      args: [present, required],
+    );
+  }
+
+  /// `{n} present`
+  String lvPresentN(Object n) {
+    return Intl.message('$n present', name: 'lvPresentN', desc: '', args: [n]);
+  }
+
+  /// `The committee has no quorum rule.`
+  String get lvNoRule {
+    return Intl.message(
+      'The committee has no quorum rule.',
+      name: 'lvNoRule',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{n} in the hall`
+  String lvInHallN(Object n) {
+    return Intl.message(
+      '$n in the hall',
+      name: 'lvInHallN',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `{n} online`
+  String lvRemoteN(Object n) {
+    return Intl.message('$n online', name: 'lvRemoteN', desc: '', args: [n]);
+  }
+
+  /// `Met`
+  String get lvMet {
+    return Intl.message('Met', name: 'lvMet', desc: '', args: []);
+  }
+
+  /// `Not Met`
+  String get lvNotMet {
+    return Intl.message('Not Met', name: 'lvNotMet', desc: '', args: []);
+  }
+
+  /// `The chair has to attend for the quorum to count.`
+  String get lvChairReq {
+    return Intl.message(
+      'The chair has to attend for the quorum to count.',
+      name: 'lvChairReq',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your presence is required for quorum.`
+  String get lvChairReqYou {
+    return Intl.message(
+      'Your presence is required for quorum.',
+      name: 'lvChairReqYou',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `On Screen`
+  String get lvOnScreen {
+    return Intl.message('On Screen', name: 'lvOnScreen', desc: '', args: []);
+  }
+
+  /// `Running`
+  String get lvRunning {
+    return Intl.message('Running', name: 'lvRunning', desc: '', args: []);
+  }
+
+  /// `Paused`
+  String get lvPaused {
+    return Intl.message('Paused', name: 'lvPaused', desc: '', args: []);
+  }
+
+  /// `Over time`
+  String get lvOver {
+    return Intl.message('Over time', name: 'lvOver', desc: '', args: []);
+  }
+
+  /// `of {time}`
+  String lvOf(Object time) {
+    return Intl.message('of $time', name: 'lvOf', desc: '', args: [time]);
+  }
+
+  /// `elapsed`
+  String get lvElapsed {
+    return Intl.message('elapsed', name: 'lvElapsed', desc: '', args: []);
+  }
+
+  /// `Next:`
+  String get lvNext {
+    return Intl.message('Next:', name: 'lvNext', desc: '', args: []);
+  }
+
+  /// `No agenda item on screen`
+  String get lvNoItem {
+    return Intl.message(
+      'No agenda item on screen',
+      name: 'lvNoItem',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The chair puts the first item on screen when the quorum is met.`
+  String get lvNoItemSub {
+    return Intl.message(
+      'The chair puts the first item on screen when the quorum is met.',
+      name: 'lvNoItemSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `1 Min Less`
+  String get lvLess {
+    return Intl.message('1 Min Less', name: 'lvLess', desc: '', args: []);
+  }
+
+  /// `Start`
+  String get lvStart {
+    return Intl.message('Start', name: 'lvStart', desc: '', args: []);
+  }
+
+  /// `Pause`
+  String get lvPause {
+    return Intl.message('Pause', name: 'lvPause', desc: '', args: []);
+  }
+
+  /// `Reset`
+  String get lvReset {
+    return Intl.message('Reset', name: 'lvReset', desc: '', args: []);
+  }
+
+  /// `1 Min More`
+  String get lvMore {
+    return Intl.message('1 Min More', name: 'lvMore', desc: '', args: []);
+  }
+
+  /// `Change Item`
+  String get lvChange {
+    return Intl.message('Change Item', name: 'lvChange', desc: '', args: []);
+  }
+
+  /// `Clear the Screen`
+  String get lvClear {
+    return Intl.message(
+      'Clear the Screen',
+      name: 'lvClear',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Put an Item on Screen`
+  String get lvPutOn {
+    return Intl.message(
+      'Put an Item on Screen',
+      name: 'lvPutOn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Speaking`
+  String get lvSpeaking {
+    return Intl.message('Speaking', name: 'lvSpeaking', desc: '', args: []);
+  }
+
+  /// `{time} each`
+  String lvEach(Object time) {
+    return Intl.message('$time each', name: 'lvEach', desc: '', args: [time]);
+  }
+
+  /// `Left`
+  String get lvLeft {
+    return Intl.message('Left', name: 'lvLeft', desc: '', args: []);
+  }
+
+  /// `of`
+  String get lvOfShort {
+    return Intl.message('of', name: 'lvOfShort', desc: '', args: []);
+  }
+
+  /// `End Turn`
+  String get lvEndTurn {
+    return Intl.message('End Turn', name: 'lvEndTurn', desc: '', args: []);
+  }
+
+  /// `Next Speaker`
+  String get lvNextSpk {
+    return Intl.message('Next Speaker', name: 'lvNextSpk', desc: '', args: []);
+  }
+
+  /// `Nobody has the floor`
+  String get lvNobody {
+    return Intl.message(
+      'Nobody has the floor',
+      name: 'lvNobody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Ask to speak and the chair gives you the floor in turn.`
+  String get lvNobodySub {
+    return Intl.message(
+      'Ask to speak and the chair gives you the floor in turn.',
+      name: 'lvNobodySub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You have the floor`
+  String get lvYourTurn {
+    return Intl.message(
+      'You have the floor',
+      name: 'lvYourTurn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Speak now. The chair sees your time.`
+  String get lvYourTurnSub {
+    return Intl.message(
+      'Speak now. The chair sees your time.',
+      name: 'lvYourTurnSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Speak now. The chair sees your time, and {name} speaks next.`
+  String lvYourTurnNext(Object name) {
+    return Intl.message(
+      'Speak now. The chair sees your time, and $name speaks next.',
+      name: 'lvYourTurnNext',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `left of {time}`
+  String lvLeftOf(Object time) {
+    return Intl.message(
+      'left of $time',
+      name: 'lvLeftOf',
+      desc: '',
+      args: [time],
+    );
+  }
+
+  /// `No time limit`
+  String get lvNoLimitTurn {
+    return Intl.message(
+      'No time limit',
+      name: 'lvNoLimitTurn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Waiting`
+  String get lvWaiting {
+    return Intl.message('Waiting', name: 'lvWaiting', desc: '', args: []);
+  }
+
+  /// `Per Speaker: {time}`
+  String lvPerSpk(Object time) {
+    return Intl.message(
+      'Per Speaker: $time',
+      name: 'lvPerSpk',
+      desc: '',
+      args: [time],
+    );
+  }
+
+  /// `No limit`
+  String get lvNoLimit {
+    return Intl.message('No limit', name: 'lvNoLimit', desc: '', args: []);
+  }
+
+  /// `Point of Order`
+  String get lvPoo {
+    return Intl.message('Point of Order', name: 'lvPoo', desc: '', args: []);
+  }
+
+  /// `You`
+  String get lvYou {
+    return Intl.message('You', name: 'lvYou', desc: '', args: []);
+  }
+
+  /// `Give the floor`
+  String get lvGiveFloor {
+    return Intl.message(
+      'Give the floor',
+      name: 'lvGiveFloor',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `More actions`
+  String get lvMoreActions {
+    return Intl.message(
+      'More actions',
+      name: 'lvMoreActions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You are number {n} in the queue`
+  String lvYourPlace(Object n) {
+    return Intl.message(
+      'You are number $n in the queue',
+      name: 'lvYourPlace',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `The chair gives the floor in turn.`
+  String get lvSentWait {
+    return Intl.message(
+      'The chair gives the floor in turn.',
+      name: 'lvSentWait',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Withdraw`
+  String get lvWithdraw {
+    return Intl.message('Withdraw', name: 'lvWithdraw', desc: '', args: []);
+  }
+
+  /// `Ask to Speak`
+  String get lvAsk {
+    return Intl.message('Ask to Speak', name: 'lvAsk', desc: '', args: []);
+  }
+
+  /// `In the hall`
+  String get lvInHall {
+    return Intl.message('In the hall', name: 'lvInHall', desc: '', args: []);
+  }
+
+  /// `Online`
+  String get lvOnlineL {
+    return Intl.message('Online', name: 'lvOnlineL', desc: '', args: []);
+  }
+
+  /// `Member`
+  String get lvMember {
+    return Intl.message('Member', name: 'lvMember', desc: '', args: []);
+  }
+
+  /// `A vote was opened`
+  String get lvVoteOpened {
+    return Intl.message(
+      'A vote was opened',
+      name: 'lvVoteOpened',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Vote`
+  String get lvVote {
+    return Intl.message('Vote', name: 'lvVote', desc: '', args: []);
+  }
+
+  /// `Online Meeting`
+  String get lvOnline {
+    return Intl.message('Online Meeting', name: 'lvOnline', desc: '', args: []);
+  }
+
+  /// `{n} in the call`
+  String lvInCall(Object n) {
+    return Intl.message(
+      '$n in the call',
+      name: 'lvInCall',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `You have not joined yet`
+  String get lvNotJoined {
+    return Intl.message(
+      'You have not joined yet',
+      name: 'lvNotJoined',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Join`
+  String get lvJoin {
+    return Intl.message('Join', name: 'lvJoin', desc: '', args: []);
+  }
+
+  /// `Join as Host`
+  String get lvJoinHost {
+    return Intl.message('Join as Host', name: 'lvJoinHost', desc: '', args: []);
+  }
+
+  /// `Open`
+  String get lvOpen {
+    return Intl.message('Open', name: 'lvOpen', desc: '', args: []);
+  }
+
+  /// `Collapse`
+  String get lvCollapse {
+    return Intl.message('Collapse', name: 'lvCollapse', desc: '', args: []);
+  }
+
+  /// `Host`
+  String get lvHost {
+    return Intl.message('Host', name: 'lvHost', desc: '', args: []);
+  }
+
+  /// `Listen Only`
+  String get lvListenOnly {
+    return Intl.message(
+      'Listen Only',
+      name: 'lvListenOnly',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Connected`
+  String get lvConnected {
+    return Intl.message('Connected', name: 'lvConnected', desc: '', args: []);
+  }
+
+  /// `Suspended`
+  String get lvSuspended {
+    return Intl.message('Suspended', name: 'lvSuspended', desc: '', args: []);
+  }
+
+  /// `Not connected`
+  String get lvNotConnected {
+    return Intl.message(
+      'Not connected',
+      name: 'lvNotConnected',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Item on Screen`
+  String get lvPickTitle {
+    return Intl.message(
+      'Item on Screen',
+      name: 'lvPickTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Everyone in the hall and online sees it`
+  String get lvPickSub {
+    return Intl.message(
+      'Everyone in the hall and online sees it',
+      name: 'lvPickSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Put on Screen`
+  String get lvPutOnScreen {
+    return Intl.message(
+      'Put on Screen',
+      name: 'lvPutOnScreen',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Time per Speaker`
+  String get lvLimitTitle {
+    return Intl.message(
+      'Time per Speaker',
+      name: 'lvLimitTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Now {time}`
+  String lvLimitSub(Object time) {
+    return Intl.message(
+      'Now $time',
+      name: 'lvLimitSub',
+      desc: '',
+      args: [time],
+    );
+  }
+
+  /// `Applies to the next speakers.`
+  String get lvLimitHint {
+    return Intl.message(
+      'Applies to the next speakers.',
+      name: 'lvLimitHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Set`
+  String get lvSet {
+    return Intl.message('Set', name: 'lvSet', desc: '', args: []);
+  }
+
+  /// `{n} min`
+  String lvMinN(Object n) {
+    return Intl.message('$n min', name: 'lvMinN', desc: '', args: [n]);
+  }
+
+  /// `Request to Speak`
+  String get lvRowTitle {
+    return Intl.message(
+      'Request to Speak',
+      name: 'lvRowTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `A point of order goes before the others`
+  String get lvRowSub {
+    return Intl.message(
+      'A point of order goes before the others',
+      name: 'lvRowSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Give the Floor`
+  String get lvGiveFloorT {
+    return Intl.message(
+      'Give the Floor',
+      name: 'lvGiveFloorT',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{name} speaks now and the timer starts.`
+  String lvGiveFloorS(Object name) {
+    return Intl.message(
+      '$name speaks now and the timer starts.',
+      name: 'lvGiveFloorS',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Skip`
+  String get lvSkip {
+    return Intl.message('Skip', name: 'lvSkip', desc: '', args: []);
+  }
+
+  /// `Their turn is passed over and recorded as skipped.`
+  String get lvSkipS {
+    return Intl.message(
+      'Their turn is passed over and recorded as skipped.',
+      name: 'lvSkipS',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Withdraw Their Request`
+  String get lvWithdrawFor {
+    return Intl.message(
+      'Withdraw Their Request',
+      name: 'lvWithdrawFor',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `As if they withdrew it themselves, for example when they leave.`
+  String get lvWithdrawForS {
+    return Intl.message(
+      'As if they withdrew it themselves, for example when they leave.',
+      name: 'lvWithdrawForS',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reset this item’s timer?`
+  String get lvResetQ {
+    return Intl.message(
+      'Reset this item’s timer?',
+      name: 'lvResetQ',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The time spent so far will be cleared.`
+  String get lvResetSub {
+    return Intl.message(
+      'The time spent so far will be cleared.',
+      name: 'lvResetSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cancel`
+  String get lvCancel {
+    return Intl.message('Cancel', name: 'lvCancel', desc: '', args: []);
+  }
+
+  /// `Done`
+  String get lvDone {
+    return Intl.message('Done', name: 'lvDone', desc: '', args: []);
+  }
+
+  /// `On screen now`
+  String get lvNowOn {
+    return Intl.message('On screen now', name: 'lvNowOn', desc: '', args: []);
+  }
+
+  /// `Votes and Polls`
+  String get vtTitle {
+    return Intl.message('Votes and Polls', name: 'vtTitle', desc: '', args: []);
+  }
+
+  /// `Votes sections`
+  String get vtSections {
+    return Intl.message(
+      'Votes sections',
+      name: 'vtSections',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Awaiting You`
+  String get vtAwaiting {
+    return Intl.message('Awaiting You', name: 'vtAwaiting', desc: '', args: []);
+  }
+
+  /// `You Voted`
+  String get vtVoted {
+    return Intl.message('You Voted', name: 'vtVoted', desc: '', args: []);
+  }
+
+  /// `Results`
+  String get vtResults {
+    return Intl.message('Results', name: 'vtResults', desc: '', args: []);
+  }
+
+  /// `Polls`
+  String get vtPolls {
+    return Intl.message('Polls', name: 'vtPolls', desc: '', args: []);
+  }
+
+  /// `Published Results`
+  String get vtPublished {
+    return Intl.message(
+      'Published Results',
+      name: 'vtPublished',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{n} voted`
+  String vtVotedN(Object n) {
+    return Intl.message('$n voted', name: 'vtVotedN', desc: '', args: [n]);
+  }
+
+  /// `Opened at {time}`
+  String vtOpenedAt(Object time) {
+    return Intl.message(
+      'Opened at $time',
+      name: 'vtOpenedAt',
+      desc: '',
+      args: [time],
+    );
+  }
+
+  /// `Open`
+  String get vtOpen {
+    return Intl.message('Open', name: 'vtOpen', desc: '', args: []);
+  }
+
+  /// `Closed`
+  String get vtClosed {
+    return Intl.message('Closed', name: 'vtClosed', desc: '', args: []);
+  }
+
+  /// `Draft`
+  String get vtDraft {
+    return Intl.message('Draft', name: 'vtDraft', desc: '', args: []);
+  }
+
+  /// `Live`
+  String get vtLive {
+    return Intl.message('Live', name: 'vtLive', desc: '', args: []);
+  }
+
+  /// `Your Vote`
+  String get vtYourVote {
+    return Intl.message('Your Vote', name: 'vtYourVote', desc: '', args: []);
+  }
+
+  /// `Vote`
+  String get vtVote {
+    return Intl.message('Vote', name: 'vtVote', desc: '', args: []);
+  }
+
+  /// `Edit Vote`
+  String get vtEditVote {
+    return Intl.message('Edit Vote', name: 'vtEditVote', desc: '', args: []);
+  }
+
+  /// `Your vote is recorded`
+  String get vtRecorded {
+    return Intl.message(
+      'Your vote is recorded',
+      name: 'vtRecorded',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Voting ended`
+  String get vtEnded {
+    return Intl.message('Voting ended', name: 'vtEnded', desc: '', args: []);
+  }
+
+  /// `Not open yet`
+  String get vtNotYet {
+    return Intl.message('Not open yet', name: 'vtNotYet', desc: '', args: []);
+  }
+
+  /// `Who Voted`
+  String get vtWhoVoted {
+    return Intl.message('Who Voted', name: 'vtWhoVoted', desc: '', args: []);
+  }
+
+  /// `Members can't see this yet. It shows to them once it is opened.`
+  String get vtDraftNote {
+    return Intl.message(
+      'Members can\'t see this yet. It shows to them once it is opened.',
+      name: 'vtDraftNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose another option to change your vote while it is open.`
+  String get vtEditHint {
+    return Intl.message(
+      'Choose another option to change your vote while it is open.',
+      name: 'vtEditHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reason`
+  String get vtReason {
+    return Intl.message('Reason', name: 'vtReason', desc: '', args: []);
+  }
+
+  /// `Why do you object or abstain?`
+  String get vtReasonHint {
+    return Intl.message(
+      'Why do you object or abstain?',
+      name: 'vtReasonHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Decided by the Chair`
+  String get vtByChair {
+    return Intl.message(
+      'Decided by the Chair',
+      name: 'vtByChair',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `votes`
+  String get vtVoteUnit {
+    return Intl.message('votes', name: 'vtVoteUnit', desc: '', args: []);
+  }
+
+  /// `No one chose this`
+  String get vtNoVoters {
+    return Intl.message(
+      'No one chose this',
+      name: 'vtNoVoters',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No votes for this meeting`
+  String get vtEmptyT {
+    return Intl.message(
+      'No votes for this meeting',
+      name: 'vtEmptyT',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Polls will appear here when opened, and their results once published.`
+  String get vtEmptyS {
+    return Intl.message(
+      'Polls will appear here when opened, and their results once published.',
+      name: 'vtEmptyS',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No polls yet`
+  String get vtNoPolls {
+    return Intl.message('No polls yet', name: 'vtNoPolls', desc: '', args: []);
+  }
+
+  /// `Polls show here once the chair opens them.`
+  String get vtNoPollsSub {
+    return Intl.message(
+      'Polls show here once the chair opens them.',
+      name: 'vtNoPollsSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No results yet`
+  String get vtNoResults {
+    return Intl.message(
+      'No results yet',
+      name: 'vtNoResults',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Results show here once they are published.`
+  String get vtNoResultsSub {
+    return Intl.message(
+      'Results show here once they are published.',
+      name: 'vtNoResultsSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Passed`
+  String get vtPassed {
+    return Intl.message('Passed', name: 'vtPassed', desc: '', args: []);
+  }
+
+  /// `Rejected`
+  String get vtRejected {
+    return Intl.message('Rejected', name: 'vtRejected', desc: '', args: []);
+  }
+
+  /// `Tied`
+  String get vtTied {
+    return Intl.message('Tied', name: 'vtTied', desc: '', args: []);
+  }
+
+  /// `Published result`
+  String get vtPublishedKick {
+    return Intl.message(
+      'Published result',
+      name: 'vtPublishedKick',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You`
+  String get vtYou {
+    return Intl.message('You', name: 'vtYou', desc: '', args: []);
+  }
+
+  /// `Couldn't load the voters.`
+  String get vtVotersLoadFail {
+    return Intl.message(
+      'Couldn\'t load the voters.',
+      name: 'vtVotersLoadFail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Retry`
+  String get vtRetry {
+    return Intl.message('Retry', name: 'vtRetry', desc: '', args: []);
+  }
+
+  /// `Unpublished`
+  String get rdUnpublished {
+    return Intl.message(
+      'Unpublished',
+      name: 'rdUnpublished',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{n} reservations`
+  String rdReservationsN(Object n) {
+    return Intl.message(
+      '$n reservations',
+      name: 'rdReservationsN',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `Your reservation`
+  String get rdYourRes {
+    return Intl.message(
+      'Your reservation',
+      name: 'rdYourRes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Who reserved and why`
+  String get rdWhoRes {
+    return Intl.message(
+      'Who reserved and why',
+      name: 'rdWhoRes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reserve`
+  String get rdReserve {
+    return Intl.message('Reserve', name: 'rdReserve', desc: '', args: []);
+  }
+
+  /// `Withdraw`
+  String get rdWithdraw {
+    return Intl.message('Withdraw', name: 'rdWithdraw', desc: '', args: []);
+  }
+
+  /// `Cancel`
+  String get rdCancel {
+    return Intl.message('Cancel', name: 'rdCancel', desc: '', args: []);
+  }
+
+  /// `Reserve on This Decision?`
+  String get rdReserveQ {
+    return Intl.message(
+      'Reserve on This Decision?',
+      name: 'rdReserveQ',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Why do you reserve?`
+  String get rdReserveWhy {
+    return Intl.message(
+      'Why do you reserve?',
+      name: 'rdReserveWhy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The chair and the secretary see your reason.`
+  String get rdLeadsSee {
+    return Intl.message(
+      'The chair and the secretary see your reason.',
+      name: 'rdLeadsSee',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Withdraw your reservation?`
+  String get rdWithdrawQ {
+    return Intl.message(
+      'Withdraw your reservation?',
+      name: 'rdWithdrawQ',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your reservation was recorded`
+  String get rdReserved {
+    return Intl.message(
+      'Your reservation was recorded',
+      name: 'rdReserved',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your reservation was withdrawn`
+  String get rdWithdrawn {
+    return Intl.message(
+      'Your reservation was withdrawn',
+      name: 'rdWithdrawn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No decisions yet`
+  String get rdNoDecisions {
+    return Intl.message(
+      'No decisions yet',
+      name: 'rdNoDecisions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Decisions taken in this meeting will show here.`
+  String get rdNoDecisionsSub {
+    return Intl.message(
+      'Decisions taken in this meeting will show here.',
+      name: 'rdNoDecisionsSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Minutes`
+  String get rdMinutes {
+    return Intl.message('Minutes', name: 'rdMinutes', desc: '', args: []);
+  }
+
+  /// `Open the minutes`
+  String get rdOpenMin {
+    return Intl.message(
+      'Open the minutes',
+      name: 'rdOpenMin',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `approved`
+  String get rdApprovedW {
+    return Intl.message('approved', name: 'rdApprovedW', desc: '', args: []);
+  }
+
+  /// `{a} of {n} approved`
+  String rdApprovedOf(Object a, Object n) {
+    return Intl.message(
+      '$a of $n approved',
+      name: 'rdApprovedOf',
+      desc: '',
+      args: [a, n],
+    );
+  }
+
+  /// `{n} rejected`
+  String rdRejectedN(Object n) {
+    return Intl.message(
+      '$n rejected',
+      name: 'rdRejectedN',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `{n} pending`
+  String rdPendingN(Object n) {
+    return Intl.message('$n pending', name: 'rdPendingN', desc: '', args: [n]);
+  }
+
+  /// `Answer by {date}`
+  String rdAnswerBy(Object date) {
+    return Intl.message(
+      'Answer by $date',
+      name: 'rdAnswerBy',
+      desc: '',
+      args: [date],
+    );
+  }
+
+  /// `The deadline for answering has passed.`
+  String get rdClosed {
+    return Intl.message(
+      'The deadline for answering has passed.',
+      name: 'rdClosed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirmed. Answers are closed.`
+  String get rdConfirmedClosed {
+    return Intl.message(
+      'Confirmed. Answers are closed.',
+      name: 'rdConfirmedClosed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The chair approves after the other members.`
+  String get rdChairLast {
+    return Intl.message(
+      'The chair approves after the other members.',
+      name: 'rdChairLast',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirmed`
+  String get rdConfirmed {
+    return Intl.message('Confirmed', name: 'rdConfirmed', desc: '', args: []);
+  }
+
+  /// `Under Review`
+  String get rdUnderReview {
+    return Intl.message(
+      'Under Review',
+      name: 'rdUnderReview',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your answer`
+  String get rdYourAnswer {
+    return Intl.message(
+      'Your answer',
+      name: 'rdYourAnswer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You approved`
+  String get rdYouApproved {
+    return Intl.message(
+      'You approved',
+      name: 'rdYouApproved',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You rejected`
+  String get rdYouRejected {
+    return Intl.message(
+      'You rejected',
+      name: 'rdYouRejected',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No answer yet`
+  String get rdNoAnswer {
+    return Intl.message(
+      'No answer yet',
+      name: 'rdNoAnswer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No answer yet`
+  String get rdNoAnswerOther {
+    return Intl.message(
+      'No answer yet',
+      name: 'rdNoAnswerOther',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You can approve once the other members have answered. You can reject at any time.`
+  String get rdChairWaits {
+    return Intl.message(
+      'You can approve once the other members have answered. You can reject at any time.',
+      name: 'rdChairWaits',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reject`
+  String get rdReject {
+    return Intl.message('Reject', name: 'rdReject', desc: '', args: []);
+  }
+
+  /// `Approve`
+  String get rdApprove {
+    return Intl.message('Approve', name: 'rdApprove', desc: '', args: []);
+  }
+
+  /// `Members' answers`
+  String get rdAnswers {
+    return Intl.message(
+      'Members\' answers',
+      name: 'rdAnswers',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Approved`
+  String get rdApprovedState {
+    return Intl.message(
+      'Approved',
+      name: 'rdApprovedState',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Rejected`
+  String get rdRejectedState {
+    return Intl.message(
+      'Rejected',
+      name: 'rdRejectedState',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reject the Minutes?`
+  String get rdRejectMinQ {
+    return Intl.message(
+      'Reject the Minutes?',
+      name: 'rdRejectMinQ',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `What should be corrected?`
+  String get rdFixWhat {
+    return Intl.message(
+      'What should be corrected?',
+      name: 'rdFixWhat',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You approved the minutes`
+  String get rdMinApproved {
+    return Intl.message(
+      'You approved the minutes',
+      name: 'rdMinApproved',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your rejection was sent`
+  String get rdMinRejected {
+    return Intl.message(
+      'Your rejection was sent',
+      name: 'rdMinRejected',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your reason: {reason}`
+  String rdYourReason(Object reason) {
+    return Intl.message(
+      'Your reason: $reason',
+      name: 'rdYourReason',
+      desc: '',
+      args: [reason],
+    );
+  }
+
+  /// `Recommendations`
+  String get rdRecs {
+    return Intl.message('Recommendations', name: 'rdRecs', desc: '', args: []);
+  }
+
+  /// `{n} in total`
+  String rdTotalN(Object n) {
+    return Intl.message('$n in total', name: 'rdTotalN', desc: '', args: [n]);
+  }
+
+  /// `No recommendations yet`
+  String get rdNoneYet {
+    return Intl.message(
+      'No recommendations yet',
+      name: 'rdNoneYet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{n} to answer`
+  String rdToAnswerN(Object n) {
+    return Intl.message(
+      '$n to answer',
+      name: 'rdToAnswerN',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `Parent committee`
+  String get rdParentL {
+    return Intl.message(
+      'Parent committee',
+      name: 'rdParentL',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This committee`
+  String get rdThisOne {
+    return Intl.message(
+      'This committee',
+      name: 'rdThisOne',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sub-committees ({n})`
+  String rdSubsL(Object n) {
+    return Intl.message(
+      'Sub-committees ($n)',
+      name: 'rdSubsL',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `Raise a Recommendation`
+  String get rdRaise {
+    return Intl.message(
+      'Raise a Recommendation',
+      name: 'rdRaise',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `To {name}`
+  String rdToName(Object name) {
+    return Intl.message('To $name', name: 'rdToName', desc: '', args: [name]);
+  }
+
+  /// `From {name}`
+  String rdFromName(Object name) {
+    return Intl.message(
+      'From $name',
+      name: 'rdFromName',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Received`
+  String get rdReceived {
+    return Intl.message('Received', name: 'rdReceived', desc: '', args: []);
+  }
+
+  /// `Raised by Us`
+  String get rdRaisedTab {
+    return Intl.message(
+      'Raised by Us',
+      name: 'rdRaisedTab',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pending`
+  String get rdPending {
+    return Intl.message('Pending', name: 'rdPending', desc: '', args: []);
+  }
+
+  /// `Approved`
+  String get rdApprovedRec {
+    return Intl.message('Approved', name: 'rdApprovedRec', desc: '', args: []);
+  }
+
+  /// `Rejected`
+  String get rdRejectedRec {
+    return Intl.message('Rejected', name: 'rdRejectedRec', desc: '', args: []);
+  }
+
+  /// `Withdrawn`
+  String get rdWithdrawnRec {
+    return Intl.message(
+      'Withdrawn',
+      name: 'rdWithdrawnRec',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Raised by {name}`
+  String rdRaisedBy(Object name) {
+    return Intl.message(
+      'Raised by $name',
+      name: 'rdRaisedBy',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Answered by {name}`
+  String rdAnsweredBy(Object name) {
+    return Intl.message(
+      'Answered by $name',
+      name: 'rdAnsweredBy',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Waiting for the parent committee`
+  String get rdWaitParent {
+    return Intl.message(
+      'Waiting for the parent committee',
+      name: 'rdWaitParent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No recommendations`
+  String get rdEmptyT {
+    return Intl.message(
+      'No recommendations',
+      name: 'rdEmptyT',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Recommendations raised to or from this committee will show here.`
+  String get rdEmptyS {
+    return Intl.message(
+      'Recommendations raised to or from this committee will show here.',
+      name: 'rdEmptyS',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This committee has no parent or sub-committees.`
+  String get rdNoTree {
+    return Intl.message(
+      'This committee has no parent or sub-committees.',
+      name: 'rdNoTree',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nothing received yet`
+  String get rdNoReceived {
+    return Intl.message(
+      'Nothing received yet',
+      name: 'rdNoReceived',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nothing raised yet`
+  String get rdNoRaised {
+    return Intl.message(
+      'Nothing raised yet',
+      name: 'rdNoRaised',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Title`
+  String get rdTitleL {
+    return Intl.message('Title', name: 'rdTitleL', desc: '', args: []);
+  }
+
+  /// `Details (optional)`
+  String get rdDetailsL {
+    return Intl.message(
+      'Details (optional)',
+      name: 'rdDetailsL',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The parent committee sees the title and the details.`
+  String get rdDetailsHint {
+    return Intl.message(
+      'The parent committee sees the title and the details.',
+      name: 'rdDetailsHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Raise`
+  String get rdRaiseGo {
+    return Intl.message('Raise', name: 'rdRaiseGo', desc: '', args: []);
+  }
+
+  /// `The recommendation was raised`
+  String get rdRaisedDone {
+    return Intl.message(
+      'The recommendation was raised',
+      name: 'rdRaisedDone',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Approve This Recommendation?`
+  String get rdApproveRecQ {
+    return Intl.message(
+      'Approve This Recommendation?',
+      name: 'rdApproveRecQ',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reject This Recommendation?`
+  String get rdRejectRecQ {
+    return Intl.message(
+      'Reject This Recommendation?',
+      name: 'rdRejectRecQ',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `A note for the sub-committee (optional)`
+  String get rdNoteL {
+    return Intl.message(
+      'A note for the sub-committee (optional)',
+      name: 'rdNoteL',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The sub-committee sees your answer and this note.`
+  String get rdNoteHint {
+    return Intl.message(
+      'The sub-committee sees your answer and this note.',
+      name: 'rdNoteHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your answer was sent`
+  String get rdAnswerSent {
+    return Intl.message(
+      'Your answer was sent',
+      name: 'rdAnswerSent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Withdraw this recommendation?`
+  String get rdWithdrawRecQ {
+    return Intl.message(
+      'Withdraw this recommendation?',
+      name: 'rdWithdrawRecQ',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The parent committee will no longer see it.`
+  String get rdWithdrawRecS {
+    return Intl.message(
+      'The parent committee will no longer see it.',
+      name: 'rdWithdrawRecS',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The recommendation was withdrawn`
+  String get rdRecWithdrawn {
+    return Intl.message(
+      'The recommendation was withdrawn',
+      name: 'rdRecWithdrawn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `More decisions`
+  String get crMore {
+    return Intl.message('More decisions', name: 'crMore', desc: '', args: []);
+  }
+
+  /// `Closes in`
+  String get crClosesIn {
+    return Intl.message('Closes in', name: 'crClosesIn', desc: '', args: []);
+  }
+
+  /// `Vote now`
+  String get crVoteNow {
+    return Intl.message('Vote now', name: 'crVoteNow', desc: '', args: []);
+  }
+
+  /// `You haven't voted yet`
+  String get crYouNotVoted {
+    return Intl.message(
+      'You haven\'t voted yet',
+      name: 'crYouNotVoted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{n} decisions`
+  String crCountN(Object n) {
+    return Intl.message('$n decisions', name: 'crCountN', desc: '', args: [n]);
+  }
+
+  /// `{n} awaiting your vote`
+  String crAwaitingN(Object n) {
+    return Intl.message(
+      '$n awaiting your vote',
+      name: 'crAwaitingN',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `Vote on decisions without a meeting`
+  String get crSub {
+    return Intl.message(
+      'Vote on decisions without a meeting',
+      name: 'crSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Show decisions`
+  String get crFilterBy {
+    return Intl.message(
+      'Show decisions',
+      name: 'crFilterBy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No decisions with this status`
+  String get crEmptyFilter {
+    return Intl.message(
+      'No decisions with this status',
+      name: 'crEmptyFilter',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Check your connection and try again.`
+  String get crNfS {
+    return Intl.message(
+      'Check your connection and try again.',
+      name: 'crNfS',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Days`
+  String get crDays {
+    return Intl.message('Days', name: 'crDays', desc: '', args: []);
+  }
+
+  /// `Hours`
+  String get crHours {
+    return Intl.message('Hours', name: 'crHours', desc: '', args: []);
+  }
+
+  /// `Minutes`
+  String get crMinutes {
+    return Intl.message('Minutes', name: 'crMinutes', desc: '', args: []);
+  }
+
+  /// `{d}d {h}h`
+  String crLeftDH(Object d, Object h) {
+    return Intl.message(
+      '${d}d ${h}h',
+      name: 'crLeftDH',
+      desc: '',
+      args: [d, h],
+    );
+  }
+
+  /// `{h}h {m}m`
+  String crLeftHM(Object h, Object m) {
+    return Intl.message(
+      '${h}h ${m}m',
+      name: 'crLeftHM',
+      desc: '',
+      args: [h, m],
+    );
+  }
+
+  /// `{m}m`
+  String crLeftM(Object m) {
+    return Intl.message('${m}m', name: 'crLeftM', desc: '', args: [m]);
+  }
+
+  /// `Deadline · {time}`
+  String crDeadlineAt(Object time) {
+    return Intl.message(
+      'Deadline · $time',
+      name: 'crDeadlineAt',
+      desc: '',
+      args: [time],
+    );
+  }
+
+  /// `Closed · {outcome}`
+  String crClosedOn(Object outcome) {
+    return Intl.message(
+      'Closed · $outcome',
+      name: 'crClosedOn',
+      desc: '',
+      args: [outcome],
+    );
+  }
+
+  /// `Approval`
+  String get crApproval {
+    return Intl.message('Approval', name: 'crApproval', desc: '', args: []);
+  }
+
+  /// `{a} of {b} approve`
+  String crApproveOf(Object a, Object b) {
+    return Intl.message(
+      '$a of $b approve',
+      name: 'crApproveOf',
+      desc: '',
+      args: [a, b],
+    );
+  }
+
+  /// `Not a voter`
+  String get crNotVoterT {
+    return Intl.message('Not a voter', name: 'crNotVoterT', desc: '', args: []);
+  }
+
+  /// `Voting closed`
+  String get crClosedT {
+    return Intl.message('Voting closed', name: 'crClosedT', desc: '', args: []);
+  }
+
+  /// `Tap to open`
+  String get crOpenFile {
+    return Intl.message('Tap to open', name: 'crOpenFile', desc: '', args: []);
+  }
+
+  /// `No votes yet`
+  String get crNoReasons {
+    return Intl.message(
+      'No votes yet',
+      name: 'crNoReasons',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This week`
+  String get rpThisWeek {
+    return Intl.message('This week', name: 'rpThisWeek', desc: '', args: []);
+  }
+
+  /// `Done this year`
+  String get rpDoneYear {
+    return Intl.message(
+      'Done this year',
+      name: 'rpDoneYear',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Due this week`
+  String get rpDueWeek {
+    return Intl.message('Due this week', name: 'rpDueWeek', desc: '', args: []);
+  }
+
+  /// `{open} open · {overdue} overdue · {soon} due this week`
+  String rpTasksSub(Object open, Object overdue, Object soon) {
+    return Intl.message(
+      '$open open · $overdue overdue · $soon due this week',
+      name: 'rpTasksSub',
+      desc: '',
+      args: [open, overdue, soon],
+    );
+  }
+
+  /// `Your tasks in this committee`
+  String get rpYourTasks {
+    return Intl.message(
+      'Your tasks in this committee',
+      name: 'rpYourTasks',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tasks per member`
+  String get rpPerMember {
+    return Intl.message(
+      'Tasks per member',
+      name: 'rpPerMember',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{n} open tasks`
+  String rpOpenTasksN(Object n) {
+    return Intl.message(
+      '$n open tasks',
+      name: 'rpOpenTasksN',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `Overdue · Due {date}`
+  String rpOverdueDue(Object date) {
+    return Intl.message(
+      'Overdue · Due $date',
+      name: 'rpOverdueDue',
+      desc: '',
+      args: [date],
+    );
+  }
+
+  /// `{n} meetings held`
+  String rpHeldN(Object n) {
+    return Intl.message(
+      '$n meetings held',
+      name: 'rpHeldN',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `{n} at risk`
+  String rpAtRiskN(Object n) {
+    return Intl.message('$n at risk', name: 'rpAtRiskN', desc: '', args: [n]);
+  }
+
+  /// `Your attendance this year`
+  String get rpYourAttendance {
+    return Intl.message(
+      'Your attendance this year',
+      name: 'rpYourAttendance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `At risk`
+  String get rpAtRisk {
+    return Intl.message('At risk', name: 'rpAtRisk', desc: '', args: []);
+  }
+
+  /// `No one is near the absence limit`
+  String get rpNoneAtRisk {
+    return Intl.message(
+      'No one is near the absence limit',
+      name: 'rpNoneAtRisk',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Previous year`
+  String get rpPrevYear {
+    return Intl.message(
+      'Previous year',
+      name: 'rpPrevYear',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Next year`
+  String get rpNextYear {
+    return Intl.message('Next year', name: 'rpNextYear', desc: '', args: []);
+  }
+
+  /// `Year`
+  String get rpYear {
+    return Intl.message('Year', name: 'rpYear', desc: '', args: []);
+  }
+
+  /// `Report sections`
+  String get rpSections {
+    return Intl.message(
+      'Report sections',
+      name: 'rpSections',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open tasks`
+  String get rpOpenTasks {
+    return Intl.message('Open tasks', name: 'rpOpenTasks', desc: '', args: []);
+  }
+
+  /// `Overdue tasks`
+  String get rpOverdueTasks {
+    return Intl.message(
+      'Overdue tasks',
+      name: 'rpOverdueTasks',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Overdue decisions`
+  String get rpOverdueDecisions {
+    return Intl.message(
+      'Overdue decisions',
+      name: 'rpOverdueDecisions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Approved by circulation`
+  String get rpApprovedCirc {
+    return Intl.message(
+      'Approved by circulation',
+      name: 'rpApprovedCirc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Meetings held`
+  String get rpMeetingsHeld {
+    return Intl.message(
+      'Meetings held',
+      name: 'rpMeetingsHeld',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Attendance`
+  String get rpAttendance {
+    return Intl.message('Attendance', name: 'rpAttendance', desc: '', args: []);
+  }
+
+  /// `Carried out`
+  String get rpCarriedOut {
+    return Intl.message(
+      'Carried out',
+      name: 'rpCarriedOut',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Meetings, decisions and tasks`
+  String get rpMeetingsInsights {
+    return Intl.message(
+      'Meetings, decisions and tasks',
+      name: 'rpMeetingsInsights',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No meetings this year`
+  String get rpNoMeetings {
+    return Intl.message(
+      'No meetings this year',
+      name: 'rpNoMeetings',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No decisions this year`
+  String get rpNoDecisions {
+    return Intl.message(
+      'No decisions this year',
+      name: 'rpNoDecisions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No decisions by circulation this year`
+  String get rpNoCircs {
+    return Intl.message(
+      'No decisions by circulation this year',
+      name: 'rpNoCircs',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Decisions`
+  String get rpDecisionsTab {
+    return Intl.message(
+      'Decisions',
+      name: 'rpDecisionsTab',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Meetings`
+  String get rpMeetingsTab {
+    return Intl.message('Meetings', name: 'rpMeetingsTab', desc: '', args: []);
+  }
+
+  /// `Circulations`
+  String get rpCircsTab {
+    return Intl.message('Circulations', name: 'rpCircsTab', desc: '', args: []);
+  }
+
+  /// `{done} of {total} tasks done · {overdue} overdue`
+  String rpTasksOverdueTail(Object done, Object total, Object overdue) {
+    return Intl.message(
+      '$done of $total tasks done · $overdue overdue',
+      name: 'rpTasksOverdueTail',
+      desc: '',
+      args: [done, total, overdue],
+    );
+  }
+
+  /// `No open tasks`
+  String get rpNoTasksMember {
+    return Intl.message(
+      'No open tasks',
+      name: 'rpNoTasksMember',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{held} of {min}`
+  String rpVsMinimum(Object held, Object min) {
+    return Intl.message(
+      '$held of $min',
+      name: 'rpVsMinimum',
+      desc: '',
+      args: [held, min],
+    );
+  }
+
+  /// `now`
+  String get ntNow {
+    return Intl.message('now', name: 'ntNow', desc: '', args: []);
+  }
+
+  /// `{n} new updates`
+  String ntNewN(Object n) {
+    return Intl.message('$n new updates', name: 'ntNewN', desc: '', args: [n]);
+  }
+
+  /// `All marked as seen`
+  String get ntAllSeen {
+    return Intl.message(
+      'All marked as seen',
+      name: 'ntAllSeen',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{n} this week`
+  String ntWeekN(Object n) {
+    return Intl.message('$n this week', name: 'ntWeekN', desc: '', args: [n]);
+  }
+
+  /// `All caught up`
+  String get ntCaughtUp {
+    return Intl.message(
+      'All caught up',
+      name: 'ntCaughtUp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nothing new yet`
+  String get ntNothingNew {
+    return Intl.message(
+      'Nothing new yet',
+      name: 'ntNothingNew',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Updating…`
+  String get ntUpdating {
+    return Intl.message('Updating…', name: 'ntUpdating', desc: '', args: []);
+  }
+
+  /// `Checking for new notifications`
+  String get ntLoadT {
+    return Intl.message(
+      'Checking for new notifications',
+      name: 'ntLoadT',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Notifications will appear here as they arrive.`
+  String get ntEmptyS {
+    return Intl.message(
+      'Notifications will appear here as they arrive.',
+      name: 'ntEmptyS',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pull down to refresh`
+  String get ntPull {
+    return Intl.message(
+      'Pull down to refresh',
+      name: 'ntPull',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New`
+  String get ntNew {
+    return Intl.message('New', name: 'ntNew', desc: '', args: []);
+  }
+
+  /// `Push alerts for every update`
+  String get stPushOn {
+    return Intl.message(
+      'Push alerts for every update',
+      name: 'stPushOn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Off · no push alerts on your phone`
+  String get stPushOff {
+    return Intl.message(
+      'Off · no push alerts on your phone',
+      name: 'stPushOff',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Could not save the change. Try again.`
+  String get stSaveFail {
+    return Intl.message(
+      'Could not save the change. Try again.',
+      name: 'stSaveFail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Dark mode`
+  String get stDarkMode {
+    return Intl.message('Dark mode', name: 'stDarkMode', desc: '', args: []);
+  }
+
+  /// `Light mode`
+  String get stLightMode {
+    return Intl.message('Light mode', name: 'stLightMode', desc: '', args: []);
+  }
+
+  /// `Dark colours, easier at night`
+  String get stDarkOn {
+    return Intl.message(
+      'Dark colours, easier at night',
+      name: 'stDarkOn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Light colours`
+  String get stDarkOff {
+    return Intl.message('Light colours', name: 'stDarkOff', desc: '', args: []);
+  }
+
+  /// `Call support`
+  String get stCallSupport {
+    return Intl.message(
+      'Call support',
+      name: 'stCallSupport',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose the app language`
+  String get stLangSub {
+    return Intl.message(
+      'Choose the app language',
+      name: 'stLangSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Arabic · right to left`
+  String get stLangArSub {
+    return Intl.message(
+      'Arabic · right to left',
+      name: 'stLangArSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Left to right`
+  String get stLangEnSub {
+    return Intl.message(
+      'Left to right',
+      name: 'stLangEnSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Powered by`
+  String get stPoweredBy {
+    return Intl.message('Powered by', name: 'stPoweredBy', desc: '', args: []);
+  }
+
+  /// `Version {version}`
+  String stVersion(Object version) {
+    return Intl.message(
+      'Version $version',
+      name: 'stVersion',
+      desc: '',
+      args: [version],
+    );
+  }
+
+  /// `Not saved`
+  String get stNotSaved {
+    return Intl.message('Not saved', name: 'stNotSaved', desc: '', args: []);
+  }
+
+  /// `Saving your photo…`
+  String get stSavingPhoto {
+    return Intl.message(
+      'Saving your photo…',
+      name: 'stSavingPhoto',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `1 change`
+  String get stOneChange {
+    return Intl.message('1 change', name: 'stOneChange', desc: '', args: []);
+  }
+
+  /// `Save Changes`
+  String get stSave {
+    return Intl.message('Save Changes', name: 'stSave', desc: '', args: []);
+  }
+
+  /// `Changes saved`
+  String get stSaved {
+    return Intl.message('Changes saved', name: 'stSaved', desc: '', args: []);
+  }
+
+  /// `Photo updated`
+  String get stPhotoSaved {
+    return Intl.message(
+      'Photo updated',
+      name: 'stPhotoSaved',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Meeting Management System`
+  String get tbProduct {
+    return Intl.message(
+      'Meeting Management System',
+      name: 'tbProduct',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Main`
+  String get tbMain {
+    return Intl.message('Main', name: 'tbMain', desc: '', args: []);
+  }
+
+  /// `My Work`
+  String get tbMyWork {
+    return Intl.message('My Work', name: 'tbMyWork', desc: '', args: []);
+  }
+
+  /// `Account`
+  String get tbAccount {
+    return Intl.message('Account', name: 'tbAccount', desc: '', args: []);
+  }
+
+  /// `Committees`
+  String get tbCommittees {
+    return Intl.message('Committees', name: 'tbCommittees', desc: '', args: []);
+  }
+
+  /// `Collapse menu`
+  String get tbCollapse {
+    return Intl.message(
+      'Collapse menu',
+      name: 'tbCollapse',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Expand menu`
+  String get tbExpand {
+    return Intl.message('Expand menu', name: 'tbExpand', desc: '', args: []);
+  }
+
+  /// `Live Meeting`
+  String get auLive {
+    return Intl.message('Live Meeting', name: 'auLive', desc: '', args: []);
+  }
+
+  /// `Reports`
+  String get auReports {
+    return Intl.message('Reports', name: 'auReports', desc: '', args: []);
+  }
+
+  /// `Live, Secure Meetings`
+  String get auKicker {
+    return Intl.message(
+      'Live, Secure Meetings',
+      name: 'auKicker',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Every Committee, Meeting and Vote in One Place`
+  String get auHeadline {
+    return Intl.message(
+      'Every Committee, Meeting and Vote in One Place',
+      name: 'auHeadline',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Check in, follow the agenda live, vote, and sign the minutes, from your tablet or phone.`
+  String get auHeadSub {
+    return Intl.message(
+      'Check in, follow the agenda live, vote, and sign the minutes, from your tablet or phone.',
+      name: 'auHeadSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Secure by Design`
+  String get auFeatSecure {
+    return Intl.message(
+      'Secure by Design',
+      name: 'auFeatSecure',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Live Meetings`
+  String get auFeatLive {
+    return Intl.message(
+      'Live Meetings',
+      name: 'auFeatLive',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Arabic and English`
+  String get auFeatLang {
+    return Intl.message(
+      'Arabic and English',
+      name: 'auFeatLang',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Secure Sign-In`
+  String get auSecureSignIn {
+    return Intl.message(
+      'Secure Sign-In',
+      name: 'auSecureSignIn',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

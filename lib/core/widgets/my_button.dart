@@ -1,7 +1,8 @@
 import 'package:drawable_text/drawable_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
+import 'package:mms/core/theme/mc_colors.dart';
+import 'package:mms/core/widgets/mc/mc_logo.dart';
 
 /// Visual variants of [MyButton].
 enum MyButtonVariant { primary, tonal, outline, text, danger, dangerSoft }
@@ -54,44 +55,29 @@ class MyButton extends StatelessWidget {
   final MyButtonVariant variant;
   final MyButtonSize size;
 
-  Color get _background => switch (variant) {
-        .primary => AppColorManager.primary500,
-        .tonal => AppColorManager.primary50,
-        .outline => AppColorManager.neutral0,
-        .text => Colors.transparent,
-        .danger => AppColorManager.danger,
-        .dangerSoft => AppColorManager.dangerSoft,
-      };
-
-  Color get _pressedBackground => switch (variant) {
-        .primary => AppColorManager.primary600,
-        .tonal => AppColorManager.primary100,
-        .outline => AppColorManager.neutral25,
-        .text => AppColorManager.primary50,
-        .danger => AppColorManager.dangerText,
-        .dangerSoft => AppColorManager.dangerSoft,
-      };
-
-  Color get _foreground => switch (variant) {
-        .primary || .danger => AppColorManager.neutral0,
-        .tonal => AppColorManager.primary700,
-        .outline => AppColorManager.neutral900,
-        .text => AppColorManager.primary600,
-        .dangerSoft => AppColorManager.dangerText,
+  (Color bg, Color pressed, Color fg) _colors(McColors c) => switch (variant) {
+        .primary => (c.btn, Color.alphaBlend(c.ink.withValues(alpha: .12), c.btn), c.onBtn),
+        .tonal => (c.pSoft, c.pSoft2, c.p),
+        .outline => (c.surf, c.sub, c.ink),
+        .text => (Colors.transparent, c.pSoft, c.p),
+        .danger => (c.bad, Color.alphaBlend(c.ink.withValues(alpha: .12), c.bad), c.isDark ? c.bg : Colors.white),
+        .dangerSoft => (c.badSoft, c.badSoft, c.bad),
       };
 
   @override
   Widget build(BuildContext context) {
     final isDisabled = !enable;
+    final c = context.mc;
+    final (bg, pressed, fg) = _colors(c);
 
-    final background = isDisabled ? AppColorManager.neutral50 : (color ?? _background);
-    final foreground = isDisabled ? AppColorManager.neutral500 : (textColor ?? _foreground);
+    final background = isDisabled ? c.sub : (color ?? bg);
+    final foreground = isDisabled ? c.faint : (textColor ?? fg);
 
     final BorderSide border;
     if (isDisabled) {
-      border = const BorderSide(color: AppColorManager.neutral100);
+      border = BorderSide(color: c.line);
     } else if (variant == .outline && color == null) {
-      border = const BorderSide(color: AppColorManager.neutral200);
+      border = BorderSide(color: c.line2);
     } else {
       border = BorderSide.none;
     }
@@ -99,14 +85,7 @@ class MyButton extends StatelessWidget {
     final fontSize = size == .small ? 14.0 : 16.0;
 
     final content = loading
-        ? SizedBox(
-            height: 20.0.r,
-            width: 20.0.r,
-            child: CircularProgressIndicator(
-              strokeWidth: 2.0,
-              valueColor: AlwaysStoppedAnimation<Color>(foreground),
-            ),
-          )
+        ? McLogoLoader(size: 24.0.r, color: foreground)
         : child ??
             DrawableText(
               text: text,
@@ -133,7 +112,7 @@ class MyButton extends StatelessWidget {
           backgroundColor: WidgetStateProperty.resolveWith<Color>(
             (states) {
               if (!isDisabled && !loading && color == null && states.contains(WidgetState.pressed)) {
-                return _pressedBackground;
+                return pressed;
               }
               return background;
             },
@@ -142,7 +121,7 @@ class MyButton extends StatelessWidget {
           overlayColor: WidgetStatePropertyAll(foreground.withValues(alpha: 0.08)),
           side: WidgetStatePropertyAll(border),
           shape: WidgetStatePropertyAll(
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0.r)),
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(size == .small ? 10.0.r : size == .large ? 14.0.r : 12.0.r)),
           ),
           alignment: .center,
         ),

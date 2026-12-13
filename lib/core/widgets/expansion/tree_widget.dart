@@ -1,9 +1,9 @@
 import 'package:animated_tree_view/tree_view/tree_node.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:animated_tree_view/tree_view/tree_view.dart';
 import 'package:animated_tree_view/tree_view/widgets/expansion_indicator.dart';
 import 'package:animated_tree_view/tree_view/widgets/indent.dart';
 import 'package:flutter/material.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 
 typedef TreeWidgetBuilder<T> = Widget Function(TreeNode<T> node);
 
@@ -23,7 +23,7 @@ class TreeWidget<T> extends StatelessWidget {
         return ChevronIndicator.rightDown(
           tree: node,
           alignment: Alignment.centerLeft,
-          color: AppColorManager.mainColor,
+          color: context.mc.p,
         );
       },
       shrinkWrap: true,

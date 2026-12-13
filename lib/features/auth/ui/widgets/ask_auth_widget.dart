@@ -1,10 +1,10 @@
 import 'package:go_router/go_router.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:drawable_text/drawable_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mms/router/go_router.dart';
 
-import 'package:mms/core/strings/app_color_manager.dart';
 
 class AskAuthWidget extends StatelessWidget {
   const AskAuthWidget({super.key,  this.login});
@@ -28,7 +28,7 @@ class AskAuthWidget extends StatelessWidget {
         },
         child: DrawableText(
           text: (login ?? false) ? 'قم بالتسجيل' : 'تسجيل الدخول',
-          color: AppColorManager.mainColor,
+          color: context.mc.p,
          fontWeight: FontWeight.bold,
         ),
       ),

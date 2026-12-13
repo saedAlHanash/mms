@@ -1,11 +1,11 @@
 import 'package:collection/collection.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:drawable_text/drawable_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_multi_type/image_multi_type.dart';
 import 'package:mms/features/agendas/data/response/agendas_response.dart';
 
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:mms/core/widgets/my_card_widget.dart';
 import 'package:mms/generated/assets.dart';
 
@@ -18,7 +18,7 @@ class CommentList extends StatelessWidget {
   Widget build(BuildContext context) {
     if (comments.isEmpty) return 0.0.verticalSpace;
     return MyCardWidget(
-      cardColor: AppColorManager.lightGray,
+      cardColor: context.mc.bg,
       margin: const EdgeInsets.only(top: 10.0).r,
       radios: 0,
       child: Column(
@@ -33,7 +33,7 @@ class CommentList extends StatelessWidget {
                       drawableStart: ImageMultiType(
                         url: Assets.iconsComment,
                         color: e.isMyComment
-                            ? AppColorManager.mainColor
+                            ? context.mc.p
                             : Colors.black,
                       ),
                     ),

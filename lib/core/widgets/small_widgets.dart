@@ -1,8 +1,8 @@
 import 'package:drawable_text/drawable_text.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_multi_type/image_multi_type.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:mms/generated/assets.dart';
 import 'package:mms/generated/l10n.dart';
 
@@ -20,7 +20,7 @@ class SkeletonBox extends StatelessWidget {
       width: width,
       height: height.h,
       decoration: BoxDecoration(
-        color: AppColorManager.neutral50,
+        color: context.mc.bg,
         borderRadius: BorderRadius.circular(radius.r),
       ),
     );
@@ -40,14 +40,14 @@ class SectionHeader extends StatelessWidget {
       text: title,
       size: 17.0.sp,
       fontWeight: .w600,
-      color: AppColorManager.neutral900,
+      color: context.mc.ink,
       matchParent: true,
       drawableEnd: trailing == null
           ? null
           : DrawableText(
               text: trailing!,
               size: 13.0.sp,
-              color: AppColorManager.neutral500,
+              color: context.mc.muted,
             ),
     );
   }
@@ -69,15 +69,15 @@ class CountBadge extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 5.0.w),
       alignment: .center,
       decoration: BoxDecoration(
-        color: AppColorManager.danger,
+        color: context.mc.bad,
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: AppColorManager.neutral0, width: 2),
+        border: Border.all(color: context.mc.surf, width: 2),
       ),
       child: DrawableText(
         text: count > max ? '$max+' : '$count',
         size: 12.0.sp,
         fontWeight: .w700,
-        color: AppColorManager.neutral0,
+        color: Colors.white,
       ),
     );
   }
@@ -95,7 +95,7 @@ class CommentBubble extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.symmetric(horizontal: 12.0.w, vertical: 8.0.h),
       decoration: BoxDecoration(
-        color: AppColorManager.primary50,
+        color: context.mc.pSoft,
         borderRadius: BorderRadius.circular(10.0.r),
       ),
       child: Column(
@@ -106,20 +106,20 @@ class CommentBubble extends StatelessWidget {
             text: S.of(context).myComment,
             size: 12.0.sp,
             fontWeight: .w700,
-            color: AppColorManager.primary700,
+            color: context.mc.pIco,
             drawablePadding: 6.0.w,
             drawableStart: ImageMultiType(
               url: Assets.iconsComment,
               width: 14.0.r,
               height: 14.0.r,
-              color: AppColorManager.primary700,
+              color: context.mc.pIco,
             ),
           ),
           4.0.verticalSpace,
           DrawableText(
             text: text,
             size: 14.0.sp,
-            color: AppColorManager.neutral900,
+            color: context.mc.ink,
             matchParent: true,
           ),
         ],
@@ -152,7 +152,7 @@ class AppBottomSheet extends StatelessWidget {
       padding: EdgeInsets.only(bottom: bottomInset),
       child: Container(
         decoration: BoxDecoration(
-          color: AppColorManager.neutral0,
+          color: context.mc.surf,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24.0.r)),
         ),
         padding: EdgeInsets.fromLTRB(20.0.w, 10.0.h, 20.0.w, 24.0.h),
@@ -167,7 +167,7 @@ class AppBottomSheet extends StatelessWidget {
                   width: 40.0.w,
                   height: 4.0.h,
                   decoration: BoxDecoration(
-                    color: AppColorManager.neutral200,
+                    color: context.mc.line,
                     borderRadius: BorderRadius.circular(999),
                   ),
                 ),

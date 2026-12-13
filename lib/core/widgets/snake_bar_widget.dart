@@ -1,4 +1,5 @@
 import 'package:drawable_text/drawable_text.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_multi_type/image_multi_type.dart';
@@ -29,7 +30,7 @@ class SnakeBarWidget extends StatelessWidget {
     return DrawableText(
       text: text,
       size: 15.0.sp,
-      color: AppColorManager.neutral0,
+      color: Colors.white,
       matchParent: true,
       drawablePadding: 12.0.w,
       drawableStart: Container(
@@ -38,13 +39,13 @@ class SnakeBarWidget extends StatelessWidget {
         alignment: .center,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: isSuccess ? AppColorManager.success : AppColorManager.danger,
+          color: isSuccess ? context.mc.ok : context.mc.bad,
         ),
         child: ImageMultiType(
           url: isSuccess ? Icons.check_rounded : Icons.priority_high_rounded,
           width: 14.0.r,
           height: 14.0.r,
-          color: AppColorManager.neutral0,
+          color: Colors.white,
         ),
       ),
     );

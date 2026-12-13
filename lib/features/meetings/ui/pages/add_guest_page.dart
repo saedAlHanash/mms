@@ -1,11 +1,11 @@
 import 'package:go_router/go_router.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:drawable_text/drawable_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mms/core/app/app_provider.dart';
 import 'package:mms/core/extensions/extensions.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:mms/core/widgets/app_bar/app_bar_widget.dart';
 import 'package:mms/core/widgets/my_button.dart';
 import 'package:mms/core/widgets/my_text_form_widget.dart';
@@ -50,8 +50,8 @@ class _AddGuestPageState extends State<AddGuestPage> {
                         Container(
                           padding: EdgeInsets.symmetric(horizontal: 12.0.w, vertical: 10.0.h),
                           decoration: BoxDecoration(
-                            color: AppColorManager.neutral25,
-                            border: Border.all(color: AppColorManager.neutral50),
+                            color: context.mc.bg,
+                            border: Border.all(color: context.mc.bg),
                             borderRadius: BorderRadius.circular(10.0.r),
                           ),
                           child: Column(
@@ -60,13 +60,13 @@ class _AddGuestPageState extends State<AddGuestPage> {
                               DrawableText(
                                 text: S.of(context).suggestedFor,
                                 size: 12.0.sp,
-                                color: AppColorManager.neutral500,
+                                color: context.mc.muted,
                               ),
                               DrawableText(
                                 text: AppProvider.getCurrentMeeting.title,
                                 size: 14.0.sp,
                                 fontWeight: .w600,
-                                color: AppColorManager.neutral900,
+                                color: context.mc.ink,
                               ),
                             ],
                           ),
@@ -127,7 +127,7 @@ class _AddGuestPageState extends State<AddGuestPage> {
                       DrawableText(
                         text: S.of(context).addGuestHint,
                         size: 13.0.sp,
-                        color: AppColorManager.neutral500,
+                        color: context.mc.muted,
                         textAlign: .center,
                       ),
                       12.0.verticalSpace,

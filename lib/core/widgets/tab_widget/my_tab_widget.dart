@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:mms/core/widgets/tab_widget/circle_indicator.dart';
 
 class MyTabWidget extends StatelessWidget {
@@ -26,10 +26,10 @@ class MyTabWidget extends StatelessWidget {
             indicatorSize: TabBarIndicatorSize.tab,
             isScrollable: true,
             indicator:
-                CircleTabIndicator(color: AppColorManager.mainColor, radius: 3),
-            labelColor: AppColorManager.mainColor,
+                CircleTabIndicator(color: context.mc.p, radius: 3),
+            labelColor: context.mc.p,
 
-            unselectedLabelColor: AppColorManager.textColor,
+            unselectedLabelColor: context.mc.ink2,
 
             tabs: tabs,
           ),

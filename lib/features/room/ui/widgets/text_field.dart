@@ -1,7 +1,6 @@
 import 'package:drawable_text/drawable_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 
 class LKTextField extends StatelessWidget {
   final String label;
@@ -32,7 +31,7 @@ class LKTextField extends StatelessWidget {
             decoration: BoxDecoration(
               border: Border.all(
                 width: 1,
-                color: AppColorManager.neutral0.withValues(alpha: .3),
+                color: Colors.white.withValues(alpha: .3),
               ),
               borderRadius: BorderRadius.circular(8),
             ),

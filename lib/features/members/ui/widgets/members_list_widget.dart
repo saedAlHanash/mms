@@ -1,9 +1,9 @@
 import 'package:drawable_text/drawable_text.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_multi_type/image_multi_type.dart';
 import 'package:mms/core/extensions/extensions.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:mms/core/widgets/initials_avatar.dart';
 import 'package:mms/core/widgets/membership_badge.dart';
 import 'package:mms/features/members/data/response/member_response.dart';
@@ -23,8 +23,8 @@ class MembersListWidget extends StatelessWidget {
           Container(
             height: 64.0.h,
             padding: EdgeInsetsDirectional.only(start: 16.0.w, end: 8.0.w),
-            decoration: const BoxDecoration(
-              border: Border(bottom: BorderSide(color: AppColorManager.neutral50)),
+            decoration: BoxDecoration(
+              border: Border(bottom: BorderSide(color: context.mc.bg)),
             ),
             child: Row(
               children: [
@@ -32,20 +32,20 @@ class MembersListWidget extends StatelessWidget {
                   text: S.of(context).members,
                   size: 18.0.sp,
                   fontWeight: .w700,
-                  color: AppColorManager.neutral900,
+                  color: context.mc.ink,
                 ),
                 8.0.horizontalSpace,
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: 8.0.w),
                   decoration: BoxDecoration(
-                    color: AppColorManager.neutral50,
+                    color: context.mc.bg,
                     borderRadius: BorderRadius.circular(999),
                   ),
                   child: DrawableText(
                     text: '${members.length}',
                     size: 13.0.sp,
                     fontWeight: .w700,
-                    color: AppColorManager.neutral700,
+                    color: context.mc.ink2,
                   ),
                 ),
                 const Spacer(),
@@ -57,7 +57,7 @@ class MembersListWidget extends StatelessWidget {
                     url: Icons.close_rounded,
                     width: 22.0.r,
                     height: 22.0.r,
-                    color: AppColorManager.neutral700,
+                    color: context.mc.ink2,
                   ),
                 ),
               ],
@@ -98,7 +98,7 @@ class _MemberRow extends StatelessWidget {
                     text: member.party.name,
                     size: 15.0.sp,
                     fontWeight: .w600,
-                    color: AppColorManager.neutral900,
+                    color: context.mc.ink,
                     maxLines: 1,
                   ),
                 ),
@@ -107,14 +107,14 @@ class _MemberRow extends StatelessWidget {
                   Container(
                     padding: EdgeInsets.symmetric(horizontal: 8.0.w),
                     decoration: BoxDecoration(
-                      color: AppColorManager.neutral50,
+                      color: context.mc.bg,
                       borderRadius: BorderRadius.circular(999),
                     ),
                     child: DrawableText(
                       text: S.of(context).you,
                       size: 12.0.sp,
                       fontWeight: .w700,
-                      color: AppColorManager.neutral700,
+                      color: context.mc.ink2,
                     ),
                   ),
                 ],

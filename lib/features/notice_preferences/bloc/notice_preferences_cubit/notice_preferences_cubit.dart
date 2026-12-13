@@ -2,7 +2,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:m_cubit/m_cubit.dart';
 import 'package:mms/core/api_manager/api_service.dart';
 import 'package:mms/core/api_manager/api_url.dart';
-import 'package:mms/core/error/error_manager.dart';
 import 'package:mms/core/extensions/extensions.dart';
 import 'package:mms/core/strings/enum_manager.dart';
 import 'package:mms/core/util/pair_class.dart';
@@ -64,8 +63,8 @@ class NoticePreferencesCubit extends Cubit<NoticePreferencesInitial> {
       return true;
     }
 
+    // The settings page puts the switch back and shows its own message.
     emit(state.copyWith(statuses: CubitStatuses.error, error: response.getPairError.second));
-    showErrorFromApi(state);
     return false;
   }
   //endregion

@@ -1,6 +1,6 @@
 import 'package:drawable_text/drawable_text.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:flutter/material.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:livekit_client/livekit_client.dart';
 import 'package:mms/core/extensions/extensions.dart';
@@ -21,7 +21,7 @@ class ParticipantInfoWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: AppColorManager.black.withValues(alpha: 0.3),
+      color: context.mc.ink.withValues(alpha: 0.3),
       padding: const EdgeInsets.symmetric(
         vertical: 7,
         horizontal: 10,

@@ -1,8 +1,8 @@
 import 'package:drawable_text/drawable_text.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 
 /// Digit code input (OTP, check-in code). Always LTR.
 ///
@@ -152,7 +152,7 @@ class _PinCodeWidgetState extends State<PinCodeWidget> {
           ),
           if (_error case final error?) ...[
             8.0.verticalSpace,
-            DrawableText(text: error, size: 13.0.sp, color: AppColorManager.dangerText, textAlign: .center),
+            DrawableText(text: error, size: 13.0.sp, color: context.mc.bad, textAlign: .center),
           ],
         ],
       ),
@@ -179,12 +179,12 @@ class _Cell extends StatelessWidget {
   Widget build(BuildContext context) {
     final filled = digit != null;
     final borderColor = error
-        ? AppColorManager.danger
+        ? context.mc.bad
         : active
-        ? AppColorManager.primary500
+        ? context.mc.p
         : filled
-        ? AppColorManager.neutral300
-        : AppColorManager.neutral200;
+        ? context.mc.line2
+        : context.mc.line;
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 150),
@@ -192,17 +192,17 @@ class _Cell extends StatelessWidget {
       height: size * 1.18,
       alignment: .center,
       decoration: BoxDecoration(
-        color: filled || active ? AppColorManager.neutral0 : AppColorManager.neutral25,
+        color: filled || active ? context.mc.surf : context.mc.bg,
         borderRadius: BorderRadius.circular(12.0.r),
         border: Border.all(color: borderColor, width: active || error ? 2 : 1),
-        boxShadow: active ? [BoxShadow(color: AppColorManager.primary100, spreadRadius: 3.0.r)] : null,
+        boxShadow: active ? [BoxShadow(color: context.mc.pSoft2, spreadRadius: 3.0.r)] : null,
       ),
       child: filled
           ? DrawableText(
               text: digit!,
               size: 22.0.sp,
               fontWeight: .w700,
-              color: enabled ? AppColorManager.neutral900 : AppColorManager.neutral500,
+              color: enabled ? context.mc.ink : context.mc.muted,
             )
           : active
           ? _Caret(height: size * 0.45)
@@ -235,7 +235,7 @@ class _CaretState extends State<_Caret> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     return FadeTransition(
       opacity: _blink,
-      child: Container(width: 2, height: widget.height, color: AppColorManager.primary500),
+      child: Container(width: 2, height: widget.height, color: context.mc.p),
     );
   }
 }

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:mms/features/room/ui/widgets/video_widget.dart';
 import 'package:mms/services/pip.dart';
 
@@ -22,8 +22,8 @@ class PipHost extends StatelessWidget {
           children: [
             Offstage(offstage: inPip, child: app),
             if (inPip)
-              const ColoredBox(
-                color: AppColorManager.black,
+              ColoredBox(
+                color: context.mc.ink,
                 child: Center(child: VideoRemoteWidget()),
               ),
           ],

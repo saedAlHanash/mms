@@ -1,17 +1,15 @@
-import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:mms/core/extensions/extensions.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mms/core/util/shared_preferences.dart';
-import 'package:mms/core/widgets/app_bar/app_bar_widget.dart';
-import 'package:mms/core/widgets/my_button.dart';
-import 'package:mms/core/widgets/my_text_form_widget.dart';
+import 'package:mms/core/widgets/mc/mc.dart';
 import 'package:mms/features/auth/bloc/reset_password_cubit/reset_password_cubit.dart';
-import 'package:mms/features/auth/ui/widgets/auth_layout.dart';
+import 'package:mms/features/auth/ui/widgets/auth_kit.dart';
 import 'package:mms/generated/l10n.dart';
 import 'package:mms/router/go_router.dart';
 
+/// Recovery step 3: the new password, its strength and the confirmation.
+/// The button wakes up once every rule is met and both fields match.
 class ResetPasswordPage extends StatefulWidget {
   const ResetPasswordPage({super.key});
 
@@ -20,81 +18,132 @@ class ResetPasswordPage extends StatefulWidget {
 }
 
 class _ResetPasswordPageState extends State<ResetPasswordPage> {
-  late final ResetPasswordCubit resetPassCubit;
-  late final ResetPasswordInitial resetPassState;
-
+  late final ResetPasswordCubit resetPassCubit = context.read<ResetPasswordCubit>();
   final _formKey = GlobalKey<FormState>();
+  final _confirmFocus = FocusNode();
+  String _password = '';
+  String _confirm = '';
 
   @override
   void initState() {
-    resetPassCubit = context.read<ResetPasswordCubit>();
-    resetPassState = context.read<ResetPasswordCubit>().state;
-
     super.initState();
+    _password = resetPassCubit.state.request.password ?? '';
+    _confirm = resetPassCubit.state.request.passwordConfirmation ?? '';
+  }
+
+  @override
+  void dispose() {
+    _confirmFocus.dispose();
+    super.dispose();
+  }
+
+  bool get _matches => _confirm.isNotEmpty && _confirm == _password;
+
+  bool get _ready => AuthPasswordRules(_password).ok && _matches;
+
+  void _submit() {
+    FocusScope.of(context).unfocus();
+    if (!_ready || !_formKey.currentState!.validate()) return;
+    resetPassCubit.resetPassword();
   }
 
   @override
   Widget build(BuildContext context) {
+    final c = context.mc;
+    final s = S.of(context);
+    final mismatch = _confirm.isNotEmpty && _password.startsWith(_confirm) == false;
     return BlocListener<ResetPasswordCubit, ResetPasswordInitial>(
       listenWhen: (p, c) => c.done,
-      listener: (context, state) {
-        context.goNamed(RouteName.donePage);
-      },
-      child: Scaffold(
-        appBar: AppBarWidget(titleText: S.of(context).reset_password),
-        body: Form(
-          key: _formKey,
-          child: AuthPageLayout(
-            content: [
-              AuthHeader(
-                icon: Icons.lock_outline_rounded,
-                title: S.of(context).newPasswordTitle,
-                subtitle: S.of(context).enter_new_password_and_confirm,
+      listener: (context, state) => context.goNamed(RouteName.donePage, extra: DoneKind.passwordChanged),
+      child: AuthStepScaffold(
+        title: s.authResetBar,
+        step: 2,
+        onBackToSignIn: () {
+          AppSharedPreference.removePhone();
+          context.goNamed(RouteName.login);
+        },
+        cta: BlocBuilder<ResetPasswordCubit, ResetPasswordInitial>(
+          builder: (_, state) => McCtaButton(
+            text: s.authChangePassword,
+            icon: Symbols.key_rounded,
+            loading: state.loading,
+            enabled: _ready,
+            onTap: _submit,
+          ),
+        ),
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              McRise(
+                pop: true,
+                child: Container(
+                  width: 56,
+                  height: 56,
+                  decoration: BoxDecoration(color: c.pSoft, borderRadius: BorderRadius.circular(16)),
+                  alignment: Alignment.center,
+                  child: McIcon(Symbols.password_rounded, size: 28, color: c.pIco),
+                ),
               ),
-              28.0.verticalSpace,
-              MyTextFormOutLineWidget(
-                obscureText: true,
-                validator: (p0) => resetPassCubit.validatePassword,
-                label: S.of(context).password,
-                icon: Icons.lock_outline_rounded,
-                initialValue: resetPassCubit.state.request.password,
-                keyBordType: TextInputType.emailAddress,
-                onChanged: (val) => resetPassCubit.setPassword = val,
-              ),
-              16.0.verticalSpace,
-              MyTextFormOutLineWidget(
-                obscureText: true,
-                validator: (p0) => resetPassCubit.validateConfirmPassword,
-                label: S.of(context).confirmNewPassword,
-                icon: Icons.lock_outline_rounded,
-                initialValue: resetPassCubit.state.request.passwordConfirmation,
-                onChanged: (val) => resetPassCubit.setConfirmPassword = val,
-              ),
-            ],
-            bottom: [
-              BlocBuilder<ResetPasswordCubit, ResetPasswordInitial>(
-                builder: (_, state) {
-                  return MyButton(
-                    text: S.of(context).changePassword,
-                    loading: state.statuses.loading,
-                    onTap: () {
-                      if (!_formKey.currentState!.validate()) return;
-                      resetPassCubit.resetPassword();
-                    },
-                  );
-                },
-              ),
-              16.0.verticalSpace,
-              AuthLink(
-                text: S.of(context).backToLogin,
-                onTap: () {
-                  AppSharedPreference.removePhone();
-                  context.pushNamed(RouteName.login);
-                },
+              const SizedBox(width: 14),
+              Expanded(
+                child: McRise(step: 1, child: AuthStepTitle(title: s.authNewPassTitle, body: s.authNewPassBody)),
               ),
             ],
           ),
-        ),
+          Form(
+            key: _formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                McRise(
+                  step: 2,
+                  child: McInput(
+                    label: s.authNewPass,
+                    icon: Symbols.lock_rounded,
+                    obscure: true,
+                    ltr: true,
+                    initialValue: _password,
+                    autofillHints: const [AutofillHints.newPassword],
+                    textInputAction: TextInputAction.next,
+                    validator: (_) => resetPassCubit.validatePassword,
+                    onChanged: (v) {
+                      resetPassCubit.setPassword = v;
+                      setState(() => _password = v);
+                    },
+                    onSubmitted: (_) => _confirmFocus.requestFocus(),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                McRise(step: 3, child: AuthStrengthCard(password: _password)),
+                const SizedBox(height: 12),
+                McRise(
+                  step: 4,
+                  child: McInput(
+                    label: s.authConfirmPass,
+                    icon: Symbols.lock_reset_rounded,
+                    obscure: true,
+                    ltr: true,
+                    focusNode: _confirmFocus,
+                    initialValue: _confirm,
+                    autofillHints: const [AutofillHints.newPassword],
+                    textInputAction: TextInputAction.done,
+                    hasError: mismatch,
+                    hint: _matches ? s.authMatch : (mismatch ? s.passwordNotMatch : null),
+                    hintTone: _matches ? McHintTone.ok : McHintTone.bad,
+                    trailing: _matches ? McIcon(Symbols.check_circle_rounded, color: c.ok, fill: true) : null,
+                    validator: (_) => resetPassCubit.validateConfirmPassword,
+                    onChanged: (v) {
+                      resetPassCubit.setConfirmPassword = v;
+                      setState(() => _confirm = v);
+                    },
+                    onSubmitted: (_) => _submit(),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

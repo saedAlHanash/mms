@@ -3,7 +3,13 @@ import 'dart:convert';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:m_cubit/m_cubit.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mms/core/app/app_provider.dart';
+import 'package:mms/core/app/app_widget.dart' show ctx;
+import 'package:mms/core/injection/injection_container.dart';
+import 'package:mms/features/notification/bloc/notifications_cubit/notifications_cubit.dart';
+import 'package:mms/features/notification/ui/widgets/notification_kit.dart';
 
 import 'package:mms/core/api_manager/api_service.dart';
 import 'package:mms/core/strings/enum_manager.dart';
@@ -41,8 +47,16 @@ class FirebaseService {
       }
 
       if (title.isEmpty && body.isEmpty) return;
-      // Tapping it opens the meeting (see NotificationOpenService).
-      Note.showBigTextNotification(title: title, body: body, payload: pushTarget(message.data));
+      final target = pushTarget(message.data);
+
+      // The app is open: refresh the list and drop the in-app banner; tapping
+      // it opens what it's about (see NotificationOpenService).
+      if (!AppProvider.isNotLogin) {
+        ctx?.read<NotificationsCubit>().getData(newData: true);
+        final overlay = sl<GlobalKey<NavigatorState>>().currentState?.overlay;
+        if (NotificationBanner.show(overlay, title: title, body: body, target: target)) return;
+      }
+      Note.showBigTextNotification(title: title, body: body, payload: target);
     });
   }
 

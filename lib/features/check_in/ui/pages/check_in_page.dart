@@ -1,4 +1,5 @@
 import 'package:drawable_text/drawable_text.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -6,7 +7,6 @@ import 'package:go_router/go_router.dart';
 import 'package:image_multi_type/image_multi_type.dart';
 import 'package:m_cubit/m_cubit.dart';
 import 'package:mms/core/extensions/extensions.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:mms/core/util/my_style.dart';
 import 'package:mms/core/util/snack_bar_message.dart';
 import 'package:mms/core/widgets/app_bar/app_bar_widget.dart';
@@ -17,6 +17,7 @@ import 'package:mms/features/check_in/bloc/check_in_cubit/check_in_cubit.dart';
 import 'package:mms/features/check_in/data/response/check_in_response.dart';
 import 'package:mms/generated/l10n.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:mms/core/widgets/mc/mc_logo.dart';
 
 /// Hall check-in: scan the QR at the door, or type its six digits.
 /// Pops `true` once the arrival is recorded.
@@ -98,7 +99,7 @@ class _CheckInPageState extends State<CheckInPage> {
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
-                      const ColoredBox(color: AppColorManager.neutral900),
+                      ColoredBox(color: context.mc.ink),
                       MobileScanner(
                         controller: _scanner,
                         onDetect: _onDetect,
@@ -107,8 +108,8 @@ class _CheckInPageState extends State<CheckInPage> {
                       ),
                       if (state.loading)
                         ColoredBox(
-                          color: AppColorManager.neutral900.withValues(alpha: 0.5),
-                          child: const Center(child: CircularProgressIndicator(color: AppColorManager.neutral0)),
+                          color: context.mc.ink.withValues(alpha: 0.5),
+                          child: const Center(child: McLogoLoader(size: 56, on: McLogoOn.hero)),
                         ),
                     ],
                   ),
@@ -118,7 +119,7 @@ class _CheckInPageState extends State<CheckInPage> {
               DrawableText(
                 text: S.of(context).checkInScanHint,
                 size: 13.0.sp,
-                color: AppColorManager.neutral500,
+                color: context.mc.muted,
                 textAlign: .center,
                 matchParent: true,
               ),
@@ -136,7 +137,7 @@ class _CheckInPageState extends State<CheckInPage> {
                       text: S.of(context).checkInTypeCode,
                       size: 14.0.sp,
                       fontWeight: .w600,
-                      color: AppColorManager.neutral900,
+                      color: context.mc.ink,
                       textAlign: .center,
                       matchParent: true,
                     ),
@@ -179,8 +180,8 @@ class _Viewfinder extends StatelessWidget {
       child: CustomPaint(
         size: Size.infinite,
         painter: _ViewfinderPainter(
-          dim: AppColorManager.neutral900.withValues(alpha: 0.45),
-          corner: AppColorManager.neutral0,
+          dim: context.mc.ink.withValues(alpha: 0.45),
+          corner: context.mc.surf,
           radius: 18.0.r,
         ),
       ),
@@ -267,11 +268,11 @@ class _OrDivider extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        const Expanded(child: Divider(height: 1, color: AppColorManager.neutral100)),
+        Expanded(child: Divider(height: 1, color: context.mc.sub)),
         12.0.horizontalSpace,
-        DrawableText(text: S.of(context).or, size: 13.0.sp, color: AppColorManager.neutral500),
+        DrawableText(text: S.of(context).or, size: 13.0.sp, color: context.mc.muted),
         12.0.horizontalSpace,
-        const Expanded(child: Divider(height: 1, color: AppColorManager.neutral100)),
+        Expanded(child: Divider(height: 1, color: context.mc.sub)),
       ],
     );
   }
@@ -287,7 +288,7 @@ class _CameraError extends StatelessWidget {
   Widget build(BuildContext context) {
     final denied = error.errorCode == MobileScannerErrorCode.permissionDenied;
     return ColoredBox(
-      color: AppColorManager.neutral50,
+      color: context.mc.bg,
       child: Padding(
         padding: EdgeInsets.all(24.0.r),
         child: Column(
@@ -297,13 +298,13 @@ class _CameraError extends StatelessWidget {
               url: Icons.no_photography_outlined,
               width: 40.0.r,
               height: 40.0.r,
-              color: AppColorManager.neutral500,
+              color: context.mc.muted,
             ),
             12.0.verticalSpace,
             DrawableText(
               text: denied ? S.of(context).cameraPermissionDenied : S.of(context).cameraUnavailable,
               size: 14.0.sp,
-              color: AppColorManager.neutral700,
+              color: context.mc.ink2,
               textAlign: .center,
             ),
           ],
@@ -342,12 +343,12 @@ class _Done extends StatelessWidget {
                   width: 72.0.r,
                   height: 72.0.r,
                   alignment: .center,
-                  decoration: const BoxDecoration(shape: BoxShape.circle, color: AppColorManager.successSoft),
+                  decoration: BoxDecoration(shape: BoxShape.circle, color: context.mc.okSoft),
                   child: ImageMultiType(
                     url: Icons.check_rounded,
                     width: 40.0.r,
                     height: 40.0.r,
-                    color: AppColorManager.success,
+                    color: context.mc.ok,
                   ),
                 ),
                 16.0.verticalSpace,
@@ -355,7 +356,7 @@ class _Done extends StatelessWidget {
                   text: result.alreadyCheckedIn ? S.of(context).checkInAlready : S.of(context).checkInDone,
                   size: 18.0.sp,
                   fontWeight: .w700,
-                  color: AppColorManager.neutral900,
+                  color: context.mc.ink,
                   textAlign: .center,
                 ),
                 if (time != null) ...[
@@ -364,18 +365,18 @@ class _Done extends StatelessWidget {
                     alignment: .center,
                     spacing: 6.0.w,
                     children: [
-                      DrawableText(text: S.of(context).checkInAt, size: 14.0.sp, color: AppColorManager.neutral700),
+                      DrawableText(text: S.of(context).checkInAt, size: 14.0.sp, color: context.mc.ink2),
                       Directionality(
                         textDirection: .ltr,
                         child: DrawableText(
                           text: time.formatTime,
                           size: 14.0.sp,
                           fontWeight: .w700,
-                          color: AppColorManager.neutral900,
+                          color: context.mc.ink,
                         ),
                       ),
                       if (place.isNotEmpty)
-                        DrawableText(text: '($place)', size: 14.0.sp, color: AppColorManager.neutral700),
+                        DrawableText(text: '($place)', size: 14.0.sp, color: context.mc.ink2),
                     ],
                   ),
                 ],

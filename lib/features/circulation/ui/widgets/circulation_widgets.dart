@@ -1,168 +1,167 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:drawable_text/drawable_text.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:image_multi_type/image_multi_type.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:mms/core/strings/enum_manager.dart';
-import 'package:mms/core/widgets/status_chip.dart';
+import 'package:mms/core/widgets/mc/mc.dart';
 import 'package:mms/features/circulation/data/response/circulation_response.dart';
 import 'package:mms/generated/l10n.dart';
 
-/// "Closes in 2d 5h" (ticks every 30s), "Deadline passed", or "No deadline".
-class DeadlineCountdown extends StatefulWidget {
-  const DeadlineCountdown({super.key, required this.deadline, required this.passed, this.size = 13});
+/// MeetCore colours and icons of a vote choice.
+extension CrChoiceStyle on CirculationChoice {
+  IconData get sym => switch (this) {
+        CirculationChoice.approve => Symbols.thumb_up_rounded,
+        CirculationChoice.reject => Symbols.thumb_down_rounded,
+        CirculationChoice.abstain => Symbols.do_not_disturb_on_rounded,
+      };
 
-  final DateTime? deadline;
-  final bool passed;
-  final double size;
+  McTone get tone => switch (this) {
+        CirculationChoice.approve => McTone.ok,
+        CirculationChoice.reject => McTone.bad,
+        CirculationChoice.abstain => McTone.muted,
+      };
 
-  @override
-  State<DeadlineCountdown> createState() => _DeadlineCountdownState();
+  Color color(McColors c) => switch (this) {
+        CirculationChoice.approve => c.ok,
+        CirculationChoice.reject => c.bad,
+        CirculationChoice.abstain => c.muted,
+      };
+
+  Color soft(McColors c) => switch (this) {
+        CirculationChoice.approve => c.okSoft,
+        CirculationChoice.reject => c.badSoft,
+        CirculationChoice.abstain => c.sub,
+      };
 }
 
-class _DeadlineCountdownState extends State<DeadlineCountdown> {
-  Timer? _timer;
+/// Less than a day left.
+bool crUrgent(Circulation item) {
+  final left = item.deadline?.difference(DateTime.now());
+  return left != null && !left.isNegative && left.inHours < 24;
+}
+
+/// Past its deadline (the server's flag, or the clock).
+bool crPassed(Circulation item) =>
+    item.deadlinePassed || (item.deadline?.isBefore(DateTime.now()) ?? false);
+
+/// The card's state: tone and icon.
+(McTone, IconData) crState(Circulation item) => switch (item.status) {
+      CirculationStatus.open when crPassed(item) => (McTone.bad, Symbols.timer_off_rounded),
+      CirculationStatus.open => (crUrgent(item) ? McTone.warn : McTone.p, Symbols.timer_rounded),
+      CirculationStatus.closed => switch (item.outcome) {
+          CirculationOutcome.approved => (McTone.ok, Symbols.verified_rounded),
+          CirculationOutcome.rejected => (McTone.bad, Symbols.block_rounded),
+          null => (McTone.muted, Symbols.lock_rounded),
+        },
+      CirculationStatus.withdrawn => (McTone.muted, Symbols.undo_rounded),
+      CirculationStatus.draft => (McTone.muted, Symbols.draft_rounded),
+    };
+
+McTone crStatusTone(CirculationStatus status) => switch (status) {
+      CirculationStatus.open => McTone.ok,
+      CirculationStatus.closed => McTone.a,
+      _ => McTone.muted,
+    };
+
+/// "2d 5h", "5h 20m" or "20m".
+String crLeft(BuildContext context, Duration d) {
+  final s = S.of(context);
+  if (d.inDays > 0) return s.crLeftDH(d.inDays, d.inHours % 24);
+  if (d.inHours > 0) return s.crLeftHM(d.inHours, d.inMinutes % 60);
+  return s.crLeftM(math.max(1, d.inMinutes));
+}
+
+/// Rebuilds every 30 seconds, for countdowns.
+class CrTicker extends StatefulWidget {
+  const CrTicker({super.key, required this.builder});
+
+  final WidgetBuilder builder;
+
+  @override
+  State<CrTicker> createState() => _CrTickerState();
+}
+
+class _CrTickerState extends State<CrTicker> {
+  late final Timer _timer;
 
   @override
   void initState() {
     super.initState();
-    if (widget.deadline != null && !widget.passed) {
-      _timer = Timer.periodic(const Duration(seconds: 30), (_) => setState(() {}));
-    }
+    _timer = Timer.periodic(const Duration(seconds: 30), (_) => setState(() {}));
   }
 
   @override
   void dispose() {
-    _timer?.cancel();
+    _timer.cancel();
     super.dispose();
   }
 
-  String _left(BuildContext context, Duration d) {
-    final s = S.of(context);
-    if (d.inDays > 0) return s.closesInDaysHours(d.inDays, d.inHours % 24);
-    if (d.inHours > 0) return s.closesInHoursMinutes(d.inHours, d.inMinutes % 60);
-    return s.closesInMinutes(d.inMinutes < 1 ? 1 : d.inMinutes);
-  }
-
   @override
-  Widget build(BuildContext context) {
-    final deadline = widget.deadline;
-    final left = deadline?.difference(DateTime.now());
-    final passed = widget.passed || (left != null && left.isNegative);
-    // Under a day left: amber.
-    final urgent = !passed && left != null && left.inHours < 24;
-
-    final (text, color, icon) = deadline == null
-        ? (S.of(context).noDeadline, AppColorManager.neutral500, Icons.all_inclusive_rounded)
-        : passed
-        ? (S.of(context).deadlinePassed, AppColorManager.dangerText, Icons.timer_off_outlined)
-        : (
-            _left(context, left!),
-            urgent ? AppColorManager.warningText : AppColorManager.neutral700,
-            Icons.timer_outlined,
-          );
-
-    return DrawableText(
-      text: text,
-      size: widget.size.sp,
-      fontWeight: .w600,
-      color: color,
-      drawablePadding: 4.0.w,
-      drawableStart: ImageMultiType(url: icon, width: (widget.size + 3).r, height: (widget.size + 3).r, color: color),
-    );
-  }
+  Widget build(BuildContext context) => widget.builder(context);
 }
 
-/// List item of a circulation.
-class CirculationCard extends StatelessWidget {
-  const CirculationCard({super.key, required this.item, required this.onTap});
+/// The thin vote-distribution bar (`.sb9`): approve, reject, abstain, not voted.
+class CrSegBar extends StatelessWidget {
+  const CrSegBar({
+    super.key,
+    required this.approved,
+    required this.rejected,
+    required this.abstained,
+    required this.pending,
+    this.height = 8,
+  });
 
-  final Circulation item;
-  final VoidCallback onTap;
+  CrSegBar.of(Circulation item, {Key? key, double height = 8})
+      : this(
+          key: key,
+          approved: item.approved,
+          rejected: item.rejected,
+          abstained: item.abstained,
+          pending: item.pending,
+          height: height,
+        );
+
+  final int approved, rejected, abstained, pending;
+  final double height;
 
   @override
   Widget build(BuildContext context) {
-    final awaits = item.awaitsMyVote;
-    final radius = BorderRadius.circular(14.0.r);
+    final c = context.mc;
+    final parts = [
+      (approved, c.ok),
+      (rejected, c.bad),
+      (abstained, c.faint),
+      (pending, c.line2),
+    ].where((e) => e.$1 > 0).toList();
+    if (parts.isEmpty) parts.add((1, c.line2));
+    final still = MediaQuery.disableAnimationsOf(context);
 
-    return Material(
-      color: AppColorManager.neutral0,
-      borderRadius: radius,
-      child: InkWell(
-        borderRadius: radius,
-        onTap: onTap,
-        child: Ink(
-          padding: EdgeInsets.all(14.0.r),
-          decoration: BoxDecoration(
-            borderRadius: radius,
-            border: Border.all(
-              color: awaits ? AppColorManager.primary300 : AppColorManager.neutral100,
-              width: awaits ? 1.5 : 1,
-            ),
-          ),
-          child: Column(
-            crossAxisAlignment: .stretch,
+    return ExcludeSemantics(
+      child: SizedBox(
+        height: height,
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(begin: still ? 1 : 0, end: 1),
+          duration: const Duration(milliseconds: 700),
+          curve: Curves.easeOutCubic,
+          builder: (context, t, _) => Row(
             children: [
-              Row(
-                children: [
-                  StatusChip(colors: item.status.colors, label: item.status.label),
-                  if (item.outcome case final outcome?) ...[
-                    6.0.horizontalSpace,
-                    StatusChip(colors: outcome.colors, label: outcome.label),
-                  ],
-                  const Spacer(),
-                  if (item.numberLabel.isNotEmpty)
-                    Directionality(
-                      textDirection: .ltr,
-                      child: DrawableText(
-                        text: '#${item.numberLabel}',
-                        size: 13.0.sp,
-                        fontWeight: .w700,
-                        color: AppColorManager.neutral500,
+              for (final (i, (n, color)) in parts.indexed) ...[
+                if (i > 0) const SizedBox(width: 3),
+                Expanded(
+                  flex: n,
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: FractionallySizedBox(
+                      widthFactor: t,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(99)),
+                        child: SizedBox(height: height),
                       ),
                     ),
-                ],
-              ),
-              10.0.verticalSpace,
-              DrawableText(
-                text: item.title,
-                size: 15.0.sp,
-                fontWeight: .w700,
-                color: AppColorManager.neutral900,
-                maxLines: 2,
-              ),
-              if (item.statement.isNotEmpty) ...[
-                4.0.verticalSpace,
-                DrawableText(text: item.statement, size: 13.0.sp, color: AppColorManager.neutral500, maxLines: 2),
-              ],
-              12.0.verticalSpace,
-              Row(
-                children: [
-                  Expanded(
-                    child: item.status == CirculationStatus.open
-                        ? DeadlineCountdown(deadline: item.deadline, passed: item.deadlinePassed)
-                        : DrawableText(
-                            text: S.of(context).votesCount(item.voters - item.pending, item.voters),
-                            size: 13.0.sp,
-                            color: AppColorManager.neutral500,
-                          ),
                   ),
-                  if (awaits)
-                    StatusChip(
-                      colors: const StatusColors(
-                        dot: AppColorManager.primary500,
-                        bg: AppColorManager.primary50,
-                        fg: AppColorManager.primary700,
-                      ),
-                      label: S.of(context).awaitingYourVote,
-                      glow: true,
-                    )
-                  else if (item.myChoice case final choice?)
-                    StatusChip(colors: choice.colors, label: S.of(context).yourVoteIs(choice.label)),
-                ],
-              ),
+                ),
+              ],
             ],
           ),
         ),
@@ -171,111 +170,56 @@ class CirculationCard extends StatelessWidget {
   }
 }
 
-/// Approval weight against the half-of-all-weight line, and the counts.
-class CirculationTally extends StatelessWidget {
-  const CirculationTally({super.key, required this.item});
+/// The "#3/2026" badge (`.nb9`).
+class CrNumber extends StatelessWidget {
+  const CrNumber(this.label, {super.key, this.large = false});
 
-  final Circulation item;
+  final String label;
+  final bool large;
 
   @override
   Widget build(BuildContext context) {
-    final total = item.totalWeight <= 0 ? 1.0 : item.totalWeight;
-    final ratio = (item.approveWeight / total).clamp(0.0, 1.0);
-    final passing = item.approveWeight * 2 > item.totalWeight;
-
-    return Column(
-      crossAxisAlignment: .stretch,
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: DrawableText(
-                text: S.of(context).approvalWeight,
-                size: 13.0.sp,
-                fontWeight: .w600,
-                color: AppColorManager.neutral700,
-              ),
-            ),
-            Directionality(
-              textDirection: .ltr,
-              child: DrawableText(
-                text: '${(ratio * 100).round()}%',
-                size: 14.0.sp,
-                fontWeight: .w700,
-                color: passing ? AppColorManager.successText : AppColorManager.neutral900,
-              ),
-            ),
-          ],
-        ),
-        8.0.verticalSpace,
-        LayoutBuilder(
-          builder: (context, constraints) {
-            final width = constraints.maxWidth;
-            return SizedBox(
-              height: 14.0.h,
-              child: Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  Positioned.fill(
-                    top: 3.0.h,
-                    bottom: 3.0.h,
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(999),
-                      child: LinearProgressIndicator(
-                        value: ratio,
-                        backgroundColor: AppColorManager.neutral100,
-                        color: passing ? AppColorManager.success : AppColorManager.primary500,
-                      ),
-                    ),
-                  ),
-                  // The 50% line it has to pass.
-                  PositionedDirectional(
-                    start: width / 2 - 1,
-                    top: 0,
-                    bottom: 0,
-                    child: Container(width: 2, color: AppColorManager.neutral700),
-                  ),
-                ],
-              ),
-            );
-          },
-        ),
-        4.0.verticalSpace,
-        DrawableText(
-          text: S.of(context).approvalNeedsHalf,
-          size: 12.0.sp,
-          color: AppColorManager.neutral500,
-        ),
-        14.0.verticalSpace,
-        Row(
-          children: [
-            _Count(label: CirculationChoice.approve.label, value: item.approved, color: AppColorManager.successText),
-            _Count(label: CirculationChoice.reject.label, value: item.rejected, color: AppColorManager.dangerText),
-            _Count(label: CirculationChoice.abstain.label, value: item.abstained, color: AppColorManager.neutral700),
-            _Count(label: S.of(context).notVotedYet, value: item.pending, color: AppColorManager.neutral500),
-          ],
-        ),
-      ],
+    final c = context.mc;
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: large ? 10 : 8, vertical: large ? 5 : 3),
+      decoration: BoxDecoration(color: c.sub, borderRadius: BorderRadius.circular(99)),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          McIcon(Symbols.tag_rounded, size: large ? 16 : 14, color: c.muted),
+          const SizedBox(width: 2),
+          Directionality(
+            textDirection: TextDirection.ltr,
+            child: DrawableText(text: label, size: large ? 13.5 : 12, fontWeight: FontWeight.w800, color: c.ink2),
+          ),
+        ],
+      ),
     );
   }
 }
 
-class _Count extends StatelessWidget {
-  const _Count({required this.label, required this.value, required this.color});
+/// A soft icon tile for card headings (`.ic9`) with the title.
+class CrCardTitle extends StatelessWidget {
+  const CrCardTitle({super.key, required this.icon, required this.title, this.tone = McTone.p});
 
-  final String label;
-  final int value;
-  final Color color;
+  final IconData icon;
+  final String title;
+  final McTone tone;
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: Column(
-        children: [
-          DrawableText(text: '$value', size: 20.0.sp, fontWeight: .w700, color: color),
-          DrawableText(text: label, size: 12.0.sp, color: AppColorManager.neutral500, textAlign: .center),
-        ],
-      ),
+    final c = context.mc;
+    return Row(
+      children: [
+        McTile(icon, tone: tone, size: McTileSize.sm),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Semantics(
+            header: true,
+            child: DrawableText(text: title, size: 15, fontWeight: FontWeight.w700, color: c.ink),
+          ),
+        ),
+      ],
     );
   }
 }

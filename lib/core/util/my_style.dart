@@ -4,6 +4,7 @@ import 'package:image_multi_type/image_multi_type.dart';
 
 import 'package:mms/core/app/app_provider.dart';
 import 'package:mms/core/strings/app_color_manager.dart';
+import 'package:mms/core/widgets/mc/mc_logo.dart';
 
 class MyStyle {
 //region margin/padding
@@ -36,17 +37,17 @@ class MyStyle {
 
   //region shadows
   static const elevation1 = [
-    BoxShadow(color: Color(0x0F1D1922), blurRadius: 2, offset: Offset(0, 1)),
-    BoxShadow(color: Color(0x0F1D1922), blurRadius: 8, offset: Offset(0, 2)),
+    BoxShadow(color: Color(0x0D101828), blurRadius: 2, offset: Offset(0, 1)),
+    BoxShadow(color: Color(0x0A101828), blurRadius: 8, offset: Offset(0, 2)),
   ];
 
   static const elevation2 = [
-    BoxShadow(color: Color(0x1F1D1922), blurRadius: 24, offset: Offset(0, 8)),
+    BoxShadow(color: Color(0x1F101828), blurRadius: 40, offset: Offset(0, 16)),
   ];
 
   /// Upward shadow for bottom-anchored panels.
   static const elevationTop = [
-    BoxShadow(color: Color(0x2E1D1922), blurRadius: 24, offset: Offset(0, -8)),
+    BoxShadow(color: Color(0x1F101828), blurRadius: 24, offset: Offset(0, -8)),
   ];
   //endregion
 
@@ -83,13 +84,15 @@ class MyStyle {
         color: AppColorManager.mainColor,
       );
 
+  /// The app's loader (the logo wave). [color] is the background it sits on:
+  /// on a dark one the mark turns white.
   static Widget loadingWidget({Color? color, double? size}) {
     final p = Padding(
       padding: const EdgeInsets.all(8.0).r,
       child: Center(
-        child: CircularProgressIndicator.adaptive(
-          backgroundColor: color,
-          valueColor: AlwaysStoppedAnimation<Color>(isColorDark(color) ? Colors.white : AppColorManager.mainColor),
+        child: McLogoLoader(
+          size: size == null ? 40.0.r : size * .7,
+          color: isColorDark(color) ? Colors.white : null,
         ),
       ),
     );

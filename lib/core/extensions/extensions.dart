@@ -498,7 +498,8 @@ extension MeetingH on Meeting {
   int get countPollsNotVotes {
     int i = 0;
     for (var e in polls) {
-      if (e.status == PollStatus.closed) continue;
+      // Only open polls wait for a vote (drafts aren't open yet).
+      if (e.status != PollStatus.open) continue;
       if (e.meOptionVote != null) continue;
       i += 1;
     }

@@ -1,55 +1,45 @@
-import 'package:go_router/go_router.dart';
 import 'package:drawable_text/drawable_text.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:image_multi_type/image_multi_type.dart';
-import 'package:intl/intl.dart';
 import 'package:mms/core/app/app_provider.dart';
 import 'package:mms/core/extensions/extensions.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
-import 'package:mms/core/widgets/app_bar/app_bar_widget.dart';
-import 'package:mms/core/widgets/my_card_widget.dart';
-import 'package:mms/core/widgets/refresh_widget/refresh_widget.dart';
-import 'package:mms/core/widgets/small_widgets.dart';
-import 'package:mms/core/widgets/status_chip.dart';
-import 'package:mms/features/meetings/data/response/meetings_response.dart';
-import 'package:mms/features/agendas/ui/widgets/agenda_tree_widget.dart';
-import 'package:mms/features/attendees/ui/widgets/attendees_list_widget.dart';
-import 'package:mms/features/committees/ui/widgets/drawer_btn_widget.dart';
-import 'package:mms/features/meetings/ui/widgets/absent_widget.dart';
-import 'package:mms/features/meetings/ui/widgets/discussions_tree.dart';
+import 'package:mms/core/strings/enum_manager.dart';
 import 'package:mms/core/widgets/in_app_notification.dart';
-import 'package:mms/features/meeting_hub/bloc/meeting_hub_cubit/meeting_hub_cubit.dart';
-import 'package:mms/features/meeting_hub/ui/widgets/hub_widgets.dart';
+import 'package:mms/core/widgets/mc/mc.dart';
+import 'package:mms/core/widgets/refresh_widget/refresh_widget.dart';
 import 'package:mms/features/agenda_request/bloc/my_agenda_requests_cubit/my_agenda_requests_cubit.dart';
-import 'package:mms/features/agenda_request/ui/widgets/agenda_requests_section.dart';
-import 'package:mms/features/interest/bloc/meeting_interests_cubit/meeting_interests_cubit.dart';
-import 'package:mms/features/meeting_live/bloc/meeting_live_cubit/meeting_live_cubit.dart';
-import 'package:mms/features/meeting_live/ui/widgets/meeting_live_panel.dart';
-import 'package:mms/features/check_in/ui/widgets/check_in_card.dart';
-import 'package:mms/features/check_in/ui/widgets/check_in_code_entry.dart';
-import 'package:mms/features/quorum/bloc/quorum_cubit/quorum_cubit.dart';
-import 'package:mms/features/quorum/ui/widgets/quorum_card.dart';
 import 'package:mms/features/agenda_request/bloc/review_agenda_requests_cubit/review_agenda_requests_cubit.dart';
 import 'package:mms/features/agenda_request/ui/widgets/review_requests_section.dart';
+import 'package:mms/features/committees/ui/widgets/committee_kit.dart';
 import 'package:mms/features/hall_service/bloc/hall_services_cubit/hall_services_cubit.dart';
 import 'package:mms/features/hall_service/ui/widgets/hall_services_section.dart';
-import 'package:mms/features/absence/ui/widgets/absence_requests_section.dart';
-import 'package:mms/features/minutes/bloc/minutes_cubit/minutes_cubit.dart';
-import 'package:mms/features/minutes/ui/widgets/minutes_section.dart';
-import 'package:mms/features/decision/ui/widgets/decisions_section.dart';
-import 'package:mms/services/pip.dart';
-
-import 'package:mms/core/strings/enum_manager.dart';
-import 'package:mms/core/util/my_style.dart';
-import 'package:mms/generated/l10n.dart';
-import 'package:mms/router/go_router.dart';
-import 'package:mms/features/room/bloc/room_cubit/room_cubit.dart';
-import 'package:mms/features/room/ui/pages/live_kit_page.dart';
+import 'package:mms/features/interest/bloc/meeting_interests_cubit/meeting_interests_cubit.dart';
+import 'package:mms/features/meeting_hub/bloc/meeting_hub_cubit/meeting_hub_cubit.dart';
+import 'package:mms/features/meeting_hub/ui/widgets/hub_widgets.dart';
+import 'package:mms/features/meeting_live/bloc/meeting_live_cubit/meeting_live_cubit.dart';
+import 'package:mms/features/meeting_live/ui/widgets/live_view.dart';
 import 'package:mms/features/meetings/bloc/add_absence_cubit/add_absence_cubit.dart';
 import 'package:mms/features/meetings/bloc/meeting_cubit/meeting_cubit.dart';
+import 'package:mms/features/meetings/data/response/meetings_response.dart';
+import 'package:mms/features/meetings/ui/widgets/meeting_pass.dart';
+import 'package:mms/features/meetings/ui/widgets/meeting_tabs.dart';
+import 'package:mms/features/minutes/bloc/minutes_cubit/minutes_cubit.dart';
+import 'package:mms/features/minutes/ui/widgets/minutes_section.dart';
+import 'package:mms/features/quorum/bloc/quorum_cubit/quorum_cubit.dart';
+import 'package:mms/features/quorum/ui/widgets/quorum_card.dart';
+import 'package:mms/features/room/bloc/room_cubit/room_cubit.dart';
+import 'package:mms/features/room/ui/pages/live_kit_page.dart';
+import 'package:mms/generated/l10n.dart';
+import 'package:mms/services/pip.dart';
 
+/// The meeting (S5): the band with the title, committee and state, the
+/// "pass" on its edge (date, time, place, mode, countdown and the role's
+/// actions), then tabs that stay on top while scrolling. Before and during
+/// the meeting: agenda, people, files, votes (and the lead tools); after
+/// it: decisions, minutes, agenda and people. While it runs (S6) the band
+/// shows the live state and the clock, the live view takes the pass's
+/// place, and the online call sits in a dock at the bottom.
 class MeetingPage extends StatefulWidget {
   const MeetingPage({super.key});
 
@@ -63,6 +53,33 @@ class _MeetingPageState extends State<MeetingPage> with WidgetsBindingObserver {
   MeetingHubCubit get _hubCubit => context.read<MeetingHubCubit>();
 
   MeetingLiveCubit get _liveCubit => context.read<MeetingLiveCubit>();
+
+  /// The tab the user picked (null: the first tab of the meeting's state).
+  MeetingTab? _tab;
+
+  /// Whether the online call panel is open (the pass's "Join" opens it).
+  final _callOpen = ValueNotifier(false);
+
+  final _tabsKey = GlobalKey();
+
+  /// The topic of a vote that was just opened (the toast on the live view).
+  String? _voteTopic;
+  int _voteSeq = 0;
+
+  /// Shows [tab] and scrolls the page so the tabs sit on top.
+  void _goTo(MeetingTab tab) {
+    HapticFeedback.selectionClick();
+    setState(() => _tab = tab);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final ctx = _tabsKey.currentContext;
+      if (ctx == null || !ctx.mounted) return;
+      Scrollable.ensureVisible(
+        ctx,
+        duration: MediaQuery.disableAnimationsOf(ctx) ? Duration.zero : const Duration(milliseconds: 380),
+        curve: Curves.easeOutCubic,
+      );
+    });
+  }
 
   /// The live state is followed only while the meeting is running.
   void _syncLive(Meeting meeting) {
@@ -78,9 +95,9 @@ class _MeetingPageState extends State<MeetingPage> with WidgetsBindingObserver {
     }
     if (MinutesSection.showsFor(meeting)) {
       context.read<MinutesCubit>().getData(
-            minuteId: meeting.minutes.effectiveId,
-            isLead: meeting.callerMembershipType?.isLead ?? false,
-          );
+        minuteId: meeting.minutes.effectiveId,
+        isLead: meeting.callerMembershipType?.isLead ?? false,
+      );
     }
   }
 
@@ -107,6 +124,7 @@ class _MeetingPageState extends State<MeetingPage> with WidgetsBindingObserver {
   void dispose() {
     InAppNotification.hide();
     PipService.disarm();
+    _callOpen.dispose();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -155,6 +173,16 @@ class _MeetingPageState extends State<MeetingPage> with WidgetsBindingObserver {
               return;
             }
             _meetingCubit.applyHubMessage(message);
+            // While the meeting runs, an opened vote shows on the live view.
+            if (message.event == SocketEvents.pollStatusUpdated &&
+                _meetingCubit.state.result.status == MeetingStatus.running &&
+                int.tryParse('${message.data['status']}') == 1) {
+              setState(() {
+                _voteTopic = '${message.data['topic'] ?? ''}';
+                _voteSeq++;
+              });
+              return;
+            }
             showHubNotification(context, message);
           },
         ),
@@ -180,479 +208,471 @@ class _MeetingPageState extends State<MeetingPage> with WidgetsBindingObserver {
               if (!entered && context.mounted) Navigator.of(context).pop(result);
             },
             child: Scaffold(
-                    appBar: AppBarWidget(
-                      titleText: S.of(context).meeting,
-                      actions: const [ ActionBarMemberWidget()],
-                    ),
-                    endDrawer: Drawer(
-                      width: 320.0.w,
-                      backgroundColor: AppColorManager.neutral0,
-                      surfaceTintColor: AppColorManager.neutral0,
-                      shape: const RoundedRectangleBorder(),
-                      child: BlocBuilder<MeetingCubit, MeetingInitial>(
-                        builder: (context, state) {
-                          return AttendeesListWidget(meeting: state.result);
-                        },
-                      ),
-                    ),
-                    body: BlocBuilder<MeetingCubit, MeetingInitial>(
-                      builder: (context, state) {
-                        final item = state.result;
-                        final isRunning = item.status == MeetingStatus.running;
-                        final showSkeleton = state.loading && item.id.isEmpty;
+              backgroundColor: context.mc.bg,
+              body: BlocBuilder<MeetingCubit, MeetingInitial>(
+                builder: (context, state) {
+                  final item = state.result;
+                  if (state.loading && item.id.isEmpty) return const _MeetingSkeleton();
+                  final isRunning = item.status == MeetingStatus.running;
+                  final all = meetingTabsFor(item);
+                  // Tablet: people and files sit in a column beside the tabs.
+                  final wide = context.wide;
+                  final side = wide
+                      ? [
+                          for (final t in const [MeetingTab.people, MeetingTab.files])
+                            if (all.contains(t)) t,
+                        ]
+                      : const <MeetingTab>[];
+                  final tabs = [
+                    for (final t in all)
+                      if (!side.contains(t)) t,
+                  ];
+                  final tab = _tab != null && tabs.contains(_tab) ? _tab! : tabs.first;
+                  final pad = wide ? 24.0 : McLayout.gutter(context);
+                  final quorum = QuorumCard.showsFor(item);
 
-                        return Stack(
-                          children: [
-                            RefreshWidget(
-                              onRefresh: () => context.read<MeetingCubit>().getData(newData: true),
-                              isLoading: state.loading,
-                              child: showSkeleton
-                                  ? const _MeetingSkeleton()
-                                  : ListView(
-                                      padding: EdgeInsets.fromLTRB(
-                                        20.0.w,
-                                        16.0.h,
-                                        20.0.w,
-                                        isRunning ? 120.0.h : 32.0.h,
-                                      ),
-                                      children: [
-                                        _MeetingInfoCard(meeting: item),
-                                        if (CheckInCard.showsFor(item)) ...[
-                                          16.0.verticalSpace,
-                                          CheckInCard(meeting: item),
-                                        ],
-                                        if (CheckInCodeEntry.showsFor(item)) ...[
-                                          16.0.verticalSpace,
-                                          CheckInCodeEntry(meeting: item),
-                                        ],
-                                        if (QuorumCard.showsFor(item)) QuorumCard(meeting: item),
-                                        if (isRunning) ...[
-                                          16.0.verticalSpace,
-                                          const MeetingLivePanel(),
-                                        ],
-                                        if (AbsentWidget.showsFor(item)) AbsentWidget(meeting: item),
-                                        24.0.verticalSpace,
-                                        _VotesCard(pending: item.countPollsNotVotes),
-                                        24.0.verticalSpace,
-                                        SectionHeader(
-                                          title: S.of(context).agendas,
-                                          trailing: item.agendaItems.isEmpty
+                  return Stack(
+                    children: [
+                      RefreshWidget(
+                        onRefresh: () => context.read<MeetingCubit>().getData(newData: true),
+                        isLoading: state.loading,
+                        child: CustomScrollView(
+                          slivers: [
+                            SliverToBoxAdapter(
+                              child: McOverlap(
+                                overlap: 42,
+                                top: _band(item),
+                                bottom: Padding(
+                                  padding: EdgeInsets.symmetric(horizontal: wide ? 24 : 16),
+                                  child: isRunning
+                                      ? LiveView(
+                                          meeting: item,
+                                          toast: _voteTopic == null
                                               ? null
-                                              : S.of(context).itemsCount(item.agendaItems.length),
-                                        ),
-                                        10.0.verticalSpace,
-                                        AgendaTreeWidget(
-                                          agendas: item.agendaItems,
-                                          canDeclareInterest: item.status != MeetingStatus.archived &&
-                                              item.status != MeetingStatus.canceled,
-                                        ),
-                                        AgendaRequestsSection(meeting: item),
-                                        if (AbsenceRequestsSection.showsFor(item)) AbsenceRequestsSection(meeting: item),
-                                        if (ReviewRequestsSection.showsFor(item)) ReviewRequestsSection(meeting: item),
-                                        if (HallServicesSection.showsFor(item)) HallServicesSection(meeting: item),
-                                        if (item.discussions.isNotEmpty) ...[
-                                          24.0.verticalSpace,
-                                          SectionHeader(
-                                            title: S.of(context).discussions,
-                                            trailing: S.of(context).discussionsCount(item.discussions.length),
+                                              : LiveVoteToast(
+                                                  key: ValueKey(_voteSeq),
+                                                  topic: _voteTopic!,
+                                                  onVote: () {
+                                                    setState(() => _voteTopic = null);
+                                                    _goTo(MeetingTab.votes);
+                                                  },
+                                                  onDone: () => setState(() => _voteTopic = null),
+                                                ),
+                                        )
+                                      : McRise(
+                                          step: 3,
+                                          child: MeetingPass(
+                                            meeting: item,
+                                            tabs: tabs,
+                                            onTab: _goTo,
+                                            onJoin: () => _callOpen.value = true,
                                           ),
-                                          10.0.verticalSpace,
-                                          DiscussionsTree(discussions: item.discussions),
-                                        ],
-                                        if (DecisionsSection.showsFor(item)) DecisionsSection(meeting: item),
-                                        if (MinutesSection.showsFor(item)) MinutesSection(meeting: item),
-                                        // GoalListWidget(goals: item.goals),
-                                      ],
-                                    ),
+                                        ),
+                                ),
+                              ),
                             ),
-                            if (isRunning)
-                              Align(alignment: Alignment.bottomCenter, child: _VideoCall()),
+                            // While it runs, the live view has its own quorum ring.
+                            if (quorum && !isRunning)
+                              SliverPadding(
+                                padding: EdgeInsets.fromLTRB(pad, 6, pad, 0),
+                                sliver: SliverToBoxAdapter(child: QuorumCard(meeting: item)),
+                              ),
+                            if (isRunning) const SliverToBoxAdapter(child: SizedBox(height: 6)),
+                            McStickyTabs(
+                              label: S.of(context).mtSections,
+                              child: KeyedSubtree(
+                                key: _tabsKey,
+                                child: McTabs(
+                                  index: tabs.indexOf(tab),
+                                  onChanged: (i) {
+                                    HapticFeedback.selectionClick();
+                                    setState(() => _tab = tabs[i]);
+                                  },
+                                  items: [for (final t in tabs) meetingTabItem(context, item, t)],
+                                ),
+                              ),
+                            ),
+                            SliverPadding(
+                              padding: EdgeInsets.fromLTRB(
+                                pad,
+                                0,
+                                pad,
+                                MediaQuery.paddingOf(context).bottom + (isRunning ? 120 : 28),
+                              ),
+                              sliver: SliverToBoxAdapter(
+                                child: _withSide(
+                                  item,
+                                  side,
+                                  AnimatedSwitcher(
+                                    duration: MediaQuery.disableAnimationsOf(context)
+                                        ? Duration.zero
+                                        : const Duration(milliseconds: 260),
+                                    transitionBuilder: (child, a) => FadeTransition(
+                                      opacity: a,
+                                      child: SlideTransition(
+                                        position: Tween(begin: const Offset(0, .03), end: Offset.zero).animate(a),
+                                        child: child,
+                                      ),
+                                    ),
+                                    layoutBuilder: (current, previous) => Stack(
+                                      alignment: Alignment.topCenter,
+                                      children: [...previous, ?current],
+                                    ),
+                                    child: KeyedSubtree(
+                                      key: ValueKey(tab),
+                                      child: MeetingTabPanel(meeting: item, tab: tab),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
                           ],
-                        );
-                      },
-                    ),
-                  ),
+                        ),
+                      ),
+                      if (isRunning)
+                        Align(
+                          alignment: Alignment.bottomCenter,
+                          child: _VideoCall(open: _callOpen),
+                        ),
+                    ],
+                  );
+                },
+              ),
+            ),
           );
         },
+      ),
+    );
+  }
+
+  /// The tab's panel, with [side] panels in a column beside it on a tablet.
+  Widget _withSide(Meeting item, List<MeetingTab> side, Widget panel) {
+    if (side.isEmpty) return panel;
+    return Padding(
+      padding: const EdgeInsets.only(top: 14),
+      child: McTwoColumns(
+        gap: 20,
+        start: panel,
+        end: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final (i, t) in side.indexed) ...[
+              if (i > 0) const SizedBox(height: 18),
+              Builder(
+                builder: (context) {
+                  final info = meetingTabItem(context, item, t);
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 4),
+                    child: Row(
+                      children: [
+                        McTile(info.icon, size: McTileSize.sm),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: DrawableText(
+                            text: info.label,
+                            size: 16,
+                            fontWeight: FontWeight.w700,
+                            color: context.mc.ink,
+                          ),
+                        ),
+                        if ((info.count ?? 0) > 0) McCount(info.count!, tone: McTone.p),
+                      ],
+                    ),
+                  );
+                },
+              ),
+              MeetingTabPanel(meeting: item, tab: t),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ---------------------------------------------------------------- band --
+
+  Widget _band(Meeting item) {
+    final c = context.mc;
+    final role = item.callerMembershipType;
+    final (_, strong) = c.tone(role == null ? McTone.p : committeeTone(role));
+    final (_, statusIcon, statusLabel) = meetingStatusChip(context, item, DateTime.now());
+    final running = item.status == MeetingStatus.running;
+    return McHeroBand(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (running)
+            McHeroBar(title: S.of(context).lvTitle, actions: const [LiveHubChip()])
+          else
+            McHeroBar(title: S.of(context).meeting),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              McRise(
+                step: 1,
+                pop: true,
+                child: Container(
+                  width: 64,
+                  height: 64,
+                  decoration: BoxDecoration(
+                    color: c.surf,
+                    borderRadius: BorderRadius.circular(20),
+                    boxShadow: const [BoxShadow(color: Color(0x2E000000), offset: Offset(0, 10), blurRadius: 22)],
+                  ),
+                  alignment: Alignment.center,
+                  child: McIcon(
+                    role == null ? Symbols.event_rounded : committeeIcon(role),
+                    size: 30,
+                    color: strong,
+                    fill: true,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: McRise(
+                  step: 2,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Semantics(
+                        header: true,
+                        child: DrawableText(
+                          text: item.title,
+                          size: 21,
+                          fontWeight: FontWeight.w700,
+                          color: c.heroInk,
+                          maxLines: 3,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      if (running)
+                        LiveBandPill(committee: item.committeeName)
+                      else
+                        McGlassPill(
+                          items: [
+                            if (item.committeeName.isNotEmpty) (Symbols.groups_rounded, item.committeeName),
+                            (statusIcon, statusLabel),
+                          ],
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
 }
 
 class _VideoCall extends StatefulWidget {
-  const _VideoCall();
+  const _VideoCall({required this.open});
+
+  /// Shared with the page so the pass's "Join" can open the panel.
+  final ValueNotifier<bool> open;
 
   @override
   State<_VideoCall> createState() => _VideoCallState();
 }
 
 class _VideoCallState extends State<_VideoCall> {
-  bool isOpen = false;
+  bool get isOpen => widget.open.value;
 
-  /// Status pill of the online panel, derived from the room state only.
-  (String, Color, Color) _status(BuildContext context, RoomInitial room) {
+  set isOpen(bool v) => widget.open.value = v;
+
+  void _changed() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    widget.open.addListener(_changed);
+  }
+
+  @override
+  void didUpdateWidget(covariant _VideoCall oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.open != widget.open) {
+      oldWidget.open.removeListener(_changed);
+      widget.open.addListener(_changed);
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.open.removeListener(_changed);
+    super.dispose();
+  }
+
+  /// Status chip of the online panel, derived from the room state only.
+  (String, McTone) _status(BuildContext context, RoomInitial room) {
+    final s = S.of(context);
     final local = room.result.localParticipant;
-    if (!room.result.connectionState.isConnected || local == null) {
-      return (S.of(context).notConnected, PollStatus.closed.colors.bg, AppColorManager.neutral700);
-    }
-    if (local.permissions.isSuspend) {
-      return (S.of(context).suspended, AppColorManager.warningSoft, AppColorManager.warningText);
-    }
-    if (!local.permissions.canPublish) {
-      return (S.of(context).listenOnly, AppColorManager.warningSoft, AppColorManager.warningText);
-    }
-    return (S.of(context).connected, AppColorManager.successSoft, AppColorManager.successText);
+    if (!room.result.connectionState.isConnected || local == null) return (s.lvNotConnected, McTone.muted);
+    if (local.permissions.isSuspend) return (s.lvSuspended, McTone.warn);
+    if (!local.permissions.canPublish) return (s.lvListenOnly, McTone.warn);
+    return (s.lvConnected, McTone.ok);
   }
 
   @override
   Widget build(BuildContext context) {
+    final c = context.mc;
+    final s = S.of(context);
     return BlocBuilder<MeetingCubit, MeetingInitial>(
       builder: (context, state) {
-        final from = state.result.fromDate;
         // The chair and the secretary get the host token (mute, remove, share).
         final isHost = state.result.callerMembershipType?.isLead ?? false;
 
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (!isOpen)
-              // Collapsed: dark "meeting is live" bar.
-              Container(
-                padding: EdgeInsets.fromLTRB(20.0.w, 14.0.h, 20.0.w, 20.0.h),
-                decoration: BoxDecoration(
-                  color: AppColorManager.primary900,
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(20.0.r)),
-                  boxShadow: MyStyle.elevationTop,
-                ),
-                child: SafeArea(
-                  top: false,
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 44.0.r,
-                        height: 44.0.r,
-                        alignment: .center,
+        return BlocBuilder<RoomCubit, RoomInitial>(
+          builder: (context, room) {
+            final connected = room.result.connectionState.isConnected;
+            final inCall = connected ? room.result.remoteParticipants.length + 1 : 0;
+            final (label, tone) = _status(context, room);
+
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (!isOpen)
+                  // Collapsed: the dark dock (`.dock6`).
+                  SafeArea(
+                    top: false,
+                    minimum: const EdgeInsets.only(bottom: 12),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: Container(
+                        padding: const EdgeInsetsDirectional.fromSTEB(12, 12, 12, 12),
                         decoration: BoxDecoration(
-                          color: AppColorManager.primary800,
-                          borderRadius: BorderRadius.circular(12.0.r),
+                          color: c.hero,
+                          borderRadius: BorderRadius.circular(22),
+                          boxShadow: c.shadowLg,
                         ),
-                        child: Container(
-                          width: 10.0.r,
-                          height: 10.0.r,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: MeetingStatus.running.colors.dot,
-                            boxShadow: [
-                              BoxShadow(
-                                color: MeetingStatus.running.colors.dot.withValues(alpha: 0.3),
-                                spreadRadius: 4.0.r,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      12.0.horizontalSpace,
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: .start,
-                          mainAxisSize: .min,
+                        child: Row(
                           children: [
-                            DrawableText(
-                              text: S.of(context).meetingRunningNow,
-                              size: 15.0.sp,
-                              fontWeight: .w700,
-                              color: AppColorManager.neutral0,
+                            Container(
+                              width: 44,
+                              height: 44,
+                              decoration: BoxDecoration(color: c.heroChip, borderRadius: BorderRadius.circular(14)),
+                              alignment: Alignment.center,
+                              child: McIcon(Symbols.videocam_rounded, color: c.heroInk, fill: true),
                             ),
-                            if (from != null)
-                              Row(
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisSize: MainAxisSize.min,
                                 children: [
                                   DrawableText(
-                                    text: S.of(context).startedAt,
-                                    size: 12.0.sp,
-                                    color: AppColorManager.primary200,
+                                    text: s.lvOnline,
+                                    size: 14.5,
+                                    fontWeight: FontWeight.w700,
+                                    color: c.heroInk,
+                                    maxLines: 1,
                                   ),
-                                  4.0.horizontalSpace,
-                                  Directionality(
-                                    textDirection: .ltr,
-                                    child: DrawableText(
-                                      text: from.formatTime,
-                                      size: 12.0.sp,
-                                      color: AppColorManager.primary200,
-                                    ),
+                                  DrawableText(
+                                    text: connected ? s.lvInCall(inCall) : s.lvNotJoined,
+                                    size: 12,
+                                    color: c.heroMuted,
+                                    maxLines: 1,
                                   ),
                                 ],
                               ),
+                            ),
+                            const SizedBox(width: 8),
+                            Material(
+                              color: c.heroBtn,
+                              borderRadius: BorderRadius.circular(99),
+                              child: InkWell(
+                                borderRadius: BorderRadius.circular(99),
+                                onTap: () => setState(() => isOpen = true),
+                                child: Container(
+                                  height: 44,
+                                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                                  alignment: Alignment.center,
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      McIcon(
+                                        connected ? Symbols.open_in_full_rounded : Symbols.video_call_rounded,
+                                        size: 18,
+                                        color: c.heroBtnInk,
+                                      ),
+                                      const SizedBox(width: 6),
+                                      DrawableText(
+                                        text: connected ? s.lvOpen : (isHost ? s.lvJoinHost : s.lvJoin),
+                                        size: 13.5,
+                                        fontWeight: FontWeight.w700,
+                                        color: c.heroBtnInk,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
                           ],
                         ),
                       ),
-                      Material(
-                        color: AppColorManager.neutral0,
-                        borderRadius: BorderRadius.circular(8.0.r),
-                        child: InkWell(
-                          borderRadius: BorderRadius.circular(8.0.r),
-                          onTap: () => setState(() => isOpen = true),
-                          child: Container(
-                            height: 44.0.r,
-                            padding: EdgeInsets.symmetric(horizontal: 18.0.w),
-                            alignment: .center,
-                            child: DrawableText(
-                              text: isHost ? S.of(context).joinAsHost : S.of(context).join,
-                              size: 15.0.sp,
-                              fontWeight: .w700,
-                              color: AppColorManager.primary700,
-                              drawablePadding: 8.0.w,
-                              drawableStart: ImageMultiType(
-                                url: Icons.videocam_outlined,
-                                width: 18.0.r,
-                                height: 18.0.r,
-                                color: AppColorManager.primary700,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              )
-            else
-              // Open: header with status pill and collapse button.
-              Container(
-                padding: EdgeInsets.fromLTRB(20.0.w, 8.0.h, 20.0.w, 0),
-                decoration: BoxDecoration(
-                  color: AppColorManager.neutral0,
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(20.0.r)),
-                  boxShadow: MyStyle.elevationTop,
-                ),
-                child: BlocBuilder<RoomCubit, RoomInitial>(
-                  builder: (context, room) {
-                    final (label, bg, fg) = _status(context, room);
-                    return Row(
+                    ),
+                  )
+                else
+                  // Open: collapse, title and the call's state.
+                  Container(
+                    padding: const EdgeInsetsDirectional.fromSTEB(6, 8, 16, 4),
+                    decoration: BoxDecoration(
+                      color: c.surf,
+                      borderRadius: const BorderRadius.vertical(top: Radius.circular(22)),
+                      boxShadow: c.shadowLg,
+                    ),
+                    child: Row(
                       children: [
+                        IconButton(
+                          tooltip: s.lvCollapse,
+                          constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+                          onPressed: () => setState(() => isOpen = false),
+                          icon: McIcon(Symbols.keyboard_arrow_down_rounded, color: c.ink2),
+                        ),
                         Expanded(
                           child: DrawableText(
-                            text: S.of(context).onlineMeeting,
-                            size: 16.0.sp,
-                            fontWeight: .w700,
-                            color: AppColorManager.neutral900,
+                            text: s.lvOnline,
+                            size: 15.5,
+                            fontWeight: FontWeight.w700,
+                            color: c.ink,
+                            maxLines: 1,
                           ),
                         ),
-                        if (isHost) ...[
-                          StatusChip(colors: MembershipType.chair.badge, label: S.of(context).host),
-                          8.0.horizontalSpace,
-                        ],
-                        Container(
-                          padding: EdgeInsets.symmetric(horizontal: 10.0.w),
-                          decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(999)),
-                          child: DrawableText(text: label, size: 12.0.sp, fontWeight: .w600, color: fg),
-                        ),
-                        IconButton(
-                          tooltip: S.of(context).collapse,
-                          constraints: BoxConstraints(minWidth: 44.0.r, minHeight: 44.0.r),
-                          onPressed: () => setState(() => isOpen = false),
-                          icon: ImageMultiType(
-                            url: Icons.keyboard_arrow_down_rounded,
-                            width: 24.0.r,
-                            height: 24.0.r,
-                            color: AppColorManager.neutral700,
+                        Flexible(
+                          child: Wrap(
+                            spacing: 6,
+                            runSpacing: 4,
+                            alignment: WrapAlignment.end,
+                            children: [
+                              if (isHost) McChip(s.lvHost, tone: McTone.p, icon: Symbols.star_rounded),
+                              if (connected)
+                                McChip(s.lvInCall(inCall), tone: McTone.muted, icon: Symbols.group_rounded),
+                              McChip(label, tone: tone, dot: true),
+                            ],
                           ),
                         ),
                       ],
-                    );
-                  },
+                    ),
+                  ),
+                // The LiveKit panel stays mounted (same as before) and shows itself when open.
+                Container(
+                  color: c.surf,
+                  padding: isOpen ? const EdgeInsets.fromLTRB(16, 4, 16, 16) : EdgeInsets.zero,
+                  child: LiveKitPage(
+                    isOpen: isOpen,
+                    link: state.result.onlineMeetingUrl,
+                    token: state.result.joinToken,
+                  ),
                 ),
-              ),
-            // The LiveKit panel stays mounted (same as before) and shows itself when open.
-            Container(
-              color: AppColorManager.neutral0,
-              padding: isOpen ? EdgeInsets.fromLTRB(20.0.w, 4.0.h, 20.0.w, 20.0.h) : EdgeInsets.zero,
-              child: LiveKitPage(
-                isOpen: isOpen,
-                link: state.result.onlineMeetingUrl,
-                token: state.result.joinToken,
-              ),
-            ),
-          ],
+              ],
+            );
+          },
         );
       },
-    );
-  }
-}
-
-/// Committee + status, title, date / time / place.
-class _MeetingInfoCard extends StatelessWidget {
-  const _MeetingInfoCard({required this.meeting});
-
-  final Meeting meeting;
-
-  Widget _row(IconData icon, Widget child) {
-    return Row(
-      children: [
-        ImageMultiType(url: icon, width: 17.0.r, height: 17.0.r, color: AppColorManager.neutral500),
-        8.0.horizontalSpace,
-        Flexible(child: child),
-      ],
-    );
-  }
-
-  Widget _text(String text, {bool ltr = false}) {
-    final widget = DrawableText(text: text, size: 14.0.sp, color: AppColorManager.neutral700);
-    return ltr ? Directionality(textDirection: .ltr, child: widget) : widget;
-  }
-
-  /// "Monday 2026/11/09" (weekday localized, date in Latin digits).
-  Widget _dayRow(BuildContext context, IconData icon, DateTime date, {String? prefix, bool withTime = false}) {
-    final locale = Localizations.localeOf(context).languageCode;
-    return _row(
-      icon,
-      Row(
-        mainAxisSize: .min,
-        children: [
-          Flexible(child: _text('${prefix == null ? '' : '$prefix '}${DateFormat.EEEE(locale).format(date)}')),
-          6.0.horizontalSpace,
-          _text(withTime ? date.formatDateTime : date.formatDate, ltr: true),
-        ],
-      ),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final from = meeting.fromDate;
-    final to = meeting.toDate;
-    final sameDay = from != null && to != null && from.year == to.year && from.month == to.month && from.day == to.day;
-
-    return MyCardWidget(
-      tone: .soft,
-      padding: EdgeInsets.all(16.0.r),
-      margin: EdgeInsets.zero,
-      child: Column(
-        crossAxisAlignment: .start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: DrawableText(
-                  text: meeting.committeeName,
-                  size: 13.0.sp,
-                  fontWeight: .w600,
-                  color: AppColorManager.primary600,
-                  maxLines: 1,
-                ),
-              ),
-              8.0.horizontalSpace,
-              StatusChip.meeting(meeting.status),
-            ],
-          ),
-          8.0.verticalSpace,
-          DrawableText(
-            text: meeting.title,
-            size: 20.0.sp,
-            fontWeight: .w700,
-            color: AppColorManager.neutral900,
-            matchParent: true,
-          ),
-          8.0.verticalSpace,
-          if (from != null && (to == null || sameDay)) ...[
-            _dayRow(context, Icons.calendar_today_outlined, from),
-            6.0.verticalSpace,
-            _row(
-              Icons.access_time_rounded,
-              _text('${from.formatTime}${to == null ? '' : ' – ${to.formatTime}'}', ltr: true),
-            ),
-          ] else if (from != null && to != null) ...[
-            _dayRow(context, Icons.not_started_outlined, from, prefix: S.of(context).fromLabel, withTime: true),
-            6.0.verticalSpace,
-            _dayRow(context, Icons.event_available_outlined, to, prefix: S.of(context).toLabel, withTime: true),
-          ],
-          if (meeting.hijriDate.isNotEmpty) ...[
-            6.0.verticalSpace,
-            _row(Icons.event_note_outlined, _text('${S.of(context).hijriDate}: ${meeting.hijriDate}')),
-          ],
-          if (meeting.mode case final mode?) ...[
-            6.0.verticalSpace,
-            _row(mode.icon, _text(mode.label)),
-          ],
-          if (meeting.meetingPlace.isNotEmpty) ...[
-            6.0.verticalSpace,
-            _row(Icons.place_outlined, _text(meeting.meetingPlace)),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-/// Whole card opens the votes page.
-class _VotesCard extends StatelessWidget {
-  const _VotesCard({required this.pending});
-
-  final int pending;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: AppColorManager.primary50,
-      shape: RoundedRectangleBorder(
-        side: const BorderSide(color: AppColorManager.primary100),
-        borderRadius: BorderRadius.circular(12.0.r),
-      ),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(12.0.r),
-        onTap: () => context.pushNamed(RouteName.votes, extra: context.read<MeetingCubit>()),
-        child: Padding(
-          padding: EdgeInsets.all(14.0.r),
-          child: Row(
-            children: [
-              Container(
-                width: 44.0.r,
-                height: 44.0.r,
-                alignment: .center,
-                decoration: BoxDecoration(
-                  color: AppColorManager.primary500,
-                  borderRadius: BorderRadius.circular(12.0.r),
-                ),
-                child: ImageMultiType(
-                  url: Icons.how_to_vote_outlined,
-                  width: 22.0.r,
-                  height: 22.0.r,
-                  color: AppColorManager.neutral0,
-                ),
-              ),
-              12.0.horizontalSpace,
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: .start,
-                  mainAxisSize: .min,
-                  children: [
-                    DrawableText(
-                      text: S.of(context).votesTitle,
-                      size: 16.0.sp,
-                      fontWeight: .w700,
-                      color: AppColorManager.neutral900,
-                    ),
-                    DrawableText(
-                      text: pending > 0 ? S.of(context).votesPending(pending) : S.of(context).noVotesPending,
-                      size: 13.0.sp,
-                      color: AppColorManager.primary700,
-                    ),
-                  ],
-                ),
-              ),
-              if (pending > 0) ...[
-                CountBadge(count: pending, size: 24),
-                8.0.horizontalSpace,
-              ],
-              ImageMultiType(
-                url: Icons.arrow_forward_ios_rounded,
-                width: 18.0.r,
-                height: 18.0.r,
-                color: AppColorManager.neutral500,
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }
@@ -663,15 +683,37 @@ class _MeetingSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: EdgeInsets.fromLTRB(20.0.w, 16.0.h, 20.0.w, 32.0.h),
+      padding: EdgeInsets.zero,
       children: [
-        const SkeletonBox(height: 182, radius: 16),
-        24.0.verticalSpace,
-        const SkeletonBox(height: 72, radius: 12),
-        24.0.verticalSpace,
-        SkeletonBox(width: 120.0.w, height: 20, radius: 6),
-        10.0.verticalSpace,
-        const SkeletonBox(height: 240, radius: 12),
+        McOverlap(
+          overlap: 42,
+          top: McHeroBand(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                McHeroBar(title: S.of(context).meeting),
+                const SizedBox(height: 12),
+                const SizedBox(height: 64),
+              ],
+            ),
+          ),
+          bottom: const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16),
+            child: McSkel(height: 380, radius: 26),
+          ),
+        ),
+        const Padding(
+          padding: EdgeInsets.fromLTRB(16, 14, 16, 0),
+          child: Column(
+            children: [
+              McSkel(height: 96, radius: 24),
+              SizedBox(height: 14),
+              McSkel(height: 120, radius: 20),
+              SizedBox(height: 10),
+              McSkel(height: 120, radius: 20),
+            ],
+          ),
+        ),
       ],
     );
   }

@@ -1,10 +1,10 @@
 import 'package:drawable_text/drawable_text.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:group_button/group_button.dart';
 import 'package:mms/core/widgets/spinner_widget.dart';
 
-import 'package:mms/core/strings/app_color_manager.dart';
 
 class MyCheckboxWidget extends StatefulWidget {
   const MyCheckboxWidget({
@@ -53,7 +53,7 @@ class _MyCheckboxWidgetState extends State<MyCheckboxWidget> {
                 text: value.name ?? '',
                 maxLines: 1,
                 matchParent: true,
-                color: selected ? AppColorManager.primary700 : AppColorManager.neutral700,
+                color: selected ? context.mc.pIco : context.mc.ink2,
                 size: 16.0.sp,
                 drawablePadding: 10.0.w,
                 drawableStart: _RadioDot(selected: selected),
@@ -84,9 +84,9 @@ class _RadioDot extends StatelessWidget {
       height: 20.0.r,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: AppColorManager.neutral0,
+        color: context.mc.surf,
         border: Border.all(
-          color: selected ? AppColorManager.primary500 : AppColorManager.neutral500,
+          color: selected ? context.mc.p : context.mc.muted,
           width: selected ? 6.0.r : 2.0.r,
         ),
       ),

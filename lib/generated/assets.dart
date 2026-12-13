@@ -3,9 +3,6 @@ class Assets {
   Assets._();
 
   static const String assetsConfig = 'assets/config.json';
-  static const String fontsCairo = 'assets/fonts/cairo.ttf';
-  static const String fontsCairoBold = 'assets/fonts/cairo_bold.ttf';
-  static const String fontsCairoSemiBold = 'assets/fonts/cairo_semi_bold.ttf';
   static const String iconsCalendar = 'assets/icons/calendar.svg';
   static const String iconsCall = 'assets/icons/call.svg';
   static const String iconsComment = 'assets/icons/comment.svg';
@@ -20,6 +17,9 @@ class Assets {
   static const String iconsLocater = 'assets/icons/locater.svg';
   static const String iconsLogin = 'assets/icons/login.svg';
   static const String iconsLogo = 'assets/icons/logo.svg';
+  static const String iconsMeetcoreLogoDark = 'assets/icons/meetcore_logo_dark.svg';
+  static const String iconsMeetcoreLogoHero = 'assets/icons/meetcore_logo_hero.svg';
+  static const String iconsMeetcoreLogoLight = 'assets/icons/meetcore_logo_light.svg';
   static const String iconsMembers = 'assets/icons/members.svg';
   static const String iconsPassword = 'assets/icons/password.svg';
   static const String iconsPhone = 'assets/icons/phone.svg';

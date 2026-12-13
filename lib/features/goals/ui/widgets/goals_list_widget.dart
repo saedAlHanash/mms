@@ -1,9 +1,9 @@
 import 'package:drawable_text/drawable_text.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_multi_type/image_multi_type.dart';
 import 'package:mms/core/extensions/extensions.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:mms/core/widgets/empty_state_widget.dart';
 import 'package:mms/core/widgets/icon_tile.dart';
 import 'package:mms/features/goals/data/response/goals_response.dart';
@@ -57,8 +57,8 @@ class _GoalCardState extends State<_GoalCard> {
     return Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: AppColorManager.neutral0,
-        border: Border.all(color: AppColorManager.neutral100),
+        color: context.mc.surf,
+        border: Border.all(color: context.mc.sub),
         borderRadius: BorderRadius.circular(12.0.r),
       ),
       child: Column(
@@ -84,12 +84,12 @@ class _GoalCardState extends State<_GoalCard> {
                             text: goal.name,
                             size: 15.0.sp,
                             fontWeight: .w700,
-                            color: AppColorManager.neutral900,
+                            color: context.mc.ink,
                           ),
                           DrawableText(
                             text: S.of(context).tasksCount(goal.tasks.length),
                             size: 13.0.sp,
-                            color: AppColorManager.neutral500,
+                            color: context.mc.muted,
                           ),
                         ],
                       ),
@@ -101,7 +101,7 @@ class _GoalCardState extends State<_GoalCard> {
                         url: Icons.keyboard_arrow_down_rounded,
                         width: 22.0.r,
                         height: 22.0.r,
-                        color: AppColorManager.neutral500,
+                        color: context.mc.muted,
                       ),
                     ),
                   ],
@@ -115,8 +115,8 @@ class _GoalCardState extends State<_GoalCard> {
             child: !_open || goal.tasks.isEmpty
                 ? const SizedBox(width: double.infinity)
                 : Container(
-                    decoration: const BoxDecoration(
-                      border: Border(top: BorderSide(color: AppColorManager.neutral50)),
+                    decoration: BoxDecoration(
+                      border: Border(top: BorderSide(color: context.mc.bg)),
                     ),
                     child: Column(
                       children: [
@@ -124,7 +124,7 @@ class _GoalCardState extends State<_GoalCard> {
                           if (i > 0)
                             Padding(
                               padding: EdgeInsets.symmetric(horizontal: 14.0.w),
-                              child: const Divider(height: 1, color: AppColorManager.neutral50),
+                              child: Divider(height: 1, color: context.mc.bg),
                             ),
                           _TaskWidget(task: goal.tasks[i]),
                         ],
@@ -148,7 +148,7 @@ class _TaskWidget extends StatelessWidget {
       crossAxisAlignment: .start,
       mainAxisSize: .min,
       children: [
-        DrawableText(text: label, size: 12.0.sp, color: AppColorManager.neutral500),
+        DrawableText(text: label, size: 12.0.sp, color: context.mc.muted),
         Row(
           mainAxisSize: .min,
           children: [
@@ -160,7 +160,7 @@ class _TaskWidget extends StatelessWidget {
                 text: date?.formatDate ?? '—',
                 size: 13.0.sp,
                 fontWeight: .w600,
-                color: AppColorManager.neutral900,
+                color: context.mc.ink,
               ),
             ),
           ],
@@ -180,7 +180,7 @@ class _TaskWidget extends StatelessWidget {
             text: task.name,
             size: 15.0.sp,
             fontWeight: .w600,
-            color: AppColorManager.neutral900,
+            color: context.mc.ink,
             matchParent: true,
           ),
           if (task.description.isNotEmpty) ...[
@@ -188,7 +188,7 @@ class _TaskWidget extends StatelessWidget {
             DrawableText(
               text: task.description,
               size: 13.0.sp,
-              color: AppColorManager.neutral500,
+              color: context.mc.muted,
               matchParent: true,
             ),
           ],
@@ -201,7 +201,7 @@ class _TaskWidget extends StatelessWidget {
                   context,
                   S.of(context).startDate,
                   Icons.not_started_rounded,
-                  AppColorManager.success,
+                  context.mc.ok,
                   task.startDate,
                 ),
               ),
@@ -211,7 +211,7 @@ class _TaskWidget extends StatelessWidget {
                   context,
                   S.of(context).dueDate,
                   Icons.edit_calendar,
-                  AppColorManager.warning,
+                  context.mc.warn,
                   task.dueDate,
                 ),
               ),

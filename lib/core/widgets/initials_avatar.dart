@@ -1,8 +1,8 @@
 import 'package:drawable_text/drawable_text.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_multi_type/circle_image_widget.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:mms/generated/assets.dart';
 
 /// Circle with the first letter of [name]: `primary100` / `primary700`.
@@ -23,12 +23,12 @@ class InitialsAvatar extends StatelessWidget {
       width: size.r,
       height: size.r,
       alignment: .center,
-      decoration: const BoxDecoration(shape: BoxShape.circle, color: AppColorManager.primary100),
+      decoration: BoxDecoration(shape: BoxShape.circle, color: context.mc.pSoft2),
       child: DrawableText(
         text: _initial,
         size: (size * 0.4).sp,
         fontWeight: .w700,
-        color: AppColorManager.primary700,
+        color: context.mc.pIco,
       ),
     );
   }

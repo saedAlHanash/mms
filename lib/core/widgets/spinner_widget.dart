@@ -1,11 +1,11 @@
 import 'package:collection/collection.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:drawable_text/drawable_text.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_multi_type/image_multi_type.dart';
 
-import 'package:mms/core/strings/app_color_manager.dart';
 
 class SpinnerWidget<T> extends StatefulWidget {
   const SpinnerWidget({
@@ -49,7 +49,7 @@ class SpinnerWidgetState<T> extends State<SpinnerWidget<T>> {
         if (widget.hintLabel != null)
           DrawableText(
             text: widget.hintLabel ?? '',
-            color: AppColorManager.grey,
+            color: context.mc.muted,
             size: 14.0.sp,
             matchParent: true,
             padding: const EdgeInsets.symmetric(horizontal: 12.0).r,
@@ -68,8 +68,8 @@ class SpinnerWidgetState<T> extends State<SpinnerWidget<T>> {
                   color: (item.id != -1)
                       ? (item.enable)
                             ? Colors.black
-                            : AppColorManager.grey.withValues(alpha: 0.7)
-                      : AppColorManager.grey.withValues(alpha: 0.7),
+                            : context.mc.muted.withValues(alpha: 0.7)
+                      : context.mc.muted.withValues(alpha: 0.7),
                   drawableStart: item.icon,
                   drawablePadding: 15.0.w,
                 ),
@@ -103,7 +103,7 @@ class SpinnerWidgetState<T> extends State<SpinnerWidget<T>> {
             decoration:
                 widget.decoration ??
                 BoxDecoration(
-                  color: AppColorManager.f9,
+                  color: context.mc.bg,
                   borderRadius: BorderRadius.all(Radius.circular(10.0.r)),
                 ),
             elevation: 0,
@@ -173,7 +173,7 @@ class SpinnerOutlineTitle extends StatelessWidget {
         DrawableText(
           selectable: false,
           text: label,
-          color: AppColorManager.black,
+          color: context.mc.ink,
           padding: const EdgeInsets.symmetric(horizontal: 10.0).w,
           size: 18.0.sp,
         ),
@@ -189,7 +189,7 @@ class SpinnerOutlineTitle extends StatelessWidget {
           expanded: expanded,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12.0.r),
-            border: Border.all(color: AppColorManager.grey, width: 1.0.r),
+            border: Border.all(color: context.mc.muted, width: 1.0.r),
           ),
         ),
       ],

@@ -1,9 +1,9 @@
 import 'package:drawable_text/drawable_text.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_multi_type/image_multi_type.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:mms/core/strings/enum_manager.dart';
 import 'package:mms/core/util/snack_bar_message.dart';
 import 'package:mms/core/widgets/my_button.dart';
@@ -49,14 +49,14 @@ class AgendaRequestsSection extends StatelessWidget {
                       height: 44.0.r,
                       alignment: .center,
                       decoration: BoxDecoration(
-                        color: AppColorManager.primary50,
+                        color: context.mc.pSoft,
                         borderRadius: BorderRadius.circular(12.0.r),
                       ),
                       child: ImageMultiType(
                         url: Icons.post_add_rounded,
                         width: 24.0.r,
                         height: 24.0.r,
-                        color: AppColorManager.primary500,
+                        color: context.mc.p,
                       ),
                     ),
                     12.0.horizontalSpace,
@@ -68,13 +68,13 @@ class AgendaRequestsSection extends StatelessWidget {
                             text: S.of(context).agendaProposals,
                             size: 15.0.sp,
                             fontWeight: .w700,
-                            color: AppColorManager.neutral900,
+                            color: context.mc.ink,
                           ),
                           2.0.verticalSpace,
                           DrawableText(
                             text: open ? S.of(context).agendaProposalsHint : S.of(context).agendaProposalsClosed,
                             size: 13.0.sp,
-                            color: AppColorManager.neutral500,
+                            color: context.mc.muted,
                           ),
                         ],
                       ),
@@ -92,7 +92,7 @@ class AgendaRequestsSection extends StatelessWidget {
                       url: Icons.add_rounded,
                       width: 20.0.r,
                       height: 20.0.r,
-                      color: AppColorManager.primary600,
+                      color: context.mc.pIco,
                     ),
                     onTap: () => ProposeItemSheet.show(
                       context,
@@ -107,10 +107,10 @@ class AgendaRequestsSection extends StatelessWidget {
                     text: S.of(context).myProposals(mine.length),
                     size: 12.0.sp,
                     fontWeight: .w600,
-                    color: AppColorManager.neutral500,
+                    color: context.mc.muted,
                   ),
                   for (final item in mine) ...[
-                    const Divider(height: 24, color: AppColorManager.neutral100),
+                    Divider(height: 24, color: context.mc.sub),
                     _ProposalRow(item: item, deleting: state.deletingId == item.id),
                   ],
                 ],
@@ -155,7 +155,7 @@ class _ProposalRow extends StatelessWidget {
                 text: item.title,
                 size: 14.0.sp,
                 fontWeight: .w600,
-                color: AppColorManager.neutral900,
+                color: context.mc.ink,
                 maxLines: 3,
               ),
             ),
@@ -165,21 +165,21 @@ class _ProposalRow extends StatelessWidget {
         ),
         if (item.note.isNotEmpty) ...[
           4.0.verticalSpace,
-          DrawableText(text: item.note, size: 13.0.sp, color: AppColorManager.neutral500, maxLines: 3),
+          DrawableText(text: item.note, size: 13.0.sp, color: context.mc.muted, maxLines: 3),
         ],
         if (item.hasAttachment && item.mediaOriginalFileName.isNotEmpty) ...[
           6.0.verticalSpace,
           DrawableText(
             text: item.mediaOriginalFileName,
             size: 12.0.sp,
-            color: AppColorManager.neutral700,
+            color: context.mc.ink2,
             maxLines: 1,
             drawablePadding: 4.0.w,
             drawableStart: ImageMultiType(
               url: Icons.attach_file_rounded,
               width: 16.0.r,
               height: 16.0.r,
-              color: AppColorManager.neutral500,
+              color: context.mc.muted,
             ),
           ),
         ],
@@ -188,13 +188,13 @@ class _ProposalRow extends StatelessWidget {
           Container(
             padding: EdgeInsets.all(10.0.r),
             decoration: BoxDecoration(
-              color: AppColorManager.dangerSoft,
+              color: context.mc.badSoft,
               borderRadius: BorderRadius.circular(10.0.r),
             ),
             child: DrawableText(
               text: '${S.of(context).rejectionReason}: ${item.reason}',
               size: 13.0.sp,
-              color: AppColorManager.dangerText,
+              color: context.mc.bad,
               matchParent: true,
             ),
           ),

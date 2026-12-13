@@ -1,10 +1,10 @@
 import 'package:drawable_text/drawable_text.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:m_cubit/m_cubit.dart';
 import 'package:mms/core/app/app_provider.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:mms/core/strings/enum_manager.dart';
 import 'package:mms/core/util/snack_bar_message.dart';
 import 'package:mms/core/widgets/icon_tile.dart';
@@ -53,7 +53,7 @@ class AbsentWidget extends StatelessWidget {
                         text: status == null ? s.cantAttend : s.yourAbsenceRequest,
                         size: 15.0.sp,
                         fontWeight: .w700,
-                        color: AppColorManager.neutral900,
+                        color: context.mc.ink,
                       ),
                       2.0.verticalSpace,
                       DrawableText(
@@ -64,7 +64,7 @@ class AbsentWidget extends StatelessWidget {
                           AbsenceStatus.rejected => s.absenceRejectedHint,
                         },
                         size: 13.0.sp,
-                        color: AppColorManager.neutral500,
+                        color: context.mc.muted,
                       ),
                     ],
                   ),
@@ -77,7 +77,7 @@ class AbsentWidget extends StatelessWidget {
             ),
             if (mine != null && mine.reason.isNotEmpty) ...[
               10.0.verticalSpace,
-              DrawableText(text: mine.reason, size: 13.0.sp, color: AppColorManager.neutral700, maxLines: 4),
+              DrawableText(text: mine.reason, size: 13.0.sp, color: context.mc.ink2, maxLines: 4),
             ],
             if (status == null) ...[
               12.0.verticalSpace,

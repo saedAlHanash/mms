@@ -1,6 +1,6 @@
 import 'package:mms/features/room/ui/widgets/pip_view.dart';
+import 'package:mms/features/home/ui/widgets/tablet_shell.dart';
 import 'package:drawable_text/drawable_text.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -19,7 +19,6 @@ import 'package:mms/features/room/bloc/room_cubit/room_cubit.dart';
 import 'package:mms/features/room/bloc/user_control_cubit/user_control_cubit.dart';
 import 'package:mms/generated/assets.dart';
 import 'package:mms/generated/l10n.dart';
-import 'package:mms/main.dart';
 import 'package:mms/router/go_router.dart';
 import 'package:mms/core/app_theme.dart';
 import 'package:mms/core/injection/injection_container.dart';
@@ -30,6 +29,14 @@ class MyApp extends StatefulWidget {
 
   @override
   State<MyApp> createState() => _MyAppState();
+
+  /// Switches light/dark and remembers it (settings and the sign-in band).
+  static Future<void> setThemeMode(BuildContext context, ThemeMode mode) async {
+    await AppSharedPreference.cashThemeMode(mode);
+    if (context.mounted) {
+      context.findAncestorStateOfType<_MyAppState>()?.refresh();
+    }
+  }
 
   static Future<void> setLocale(BuildContext context, String langCode) async {
     await AppSharedPreference.cashLocal(langCode);
@@ -44,21 +51,7 @@ class _MyAppState extends State<MyApp> {
   @override
   void initState() {
     S.load(Locale(AppSharedPreference.getLocal));
-    FirebaseMessaging.onMessage.listen((message) {
-      final notification = message.notification;
-      String title = '';
-      String body = '';
-
-      if (notification != null) {
-        title = notification.title ?? '';
-        body = notification.body ?? '';
-      } else {
-        title = message.data['title'] ?? '';
-        body = message.data['body'] ?? '';
-      }
-
-      Note.showBigTextNotification(title: title, body: body);
-    });
+    // Pushes while the app is open are handled in FirebaseService.setListener.
     setImageMultiTypeErrorImage(
       const Opacity(
         opacity: 0.3,
@@ -71,6 +64,8 @@ class _MyAppState extends State<MyApp> {
     );
     super.initState();
   }
+
+  void refresh() => setState(() {});
 
   Future<void> setLocale(Locale locale) async {
     AppSharedPreference.cashLocal(locale.languageCode);
@@ -143,7 +138,7 @@ class _MyAppState extends State<MyApp> {
                 child: MediaQuery(
                   data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(1.0)),
                   // In PiP only the call video is shown; the app stays mounted underneath.
-                  child: PipHost(child: child!),
+                  child: PipHost(child: TabletShell(child: child!)),
                 ),
               ),
             );
@@ -151,6 +146,8 @@ class _MyAppState extends State<MyApp> {
           scrollBehavior: MyCustomScrollBehavior(),
           debugShowCheckedModeBanner: false,
           theme: appTheme,
+          darkTheme: appDarkTheme,
+          themeMode: AppSharedPreference.getThemeMode,
         );
       },
     );

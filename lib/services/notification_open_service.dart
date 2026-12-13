@@ -47,6 +47,9 @@ class NotificationOpenService {
 
   static void _openFromData(Map<String, dynamic> data) => _open(pushTarget(data));
 
+  /// Opens a [pushTarget] (the in-app banner and the notifications list).
+  static void open(String target) => _open(target);
+
   static void _open(String target) {
     if (target.isEmpty || AppProvider.isNotLogin) return;
     if (!_homeReady) {

@@ -1,11 +1,11 @@
 import 'package:drawable_text/drawable_text.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_multi_type/image_multi_type.dart';
 import 'package:mms/core/app/app_provider.dart';
 import 'package:mms/core/extensions/extensions.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:mms/core/strings/enum_manager.dart';
 import 'package:mms/core/util/my_style.dart';
 import 'package:mms/core/util/snack_bar_message.dart';
@@ -147,7 +147,7 @@ class _AddDelegationSheetState extends State<AddDelegationSheet> {
                       text: s.addDelegation,
                       size: 18.0.sp,
                       fontWeight: .w700,
-                      color: AppColorManager.neutral900,
+                      color: context.mc.ink,
                     ),
                   ),
                   IconButton(
@@ -158,20 +158,20 @@ class _AddDelegationSheetState extends State<AddDelegationSheet> {
                       url: Icons.close_rounded,
                       width: 22.0.r,
                       height: 22.0.r,
-                      color: AppColorManager.neutral700,
+                      color: context.mc.ink2,
                     ),
                   ),
                 ],
               ),
               Row(
                 children: [
-                  DrawableText(text: s.delegationRole, size: 13.0.sp, color: AppColorManager.neutral500),
+                  DrawableText(text: s.delegationRole, size: 13.0.sp, color: context.mc.muted),
                   8.0.horizontalSpace,
                   MembershipBadge(type: _role),
                 ],
               ),
               4.0.verticalSpace,
-              DrawableText(text: s.addDelegationHint, size: 13.0.sp, color: AppColorManager.neutral500),
+              DrawableText(text: s.addDelegationHint, size: 13.0.sp, color: context.mc.muted),
               16.0.verticalSpace,
               Flexible(
                 child: SingleChildScrollView(
@@ -181,17 +181,17 @@ class _AddDelegationSheetState extends State<AddDelegationSheet> {
                       _Label(s.delegateTo),
                       6.0.verticalSpace,
                       if (candidates.isEmpty)
-                        DrawableText(text: s.noDelegationCandidates, size: 13.0.sp, color: AppColorManager.neutral500)
+                        DrawableText(text: s.noDelegationCandidates, size: 13.0.sp, color: context.mc.muted)
                       else
                         Container(
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(10.0.r),
-                            border: Border.all(color: AppColorManager.neutral100),
+                            border: Border.all(color: context.mc.sub),
                           ),
                           child: Column(
                             children: [
                               for (var i = 0; i < candidates.length; i++) ...[
-                                if (i > 0) const Divider(height: 1, color: AppColorManager.neutral100),
+                                if (i > 0) Divider(height: 1, color: context.mc.sub),
                                 _MemberRow(
                                   member: candidates[i],
                                   selected: candidates[i].partyId == _toPartyId,
@@ -226,16 +226,16 @@ class _AddDelegationSheetState extends State<AddDelegationSheet> {
                                 text: scope.label,
                                 size: 13.0.sp,
                                 fontWeight: .w600,
-                                color: _scopes.contains(scope) ? AppColorManager.primary700 : AppColorManager.neutral700,
+                                color: _scopes.contains(scope) ? context.mc.pIco : context.mc.ink2,
                               ),
                               selected: _scopes.contains(scope),
                               showCheckmark: true,
-                              checkmarkColor: AppColorManager.primary700,
+                              checkmarkColor: context.mc.pIco,
                               onSelected: (on) => setState(() => on ? _scopes.add(scope) : _scopes.remove(scope)),
-                              selectedColor: AppColorManager.primary50,
-                              backgroundColor: AppColorManager.neutral25,
+                              selectedColor: context.mc.pSoft,
+                              backgroundColor: context.mc.bg,
                               side: BorderSide(
-                                color: _scopes.contains(scope) ? AppColorManager.primary300 : AppColorManager.neutral100,
+                                color: _scopes.contains(scope) ? context.mc.pBright : context.mc.sub,
                               ),
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
                               materialTapTargetSize: MaterialTapTargetSize.padded,
@@ -265,7 +265,7 @@ class _AddDelegationSheetState extends State<AddDelegationSheet> {
                         ],
                       ),
                       4.0.verticalSpace,
-                      DrawableText(text: s.delegationPeriodHint, size: 12.0.sp, color: AppColorManager.neutral500),
+                      DrawableText(text: s.delegationPeriodHint, size: 12.0.sp, color: context.mc.muted),
                       16.0.verticalSpace,
                       _Label(s.delegationReasonOptional),
                       6.0.verticalSpace,
@@ -313,7 +313,7 @@ class _Label extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DrawableText(text: text, size: 14.0.sp, fontWeight: .w600, color: AppColorManager.neutral700);
+    return DrawableText(text: text, size: 14.0.sp, fontWeight: .w600, color: context.mc.ink2);
   }
 }
 
@@ -341,7 +341,7 @@ class _MemberRow extends StatelessWidget {
                   text: member.party.name,
                   size: 14.0.sp,
                   fontWeight: selected ? .w700 : .w500,
-                  color: AppColorManager.neutral900,
+                  color: context.mc.ink,
                   maxLines: 1,
                 ),
               ),
@@ -351,7 +351,7 @@ class _MemberRow extends StatelessWidget {
                 url: selected ? Icons.radio_button_checked_rounded : Icons.radio_button_unchecked_rounded,
                 width: 22.0.r,
                 height: 22.0.r,
-                color: selected ? AppColorManager.primary500 : AppColorManager.neutral300,
+                color: selected ? context.mc.p : context.mc.line2,
               ),
             ],
           ),
@@ -372,7 +372,7 @@ class _DateBox extends StatelessWidget {
   Widget build(BuildContext context) {
     final radius = BorderRadius.circular(10.0.r);
     return Material(
-      color: AppColorManager.neutral0,
+      color: context.mc.surf,
       borderRadius: radius,
       child: InkWell(
         borderRadius: radius,
@@ -381,24 +381,24 @@ class _DateBox extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 12.0.w, vertical: 10.0.h),
           decoration: BoxDecoration(
             borderRadius: radius,
-            border: Border.all(color: AppColorManager.neutral200),
+            border: Border.all(color: context.mc.line),
           ),
           child: Column(
             crossAxisAlignment: .start,
             children: [
-              DrawableText(text: label, size: 12.0.sp, color: AppColorManager.neutral500),
+              DrawableText(text: label, size: 12.0.sp, color: context.mc.muted),
               2.0.verticalSpace,
               DrawableText(
                 text: date.formatDate,
                 size: 14.0.sp,
                 fontWeight: .w700,
-                color: AppColorManager.neutral900,
+                color: context.mc.ink,
                 drawablePadding: 6.0.w,
                 drawableStart: ImageMultiType(
                   url: Icons.calendar_today_outlined,
                   width: 15.0.r,
                   height: 15.0.r,
-                  color: AppColorManager.primary500,
+                  color: context.mc.p,
                 ),
               ),
             ],
@@ -418,7 +418,7 @@ class _ReasonField extends StatelessWidget {
   Widget build(BuildContext context) {
     final border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(8.0.r),
-      borderSide: const BorderSide(color: AppColorManager.neutral200),
+      borderSide: BorderSide(color: context.mc.line),
     );
     return SizedBox(
       height: 88.0.h,
@@ -429,14 +429,14 @@ class _ReasonField extends StatelessWidget {
         maxLength: 500,
         buildCounter: (_, {required currentLength, required isFocused, required maxLength}) => null,
         textAlignVertical: TextAlignVertical.top,
-        style: MyStyle.bodyLg.copyWith(color: AppColorManager.neutral900),
+        style: MyStyle.bodyLg.copyWith(color: context.mc.ink),
         decoration: InputDecoration(
           hintText: S.of(context).delegationReasonHint,
-          hintStyle: MyStyle.bodyLg.copyWith(color: AppColorManager.neutral500),
+          hintStyle: MyStyle.bodyLg.copyWith(color: context.mc.muted),
           contentPadding: EdgeInsets.symmetric(horizontal: 12.0.w, vertical: 12.0.h),
           border: border,
           enabledBorder: border,
-          focusedBorder: border.copyWith(borderSide: const BorderSide(color: AppColorManager.primary500, width: 2)),
+          focusedBorder: border.copyWith(borderSide: BorderSide(color: context.mc.p, width: 2)),
         ),
       ),
     );

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 
 class SwitchWidget extends StatefulWidget {
   const SwitchWidget({
@@ -28,11 +28,11 @@ class _SwitchWidgetState extends State<SwitchWidget> {
   Widget build(BuildContext context) {
     return Switch(
       value: val,
-      inactiveThumbColor: AppColorManager.neutral0,
-      inactiveTrackColor: AppColorManager.neutral200,
-      trackOutlineColor: WidgetStatePropertyAll(val ? AppColorManager.primary500 : AppColorManager.neutral200),
-      activeThumbColor: AppColorManager.neutral0,
-      activeTrackColor: AppColorManager.primary500,
+      inactiveThumbColor: context.mc.surf,
+      inactiveTrackColor: context.mc.line,
+      trackOutlineColor: WidgetStatePropertyAll(val ? context.mc.p : context.mc.line),
+      activeThumbColor: context.mc.surf,
+      activeTrackColor: context.mc.p,
       onChanged: (value) {
         val = value;
         setState(() => widget.onChange.call(value));

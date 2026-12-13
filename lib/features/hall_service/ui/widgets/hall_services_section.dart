@@ -1,10 +1,10 @@
 import 'package:drawable_text/drawable_text.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_multi_type/image_multi_type.dart';
 import 'package:mms/core/extensions/extensions.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:mms/core/strings/enum_manager.dart';
 import 'package:mms/core/util/my_style.dart';
 import 'package:mms/core/util/snack_bar_message.dart';
@@ -60,19 +60,19 @@ class HallServicesSection extends StatelessWidget {
                             text: s.hallServices,
                             size: 15.0.sp,
                             fontWeight: .w700,
-                            color: AppColorManager.neutral900,
+                            color: context.mc.ink,
                           ),
                           2.0.verticalSpace,
-                          DrawableText(text: s.hallServicesHint, size: 13.0.sp, color: AppColorManager.neutral500),
+                          DrawableText(text: s.hallServicesHint, size: 13.0.sp, color: context.mc.muted),
                         ],
                       ),
                     ),
                   ],
                 ),
                 for (final item in list) ...[
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.symmetric(vertical: 12),
-                    child: Divider(height: 1, color: AppColorManager.neutral100),
+                    child: Divider(height: 1, color: context.mc.sub),
                   ),
                   _ServiceItem(item: item, cancelling: state.cancellingId == item.id),
                 ],
@@ -86,7 +86,7 @@ class HallServicesSection extends StatelessWidget {
                     url: Icons.add_rounded,
                     width: 18.0.r,
                     height: 18.0.r,
-                    color: AppColorManager.primary700,
+                    color: context.mc.pIco,
                   ),
                   onTap: () => _AddServiceSheet.show(context, cubit: context.read<HallServicesCubit>()),
                 ),
@@ -122,14 +122,14 @@ class _ServiceItem extends StatelessWidget {
       children: [
         Row(
           children: [
-            ImageMultiType(url: item.kind.icon, width: 18.0.r, height: 18.0.r, color: AppColorManager.neutral700),
+            ImageMultiType(url: item.kind.icon, width: 18.0.r, height: 18.0.r, color: context.mc.ink2),
             8.0.horizontalSpace,
             Expanded(
               child: DrawableText(
                 text: title,
                 size: 14.0.sp,
                 fontWeight: .w700,
-                color: AppColorManager.neutral900,
+                color: context.mc.ink,
                 maxLines: 2,
               ),
             ),
@@ -139,18 +139,18 @@ class _ServiceItem extends StatelessWidget {
         ),
         if (item.details.isNotEmpty) ...[
           4.0.verticalSpace,
-          DrawableText(text: item.details, size: 13.0.sp, color: AppColorManager.neutral700, maxLines: 4),
+          DrawableText(text: item.details, size: 13.0.sp, color: context.mc.ink2, maxLines: 4),
         ],
         if (item.requestedAt case final at?) ...[
           4.0.verticalSpace,
-          DrawableText(text: at.formatDateTime, size: 12.0.sp, color: AppColorManager.neutral500),
+          DrawableText(text: at.formatDateTime, size: 12.0.sp, color: context.mc.muted),
         ],
         if (item.responseNote.isNotEmpty) ...[
           6.0.verticalSpace,
           DrawableText(
             text: item.respondedByName.isEmpty ? item.responseNote : '${item.respondedByName}: ${item.responseNote}',
             size: 13.0.sp,
-            color: item.state == HallServiceState.rejected ? AppColorManager.dangerText : AppColorManager.neutral700,
+            color: item.state == HallServiceState.rejected ? context.mc.bad : context.mc.ink2,
           ),
         ],
         if (item.isOpen) ...[
@@ -232,7 +232,7 @@ class _AddServiceSheetState extends State<_AddServiceSheet> {
     final s = S.of(context);
     final border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(8.0.r),
-      borderSide: const BorderSide(color: AppColorManager.neutral200),
+      borderSide: BorderSide(color: context.mc.line),
     );
 
     return BlocBuilder<HallServicesCubit, HallServicesInitial>(
@@ -247,9 +247,9 @@ class _AddServiceSheetState extends State<_AddServiceSheet> {
           mainAxisSize: .min,
           crossAxisAlignment: .stretch,
           children: [
-            DrawableText(text: s.requestService, size: 18.0.sp, fontWeight: .w700, color: AppColorManager.neutral900),
+            DrawableText(text: s.requestService, size: 18.0.sp, fontWeight: .w700, color: context.mc.ink),
             4.0.verticalSpace,
-            DrawableText(text: s.requestServiceHint, size: 13.0.sp, color: AppColorManager.neutral500),
+            DrawableText(text: s.requestServiceHint, size: 13.0.sp, color: context.mc.muted),
             16.0.verticalSpace,
             Row(
               children: [
@@ -286,8 +286,8 @@ class _AddServiceSheetState extends State<_AddServiceSheet> {
                                 width: 22.0.r,
                                 height: 22.0.r,
                                 color: _equipmentId == e.equipmentId
-                                    ? AppColorManager.primary500
-                                    : AppColorManager.neutral300,
+                                    ? context.mc.p
+                                    : context.mc.line2,
                               ),
                               10.0.horizontalSpace,
                               Expanded(
@@ -295,14 +295,14 @@ class _AddServiceSheetState extends State<_AddServiceSheet> {
                                   text: e.name,
                                   size: 14.0.sp,
                                   fontWeight: .w600,
-                                  color: AppColorManager.neutral900,
+                                  color: context.mc.ink,
                                 ),
                               ),
                               if (e.quantity > 0)
                                 DrawableText(
                                   text: s.inHall(e.quantity),
                                   size: 12.0.sp,
-                                  color: AppColorManager.neutral500,
+                                  color: context.mc.muted,
                                 ),
                             ],
                           ),
@@ -319,7 +319,7 @@ class _AddServiceSheetState extends State<_AddServiceSheet> {
                       text: s.quantity,
                       size: 14.0.sp,
                       fontWeight: .w600,
-                      color: AppColorManager.neutral700,
+                      color: context.mc.ink2,
                     ),
                   ),
                   _Stepper(value: _count, onChanged: (v) => setState(() => _count = v)),
@@ -335,7 +335,7 @@ class _AddServiceSheetState extends State<_AddServiceSheet> {
                       text: s.numberOfPeople,
                       size: 14.0.sp,
                       fontWeight: .w600,
-                      color: AppColorManager.neutral700,
+                      color: context.mc.ink2,
                     ),
                   ),
                   _Stepper(value: _people, onChanged: (v) => setState(() => _people = v)),
@@ -353,19 +353,19 @@ class _AddServiceSheetState extends State<_AddServiceSheet> {
                 buildCounter: (_, {required currentLength, required isFocused, required maxLength}) => null,
                 textAlignVertical: TextAlignVertical.top,
                 onChanged: (_) => setState(() {}),
-                style: MyStyle.bodyLg.copyWith(color: AppColorManager.neutral900),
+                style: MyStyle.bodyLg.copyWith(color: context.mc.ink),
                 decoration: InputDecoration(
                   hintText: switch (_kind) {
                     HallServiceKind.hospitality => s.hospitalityDetailsHint,
                     HallServiceKind.equipment => s.equipmentDetailsHint,
                     HallServiceKind.other => s.serviceDetailsHint,
                   },
-                  hintStyle: MyStyle.bodyLg.copyWith(color: AppColorManager.neutral500),
+                  hintStyle: MyStyle.bodyLg.copyWith(color: context.mc.muted),
                   contentPadding: EdgeInsets.symmetric(horizontal: 12.0.w, vertical: 12.0.h),
                   border: border,
                   enabledBorder: border,
                   focusedBorder: border.copyWith(
-                    borderSide: const BorderSide(color: AppColorManager.primary500, width: 2),
+                    borderSide: BorderSide(color: context.mc.p, width: 2),
                   ),
                 ),
               ),
@@ -411,9 +411,9 @@ class _KindTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final radius = BorderRadius.circular(12.0.r);
-    final color = selected ? AppColorManager.primary700 : AppColorManager.neutral700;
+    final color = selected ? context.mc.pIco : context.mc.ink2;
     return Material(
-      color: selected ? AppColorManager.primary50 : AppColorManager.neutral0,
+      color: selected ? context.mc.pSoft : context.mc.surf,
       borderRadius: radius,
       child: InkWell(
         borderRadius: radius,
@@ -423,7 +423,7 @@ class _KindTile extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: radius,
             border: Border.all(
-              color: selected ? AppColorManager.primary500 : AppColorManager.neutral100,
+              color: selected ? context.mc.p : context.mc.sub,
               width: selected ? 1.5 : 1,
             ),
           ),
@@ -447,9 +447,9 @@ class _Stepper extends StatelessWidget {
   final int value;
   final ValueChanged<int> onChanged;
 
-  Widget _button(IconData icon, VoidCallback? onTap) => Material(
-    color: AppColorManager.neutral0,
-    shape: const CircleBorder(side: BorderSide(color: AppColorManager.neutral100)),
+  Widget _button(BuildContext context, IconData icon, VoidCallback? onTap) => Material(
+    color: context.mc.surf,
+    shape: CircleBorder(side: BorderSide(color: context.mc.sub)),
     child: InkWell(
       customBorder: const CircleBorder(),
       onTap: onTap,
@@ -461,7 +461,7 @@ class _Stepper extends StatelessWidget {
             url: icon,
             width: 20.0.r,
             height: 20.0.r,
-            color: onTap == null ? AppColorManager.neutral300 : AppColorManager.neutral700,
+            color: onTap == null ? context.mc.line2 : context.mc.ink2,
           ),
         ),
       ),
@@ -473,18 +473,18 @@ class _Stepper extends StatelessWidget {
     return Row(
       mainAxisSize: .min,
       children: [
-        _button(Icons.remove_rounded, value > 0 ? () => onChanged(value - 1) : null),
+        _button(context, Icons.remove_rounded, value > 0 ? () => onChanged(value - 1) : null),
         SizedBox(
           width: 48.0.w,
           child: DrawableText(
             text: '$value',
             size: 16.0.sp,
             fontWeight: .w700,
-            color: AppColorManager.neutral900,
+            color: context.mc.ink,
             textAlign: .center,
           ),
         ),
-        _button(Icons.add_rounded, value < 999 ? () => onChanged(value + 1) : null),
+        _button(context, Icons.add_rounded, value < 999 ? () => onChanged(value + 1) : null),
       ],
     );
   }

@@ -1,4 +1,5 @@
 import 'package:go_router/go_router.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:drawable_text/drawable_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -6,7 +7,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_multi_type/image_multi_type.dart';
 import 'package:mms/core/app/app_provider.dart';
 import 'package:mms/core/extensions/extensions.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:mms/core/widgets/dashed_border.dart';
 import 'package:mms/core/widgets/initials_avatar.dart';
 import 'package:mms/core/widgets/my_button.dart';
@@ -33,8 +33,8 @@ class AttendeesListWidget extends StatelessWidget {
           Container(
             height: 64.0.h,
             padding: EdgeInsetsDirectional.only(start: 16.0.w, end: 8.0.w),
-            decoration: const BoxDecoration(
-              border: Border(bottom: BorderSide(color: AppColorManager.neutral50)),
+            decoration: BoxDecoration(
+              border: Border(bottom: BorderSide(color: context.mc.bg)),
             ),
             child: Row(
               children: [
@@ -43,7 +43,7 @@ class AttendeesListWidget extends StatelessWidget {
                     text: S.of(context).attendeesAndGuests,
                     size: 18.0.sp,
                     fontWeight: .w700,
-                    color: AppColorManager.neutral900,
+                    color: context.mc.ink,
                   ),
                 ),
                 IconButton(
@@ -54,7 +54,7 @@ class AttendeesListWidget extends StatelessWidget {
                     url: Icons.close_rounded,
                     width: 22.0.r,
                     height: 22.0.r,
-                    color: AppColorManager.neutral700,
+                    color: context.mc.ink2,
                   ),
                 ),
               ],
@@ -79,8 +79,8 @@ class AttendeesListWidget extends StatelessWidget {
           ),
           Container(
             padding: EdgeInsets.all(16.0.r),
-            decoration: const BoxDecoration(
-              border: Border(top: BorderSide(color: AppColorManager.neutral50)),
+            decoration: BoxDecoration(
+              border: Border(top: BorderSide(color: context.mc.bg)),
             ),
             child: MyButton(
               width: double.infinity,
@@ -88,7 +88,7 @@ class AttendeesListWidget extends StatelessWidget {
                 url: Icons.person_add_alt_1_outlined,
                 width: 20.0.r,
                 height: 20.0.r,
-                color: AppColorManager.neutral0,
+                color: Colors.white,
               ),
               onTap: () {
                 context.pushNamed<bool>(RouteName.addGuest).then((value) {
@@ -120,7 +120,7 @@ class _SectionTitle extends StatelessWidget {
         text: text,
         size: 13.0.sp,
         fontWeight: .w700,
-        color: AppColorManager.neutral500,
+        color: context.mc.muted,
       ),
     );
   }
@@ -163,7 +163,7 @@ class _PersonRow extends StatelessWidget {
                         text: name,
                         size: 15.0.sp,
                         fontWeight: .w600,
-                        color: AppColorManager.neutral900,
+                        color: context.mc.ink,
                         maxLines: 1,
                       ),
                     ),
@@ -203,14 +203,14 @@ class _AttendeeRow extends StatelessWidget {
                 url: Icons.check_rounded,
                 width: 15.0.r,
                 height: 15.0.r,
-                color: AppColorManager.successText,
+                color: context.mc.ok,
               ),
               5.0.horizontalSpace,
               DrawableText(
                 text: S.of(context).attendanceRecorded,
                 size: 13.0.sp,
                 fontWeight: .w600,
-                color: AppColorManager.successText,
+                color: context.mc.ok,
               ),
               5.0.horizontalSpace,
               Directionality(
@@ -219,7 +219,7 @@ class _AttendeeRow extends StatelessWidget {
                   text: time.formatTime,
                   size: 13.0.sp,
                   fontWeight: .w600,
-                  color: AppColorManager.successText,
+                  color: context.mc.ok,
                 ),
               ),
             ],
@@ -227,7 +227,7 @@ class _AttendeeRow extends StatelessWidget {
         : DrawableText(
             text: S.of(context).attendanceNotRecorded,
             size: 13.0.sp,
-            color: AppColorManager.neutral500,
+            color: context.mc.muted,
           );
 
     return _PersonRow(
@@ -255,22 +255,22 @@ class _GuestRow extends StatelessWidget {
       alignment: .center,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: suggested ? AppColorManager.neutral0 : AppColorManager.neutral50,
+        color: suggested ? context.mc.surf : context.mc.bg,
       ),
       child: DrawableText(
         text: initial,
         size: 15.0.sp,
         fontWeight: .w700,
-        color: AppColorManager.neutral700,
+        color: context.mc.ink2,
       ),
     );
 
     return _PersonRow(
-      avatar: suggested ? DashedBorder(color: AppColorManager.neutral300, radius: 999, child: circle) : circle,
+      avatar: suggested ? DashedBorder(color: context.mc.line2, radius: 999, child: circle) : circle,
       name: guest.name,
       subtitle: Directionality(
         textDirection: .ltr,
-        child: DrawableText(text: guest.phone, size: 13.0.sp, color: AppColorManager.neutral500),
+        child: DrawableText(text: guest.phone, size: 13.0.sp, color: context.mc.muted),
       ),
       trailing: suggested
           ? BlocBuilder<MyGuestSuggestionsCubit, MyGuestSuggestionsInitial>(
@@ -310,7 +310,7 @@ class _GuestRow extends StatelessWidget {
 
   Widget _suggestedPill(BuildContext context) {
     return DashedBorder(
-              color: AppColorManager.neutral300,
+              color: context.mc.line2,
               radius: 999,
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 10.0.w),
@@ -318,7 +318,7 @@ class _GuestRow extends StatelessWidget {
                   text: S.of(context).suggested,
                   size: 12.0.sp,
                   fontWeight: .w600,
-                  color: AppColorManager.neutral700,
+                  color: context.mc.ink2,
                 ),
               ),
             );
@@ -335,14 +335,14 @@ class _Pill extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 8.0.w),
       decoration: BoxDecoration(
-        color: AppColorManager.neutral50,
+        color: context.mc.bg,
         borderRadius: BorderRadius.circular(999),
       ),
       child: DrawableText(
         text: text,
         size: 12.0.sp,
         fontWeight: .w700,
-        color: AppColorManager.neutral700,
+        color: context.mc.ink2,
       ),
     );
   }

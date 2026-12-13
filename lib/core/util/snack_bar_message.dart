@@ -1,4 +1,5 @@
 import 'dart:ui';
+import 'package:mms/core/theme/mc_colors.dart';
 
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:drawable_text/drawable_text.dart';
@@ -86,7 +87,7 @@ class NoteMessage {
                 MyButton(
                   text: S.of(context).cancel,
                   onTap: () => Navigator.pop(context, false),
-                  color: AppColorManager.black,
+                  color: context.mc.ink,
                 ),
                 20.0.verticalSpace,
               ],
@@ -123,7 +124,7 @@ class NoteMessage {
                   size: 20.0.spMin,
                   padding: const EdgeInsets.symmetric(vertical: 15.0).h,
                   fontWeight: FontWeight.bold,
-                  color: AppColorManager.textColor,
+                  color: context.mc.ink2,
                 ),
                 const Divider(color: Colors.black),
                 DrawableText(
@@ -132,7 +133,7 @@ class NoteMessage {
                   size: 16.0.spMin,
                   padding: const EdgeInsets.symmetric(vertical: 20.0).h,
                   fontWeight: FontWeight.bold,
-                  color: AppColorManager.textColor,
+                  color: context.mc.ink2,
                 ),
                 const Divider(color: Colors.black),
                 TextButton(
@@ -174,7 +175,7 @@ class NoteMessage {
                 size: 20.0.spMin,
                 padding: const EdgeInsets.symmetric(vertical: 15.0).h,
                 fontWeight: FontWeight.bold,
-                color: AppColorManager.textColor,
+                color: context.mc.ink2,
               ),
               const Divider(color: Colors.black),
               DrawableText(
@@ -183,7 +184,7 @@ class NoteMessage {
                 size: 16.0.spMin,
                 padding: const EdgeInsets.symmetric(vertical: 20.0).h,
                 fontWeight: FontWeight.bold,
-                color: AppColorManager.textColor,
+                color: context.mc.ink2,
               ),
               const Divider(color: Colors.black),
               TextButton(onPressed: () => Navigator.pop(context, true), child: const DrawableText(text: 'OK'))
@@ -235,8 +236,8 @@ class NoteMessage {
     await _showStatusDialog(
       context,
       icon: noInternet ? Icons.wifi_off_rounded : Icons.error_outline_rounded,
-      circleColor: noInternet ? AppColorManager.neutral50 : AppColorManager.dangerSoft,
-      iconColor: noInternet ? AppColorManager.neutral700 : AppColorManager.danger,
+      circleColor: noInternet ? context.mc.bg : context.mc.badSoft,
+      iconColor: noInternet ? context.mc.ink2 : context.mc.bad,
       title: S.of(context).oops,
       message: message,
       buttonText: S.of(context).ok,
@@ -248,8 +249,8 @@ class NoteMessage {
     await _showStatusDialog(
       context,
       icon: Icons.check_rounded,
-      circleColor: AppColorManager.successSoft,
-      iconColor: AppColorManager.success,
+      circleColor: context.mc.okSoft,
+      iconColor: context.mc.ok,
       title: S.of(context).done,
       message: message,
       buttonText: S.of(context).ok,
@@ -269,11 +270,11 @@ class NoteMessage {
   }) {
     return showDialog(
       context: context,
-      barrierColor: AppColorManager.neutral900.withValues(alpha: 0.4),
+      barrierColor: context.mc.ink.withValues(alpha: 0.4),
       builder: (context) {
         return Dialog(
-          backgroundColor: AppColorManager.neutral0,
-          surfaceTintColor: AppColorManager.neutral0,
+          backgroundColor: context.mc.surf,
+          surfaceTintColor: context.mc.surf,
           insetPadding: EdgeInsets.symmetric(horizontal: 24.0.w),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.0.r)),
           child: Padding(
@@ -293,14 +294,14 @@ class NoteMessage {
                   text: title,
                   size: 18.0.sp,
                   fontWeight: .w700,
-                  color: AppColorManager.neutral900,
+                  color: context.mc.ink,
                   textAlign: .center,
                 ),
                 8.0.verticalSpace,
                 DrawableText(
                   text: message,
                   size: 15.0.sp,
-                  color: AppColorManager.neutral700,
+                  color: context.mc.ink2,
                   textAlign: .center,
                 ),
                 24.0.verticalSpace,
@@ -380,7 +381,7 @@ class NoteMessage {
   }) async {
     final result = await showDialog(
       context: context,
-      barrierColor: AppColorManager.neutral900.withValues(alpha: 0.4),
+      barrierColor: context.mc.ink.withValues(alpha: 0.4),
       builder: (BuildContext context) {
         final Widget leading = image is Widget
             ? image
@@ -390,19 +391,19 @@ class NoteMessage {
                 alignment: .center,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: destructive ? AppColorManager.dangerSoft : AppColorManager.primary50,
+                  color: destructive ? context.mc.badSoft : context.mc.pSoft,
                 ),
                 child: ImageMultiType(
                   url: image,
                   height: 24.0.r,
                   width: 24.0.r,
-                  color: destructive ? AppColorManager.danger : AppColorManager.primary500,
+                  color: destructive ? context.mc.bad : context.mc.p,
                 ),
               );
 
         return Dialog(
-          backgroundColor: AppColorManager.neutral0,
-          surfaceTintColor: AppColorManager.neutral0,
+          backgroundColor: context.mc.surf,
+          surfaceTintColor: context.mc.surf,
           insetPadding: EdgeInsets.symmetric(horizontal: 24.0.w),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.0.r)),
           child: Padding(
@@ -417,14 +418,14 @@ class NoteMessage {
                   text: text,
                   size: 18.0.sp,
                   fontWeight: .w700,
-                  color: AppColorManager.neutral900,
+                  color: context.mc.ink,
                 ),
                 if ((description ?? '').isNotEmpty) ...[
                   6.0.verticalSpace,
                   DrawableText(
                     text: description!,
                     size: 15.0.sp,
-                    color: AppColorManager.neutral700,
+                    color: context.mc.ink2,
                   ),
                 ],
                 24.0.verticalSpace,

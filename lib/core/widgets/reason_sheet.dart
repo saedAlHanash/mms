@@ -1,8 +1,8 @@
 import 'package:drawable_text/drawable_text.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_multi_type/image_multi_type.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:mms/core/util/my_style.dart';
 import 'package:mms/core/widgets/my_button.dart';
 import 'package:mms/core/widgets/small_widgets.dart';
@@ -72,7 +72,7 @@ class _ReasonSheetState extends State<ReasonSheet> {
   Widget build(BuildContext context) {
     final border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(8.0.r),
-      borderSide: const BorderSide(color: AppColorManager.neutral200),
+      borderSide: BorderSide(color: context.mc.line),
     );
     final hasText = _controller.text.trim().isNotEmpty;
 
@@ -87,7 +87,7 @@ class _ReasonSheetState extends State<ReasonSheet> {
                 text: widget.title,
                 size: 18.0.sp,
                 fontWeight: .w700,
-                color: AppColorManager.neutral900,
+                color: context.mc.ink,
               ),
             ),
             IconButton(
@@ -98,14 +98,14 @@ class _ReasonSheetState extends State<ReasonSheet> {
                 url: Icons.close_rounded,
                 width: 22.0.r,
                 height: 22.0.r,
-                color: AppColorManager.neutral700,
+                color: context.mc.ink2,
               ),
             ),
           ],
         ),
         if (widget.description case final description?) ...[
           4.0.verticalSpace,
-          DrawableText(text: description, size: 13.0.sp, color: AppColorManager.neutral500),
+          DrawableText(text: description, size: 13.0.sp, color: context.mc.muted),
         ],
         14.0.verticalSpace,
         SizedBox(
@@ -119,14 +119,14 @@ class _ReasonSheetState extends State<ReasonSheet> {
             buildCounter: (_, {required currentLength, required isFocused, required maxLength}) => null,
             textAlignVertical: TextAlignVertical.top,
             onChanged: (_) => setState(() {}),
-            style: MyStyle.bodyLg.copyWith(color: AppColorManager.neutral900),
+            style: MyStyle.bodyLg.copyWith(color: context.mc.ink),
             decoration: InputDecoration(
               hintText: widget.hint,
-              hintStyle: MyStyle.bodyLg.copyWith(color: AppColorManager.neutral500),
+              hintStyle: MyStyle.bodyLg.copyWith(color: context.mc.muted),
               contentPadding: EdgeInsets.symmetric(horizontal: 12.0.w, vertical: 12.0.h),
               border: border,
               enabledBorder: border,
-              focusedBorder: border.copyWith(borderSide: const BorderSide(color: AppColorManager.primary500, width: 2)),
+              focusedBorder: border.copyWith(borderSide: BorderSide(color: context.mc.p, width: 2)),
             ),
           ),
         ),

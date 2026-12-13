@@ -1,8 +1,8 @@
 import 'package:drawable_text/drawable_text.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_multi_type/image_multi_type.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:mms/core/widgets/my_card_widget.dart';
 
 class TopTitleWidget extends StatelessWidget {
@@ -28,12 +28,12 @@ class TopTitleWidget extends StatelessWidget {
       icon,
       height: iconSize,
       width: iconSize,
-      color: AppColorManager.grey,
+      color: context.mc.muted,
     );
 
     final textWidget = DrawableText(
       text: text,
-      color: AppColorManager.grey,
+      color: context.mc.muted,
      fontWeight: FontWeight.bold,
       size: 18.0.spMin,
     );
@@ -45,7 +45,7 @@ class TopTitleWidget extends StatelessWidget {
               : 0),
       padding: EdgeInsets.symmetric(vertical: 12.0.h, horizontal: 14.0.w),
       elevation: 3.0,
-      cardColor: AppColorManager.lightGray,
+      cardColor: context.mc.bg,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [iconSize.horizontalSpace, textWidget, iconWidget],

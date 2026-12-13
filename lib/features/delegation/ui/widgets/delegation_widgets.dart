@@ -4,13 +4,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_multi_type/image_multi_type.dart';
 import 'package:mms/core/extensions/extensions.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
+import 'package:mms/core/widgets/mc/mc.dart';
 import 'package:mms/core/strings/enum_manager.dart';
 import 'package:mms/core/util/snack_bar_message.dart';
-import 'package:mms/core/widgets/empty_state_widget.dart';
 import 'package:mms/core/widgets/membership_badge.dart';
 import 'package:mms/core/widgets/my_button.dart';
-import 'package:mms/core/widgets/small_widgets.dart';
 import 'package:mms/core/widgets/status_chip.dart';
 import 'package:mms/features/committees/data/response/committees_response.dart';
 import 'package:mms/features/delegation/bloc/delegations_cubit/delegations_cubit.dart';
@@ -18,7 +16,9 @@ import 'package:mms/features/delegation/data/response/delegation_response.dart';
 import 'package:mms/features/delegation/ui/widgets/add_delegation_sheet.dart';
 import 'package:mms/generated/l10n.dart';
 
-/// "You are acting as secretary until …" when someone delegated their role to me.
+/// "You are acting as secretary until …" when someone delegated their role
+/// to me (`.cmc.act3`): an amber tile, the role and end, who delegated and
+/// the areas.
 class ActingAsBanner extends StatelessWidget {
   const ActingAsBanner({super.key});
 
@@ -28,45 +28,43 @@ class ActingAsBanner extends StatelessWidget {
       builder: (context, state) {
         final acting = state.actingAs;
         if (acting == null) return const SizedBox.shrink();
-
+        final c = context.mc;
         final until = acting.endsAt;
+        final scopes = DelegationScope.fromMask(acting.scopes);
         return Padding(
-          padding: EdgeInsets.only(bottom: 12.0.h),
-          child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 14.0.w, vertical: 12.0.h),
-            decoration: BoxDecoration(
-              color: AppColorManager.primary50,
-              borderRadius: BorderRadius.circular(12.0.r),
-              border: Border.all(color: AppColorManager.primary100),
-            ),
+          padding: const EdgeInsets.only(bottom: 12),
+          child: McCard(
+            roomy: true,
+            edge: c.a,
             child: Row(
-              crossAxisAlignment: .start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                ImageMultiType(
-                  url: Icons.badge_outlined,
-                  width: 20.0.r,
-                  height: 20.0.r,
-                  color: AppColorManager.primary700,
-                ),
-                10.0.horizontalSpace,
+                const McTile(Symbols.badge_rounded, tone: McTone.a, size: McTileSize.sm),
+                const SizedBox(width: 12),
                 Expanded(
                   child: Column(
-                    crossAxisAlignment: .start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       DrawableText(
                         text: until == null
                             ? S.of(context).actingAs(acting.role.name)
                             : S.of(context).actingAsUntil(acting.role.name, until.formatDate),
-                        size: 14.0.sp,
-                        fontWeight: .w700,
-                        color: AppColorManager.primary700,
+                        size: 14,
+                        fontWeight: FontWeight.w700,
+                        color: c.ink,
                       ),
-                      2.0.verticalSpace,
-                      DrawableText(
-                        text: S.of(context).delegatedBy(acting.fromName),
-                        size: 13.0.sp,
-                        color: AppColorManager.primary700,
-                      ),
+                      const SizedBox(height: 2),
+                      DrawableText(text: S.of(context).delegatedBy(acting.fromName), size: 12, color: c.muted),
+                      if (scopes.isNotEmpty && scopes.length < DelegationScope.values.length) ...[
+                        const SizedBox(height: 8),
+                        Wrap(
+                          spacing: 6,
+                          runSpacing: 6,
+                          children: [
+                            for (final e in scopes) McChip(e.label, tone: McTone.a, icon: Symbols.check_rounded),
+                          ],
+                        ),
+                      ],
                     ],
                   ),
                 ),
@@ -79,7 +77,8 @@ class ActingAsBanner extends StatelessWidget {
   }
 }
 
-/// Committee page section: the delegations, and "Add delegation" for the chair / secretary.
+/// Committee page section: the delegations, and "Add" for the chair /
+/// secretary.
 class DelegationsSection extends StatelessWidget {
   const DelegationsSection({super.key, required this.committee});
 
@@ -95,48 +94,54 @@ class DelegationsSection extends StatelessWidget {
         if (list.isEmpty && !_canDelegate) return const SizedBox.shrink();
 
         return Padding(
-          padding: EdgeInsets.only(top: 24.0.h),
+          padding: const EdgeInsets.only(top: 20),
           child: Column(
-            crossAxisAlignment: .stretch,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              SectionHeader(
-                title: S.of(context).delegations,
-                trailing: list.isEmpty ? null : S.of(context).itemsCount(list.length),
+              Row(
+                children: [
+                  const McTile(Symbols.swap_horiz_rounded, tone: McTone.s, size: McTileSize.sm),
+                  const SizedBox(width: 10),
+                  Flexible(
+                    child: DrawableText(
+                      text: S.of(context).delegations,
+                      size: 16,
+                      fontWeight: FontWeight.w700,
+                      color: context.mc.ink,
+                      maxLines: 1,
+                    ),
+                  ),
+                  if (list.isNotEmpty) ...[const SizedBox(width: 8), McCount(list.length)],
+                  const Spacer(),
+                  if (_canDelegate)
+                    McPillButton(
+                      text: S.of(context).addDelegation,
+                      icon: Symbols.add_rounded,
+                      onTap: () => AddDelegationSheet.show(
+                        context,
+                        cubit: context.read<DelegationsCubit>(),
+                        committee: committee,
+                      ),
+                    ),
+                ],
               ),
-              10.0.verticalSpace,
+              const SizedBox(height: 10),
               if (list.isEmpty)
                 state.loading
-                    ? const SkeletonBox(height: 96, radius: 12)
-                    : EmptyStateWidget.card(
-                        icon: Icons.swap_horiz_rounded,
-                        title: S.of(context).noDelegations,
-                        description: S.of(context).noDelegationsDescription,
+                    ? const McSkel(height: 96, radius: 16)
+                    : McCard(
+                        child: McEmpty(
+                          icon: Symbols.swap_horiz_rounded,
+                          tone: McTone.s,
+                          title: S.of(context).noDelegations,
+                          text: S.of(context).noDelegationsDescription,
+                        ),
                       )
               else
                 for (final item in list) ...[
                   DelegationCard(item: item, revoking: state.revokingId == item.id),
-                  10.0.verticalSpace,
+                  const SizedBox(height: 10),
                 ],
-              if (_canDelegate) ...[
-                if (list.isEmpty) 12.0.verticalSpace,
-                MyButton(
-                  variant: .tonal,
-                  size: .medium,
-                  width: double.infinity,
-                  text: S.of(context).addDelegation,
-                  startIcon: ImageMultiType(
-                    url: Icons.add_rounded,
-                    width: 18.0.r,
-                    height: 18.0.r,
-                    color: AppColorManager.primary700,
-                  ),
-                  onTap: () => AddDelegationSheet.show(
-                    context,
-                    cubit: context.read<DelegationsCubit>(),
-                    committee: committee,
-                  ),
-                ),
-              ],
             ],
           ),
         );
@@ -159,10 +164,10 @@ class DelegationCard extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(14.0.r),
       decoration: BoxDecoration(
-        color: faded ? AppColorManager.neutral25 : AppColorManager.neutral0,
+        color: faded ? context.mc.bg : context.mc.surf,
         borderRadius: BorderRadius.circular(12.0.r),
         border: Border.all(
-          color: item.state == DelegationState.active ? AppColorManager.primary300 : AppColorManager.neutral100,
+          color: item.state == DelegationState.active ? context.mc.pBright : context.mc.sub,
         ),
       ),
       child: Column(
@@ -183,7 +188,7 @@ class DelegationCard extends StatelessWidget {
             ),
             size: 15.0.sp,
             fontWeight: .w700,
-            color: AppColorManager.neutral900,
+            color: context.mc.ink,
             maxLines: 2,
           ),
           6.0.verticalSpace,
@@ -193,7 +198,7 @@ class DelegationCard extends StatelessWidget {
                 url: Icons.calendar_today_outlined,
                 width: 14.0.r,
                 height: 14.0.r,
-                color: AppColorManager.neutral500,
+                color: context.mc.muted,
               ),
               6.0.horizontalSpace,
               Directionality(
@@ -201,7 +206,7 @@ class DelegationCard extends StatelessWidget {
                 child: DrawableText(
                   text: '${item.startsAt?.formatDate ?? ''} – ${item.endsAt?.formatDate ?? ''}',
                   size: 13.0.sp,
-                  color: AppColorManager.neutral700,
+                  color: context.mc.ink2,
                 ),
               ),
             ],
@@ -219,7 +224,7 @@ class DelegationCard extends StatelessWidget {
           ),
           if (item.reason.isNotEmpty) ...[
             10.0.verticalSpace,
-            DrawableText(text: item.reason, size: 13.0.sp, color: AppColorManager.neutral500, maxLines: 3),
+            DrawableText(text: item.reason, size: 13.0.sp, color: context.mc.muted, maxLines: 3),
           ],
           if (item.canRevoke) ...[
             12.0.verticalSpace,
@@ -263,10 +268,10 @@ class _ScopeChip extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10.0.w, vertical: 4.0.h),
       decoration: BoxDecoration(
-        color: AppColorManager.neutral50,
+        color: context.mc.bg,
         borderRadius: BorderRadius.circular(999),
       ),
-      child: DrawableText(text: label, size: 12.0.sp, fontWeight: .w600, color: AppColorManager.neutral700),
+      child: DrawableText(text: label, size: 12.0.sp, fontWeight: .w600, color: context.mc.ink2),
     );
   }
 }

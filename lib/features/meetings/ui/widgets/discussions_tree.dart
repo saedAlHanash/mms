@@ -1,9 +1,9 @@
 import 'package:drawable_text/drawable_text.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mms/core/extensions/extensions.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:mms/core/strings/enum_manager.dart';
 import 'package:mms/core/widgets/small_widgets.dart';
 import 'package:mms/core/widgets/status_chip.dart';
@@ -22,15 +22,15 @@ class DiscussionsTree extends StatelessWidget {
   Widget build(BuildContext context) {
     final children = <Widget>[];
     for (var i = 0; i < discussions.length; i++) {
-      if (i > 0) children.add(const Divider(height: 1, color: AppColorManager.neutral50));
+      if (i > 0) children.add(Divider(height: 1, color: context.mc.bg));
       children.add(_DiscussionRow(discussion: discussions[i]));
     }
 
     return Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: AppColorManager.neutral0,
-        border: Border.all(color: AppColorManager.neutral100),
+        color: context.mc.surf,
+        border: Border.all(color: context.mc.sub),
         borderRadius: BorderRadius.circular(12.0.r),
       ),
       child: Column(children: children),
@@ -63,7 +63,7 @@ class _DiscussionRow extends StatelessWidget {
                       text: discussion.topic,
                       size: 15.0.sp,
                       fontWeight: .w600,
-                      color: AppColorManager.neutral900,
+                      color: context.mc.ink,
                       matchParent: true,
                     ),
                     6.0.verticalSpace,
@@ -81,7 +81,7 @@ class _DiscussionRow extends StatelessWidget {
                             child: DrawableText(
                               text: discussion.date!.formatDate,
                               size: 13.0.sp,
-                              color: AppColorManager.neutral500,
+                              color: context.mc.muted,
                             ),
                           ),
                         ],

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import 'package:mms/core/strings/app_color_manager.dart';
 
 const double _kPanelHeaderCollapsedHeight = kMinInteractiveDimension;
 const EdgeInsets _kPanelHeaderExpandedDefaultPadding = EdgeInsets.symmetric(
@@ -377,9 +377,9 @@ class _MyExpansionPanelListState extends State<MyExpansionPanelList> {
 
       Widget expandIconContainer = ExpandIcon(
         isExpanded: _isChildExpanded(index),
-        color: AppColorManager.mainColor,
-        disabledColor: AppColorManager.mainColor,
-        expandedColor: AppColorManager.mainColor,
+        color: context.mc.p,
+        disabledColor: context.mc.p,
+        expandedColor: context.mc.p,
         padding: EdgeInsets.zero,
         size: 24.0.r,
         onPressed: (!child.canTapOnHeader)

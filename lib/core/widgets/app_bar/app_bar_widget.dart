@@ -1,10 +1,10 @@
 import 'package:drawable_text/drawable_text.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_multi_type/image_multi_type.dart';
 import 'package:mms/core/app/bloc/loading_cubit.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:mms/core/util/my_style.dart';
 
 class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
@@ -36,8 +36,8 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
     return WillPopScope(
       onWillPop: () async => context.read<LoadingCubit>().isLoadingForPop(),
       child: AppBar(
-        backgroundColor: AppColorManager.neutral0,
-        surfaceTintColor: AppColorManager.neutral0,
+        backgroundColor: context.mc.surf,
+        surfaceTintColor: context.mc.surf,
         toolbarHeight: _isZero ? 0 : _height,
         centerTitle: false,
         titleSpacing: leading == null ? 20.0.w : 4.0.w,
@@ -47,7 +47,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
               text: titleText ?? '',
               size: 18.0.sp,
               fontWeight: .w700,
-              color: AppColorManager.neutral900,
+              color: context.mc.ink,
               maxLines: 2,
               textAlign: .start,
             ),
@@ -55,9 +55,9 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
         actions: actions,
         elevation: elevation ?? 0.0,
         scrolledUnderElevation: 0.0,
-        shape: _isZero ? null : const Border(bottom: BorderSide(color: AppColorManager.neutral50)),
-        shadowColor: AppColorManager.black.withValues(alpha: 0.28),
-        iconTheme: const IconThemeData(color: AppColorManager.primary500),
+        shape: _isZero ? null : Border(bottom: BorderSide(color: context.mc.bg)),
+        shadowColor: context.mc.ink.withValues(alpha: 0.28),
+        iconTheme: IconThemeData(color: context.mc.p),
       ),
     );
   }
@@ -84,7 +84,7 @@ class AppBarActionButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final button = Material(
-      color: AppColorManager.primary50,
+      color: context.mc.pSoft,
       borderRadius: BorderRadius.circular(10.0.r),
       child: InkWell(
         borderRadius: BorderRadius.circular(10.0.r),
@@ -97,7 +97,7 @@ class AppBarActionButton extends StatelessWidget {
               url: icon,
               width: 22.0.r,
               height: 22.0.r,
-              color: AppColorManager.primary500,
+              color: context.mc.p,
             ),
           ),
         ),

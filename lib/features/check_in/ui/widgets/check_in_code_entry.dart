@@ -1,9 +1,9 @@
 import 'package:drawable_text/drawable_text.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_multi_type/image_multi_type.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:mms/core/strings/enum_manager.dart';
 import 'package:mms/core/widgets/icon_tile.dart';
 import 'package:mms/features/meetings/data/response/meetings_response.dart';
@@ -26,7 +26,7 @@ class CheckInCodeEntry extends StatelessWidget {
   Widget build(BuildContext context) {
     final radius = BorderRadius.circular(16.0.r);
     return Material(
-      color: AppColorManager.neutral0,
+      color: context.mc.surf,
       borderRadius: radius,
       child: InkWell(
         borderRadius: radius,
@@ -35,7 +35,7 @@ class CheckInCodeEntry extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 16.0.w, vertical: 14.0.h),
           decoration: BoxDecoration(
             borderRadius: radius,
-            border: Border.all(color: AppColorManager.neutral100),
+            border: Border.all(color: context.mc.sub),
           ),
           child: Row(
             children: [
@@ -49,13 +49,13 @@ class CheckInCodeEntry extends StatelessWidget {
                       text: S.of(context).checkInCodeShow,
                       size: 15.0.sp,
                       fontWeight: .w700,
-                      color: AppColorManager.neutral900,
+                      color: context.mc.ink,
                     ),
                     2.0.verticalSpace,
                     DrawableText(
                       text: S.of(context).checkInCodeShowHint,
                       size: 13.0.sp,
-                      color: AppColorManager.neutral500,
+                      color: context.mc.muted,
                     ),
                   ],
                 ),
@@ -64,7 +64,7 @@ class CheckInCodeEntry extends StatelessWidget {
                 url: Directionality.of(context) == .rtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
                 width: 22.0.r,
                 height: 22.0.r,
-                color: AppColorManager.neutral500,
+                color: context.mc.muted,
               ),
             ],
           ),

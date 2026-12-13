@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+import 'package:mms/core/widgets/mc/mc_preview_page.dart';
 import 'package:mms/features/annual_report/bloc/annual_report_cubit/annual_report_cubit.dart';
 import 'package:mms/features/annual_report/ui/pages/annual_report_page.dart';
 import 'package:mms/features/decision/bloc/decision_reservation_cubit/decision_reservation_cubit.dart';
@@ -39,10 +41,15 @@ import 'package:mms/features/auth/ui/pages/login_page.dart';
 import 'package:mms/features/auth/ui/pages/otp_password_page.dart';
 import 'package:mms/features/auth/ui/pages/reset_password_page.dart';
 import 'package:mms/features/auth/ui/pages/splash_screen_page.dart';
+import 'package:mms/features/auth/ui/widgets/auth_kit.dart';
+import 'package:mms/core/widgets/mc/mc_transitions.dart';
 import 'package:mms/features/check_in/bloc/check_in_cubit/check_in_cubit.dart';
 import 'package:mms/features/check_in/ui/pages/check_in_page.dart';
 import 'package:mms/features/committees/bloc/committee_cubit/committee_cubit.dart';
+import 'package:mms/features/committees/data/response/committees_response.dart';
+import 'package:mms/features/committees/ui/pages/committee_members_page.dart';
 import 'package:mms/features/committees/ui/pages/committee_page.dart';
+import 'package:mms/features/committees/ui/pages/my_committees_page.dart';
 import 'package:mms/features/files/bloc/upload_file_cubit/upload_file_cubit.dart';
 import 'package:mms/features/home/ui/pages/home_page.dart';
 import 'package:mms/features/meeting_hub/bloc/meeting_hub_cubit/meeting_hub_cubit.dart';
@@ -81,6 +88,8 @@ class RouteName {
   static const otpPassword = '/otp-password';
   static const donePage = '/done';
   static const committeePage = '/committee';
+  static const myCommittees = '/my-committees';
+  static const committeeMembers = '/committee-members';
   static const profile = '/profile';
   static const meeting = '/meeting';
   static const calenderMeetings = '/committee-meetings';
@@ -97,18 +106,30 @@ class RouteName {
   static const circulations = '/circulations';
   static const circulation = '/circulation';
   static const fullScreen = '/full-screen';
+
+  /// Debug only: every MeetCore widget (design plan D0).
+  static const mcPreview = '/mc-preview';
 }
 
 /// Query parameter keys used by the routes.
 class RouteParam {
   static const id = 'id';
   static const phone = 'phone';
+  static const name = 'name';
 }
 
 /// `state.extra` of the agenda route.
 typedef AgendaRouteArgs = ({Agenda agenda, MeetingCubit meetingCubit});
 
 GoRoute _route(String name, GoRouterWidgetBuilder builder) => GoRoute(path: name, name: name, builder: builder);
+
+/// A route that grows out of the card that opened it (the card's global
+/// rectangle comes as `extra`).
+GoRoute _growRoute(String name, GoRouterWidgetBuilder builder) => GoRoute(
+      path: name,
+      name: name,
+      pageBuilder: (context, state) => mcGrowPage(key: state.pageKey, from: state.extra, child: builder(context, state)),
+    );
 
 final goRouter = GoRouter(
   navigatorKey: sl<GlobalKey<NavigatorState>>(),
@@ -161,7 +182,11 @@ final goRouter = GoRouter(
         child: const OtpPasswordPage(),
       ),
     ),
-    _route(RouteName.donePage, (_, _) => const DonePage()),
+    _route(
+      RouteName.donePage,
+      (_, state) => DonePage(kind: state.extra is DoneKind ? state.extra! as DoneKind : DoneKind.passwordChanged),
+    ),
+    if (kDebugMode) _route(RouteName.mcPreview, (_, _) => const McPreviewPage()),
     //endregion
 
     //region home & settings
@@ -192,6 +217,11 @@ final goRouter = GoRouter(
     //endregion
 
     //region committee
+    _route(RouteName.myCommittees, (_, _) => const MyCommitteesPage()),
+    _route(
+      RouteName.committeeMembers,
+      (_, state) => CommitteeMembersPage(committee: state.extra is Committee ? state.extra as Committee : null),
+    ),
     _route(
       RouteName.committeePage,
       (_, state) => MultiBlocProvider(
@@ -217,21 +247,21 @@ final goRouter = GoRouter(
       RouteName.annualReport,
       (_, state) => BlocProvider(
         create: (_) => sl<AnnualReportCubit>()..getData(committeeId: state.uri.queryParameters[RouteParam.id] ?? ''),
-        child: const AnnualReportPage(),
+        child: AnnualReportPage(committeeName: state.uri.queryParameters[RouteParam.name] ?? ''),
       ),
     ),
     _route(
       RouteName.compliance,
       (_, state) => BlocProvider(
         create: (_) => sl<ComplianceCubit>()..getData(committeeId: state.uri.queryParameters[RouteParam.id] ?? ''),
-        child: const CompliancePage(),
+        child: CompliancePage(committeeName: state.uri.queryParameters[RouteParam.name] ?? ''),
       ),
     ),
     _route(
       RouteName.workload,
       (_, state) => BlocProvider(
         create: (_) => sl<WorkloadCubit>()..getData(committeeId: state.uri.queryParameters[RouteParam.id] ?? ''),
-        child: const WorkloadPage(),
+        child: WorkloadPage(committeeName: state.uri.queryParameters[RouteParam.name] ?? ''),
       ),
     ),
     _route(
@@ -246,7 +276,7 @@ final goRouter = GoRouter(
       RouteName.circulations,
       (_, state) => BlocProvider(
         create: (_) => sl<CirculationsCubit>()..getData(committeeId: state.uri.queryParameters[RouteParam.id] ?? ''),
-        child: const CirculationsPage(),
+        child: CirculationsPage(committeeName: state.uri.queryParameters[RouteParam.name] ?? ''),
       ),
     ),
     _route(
@@ -259,7 +289,7 @@ final goRouter = GoRouter(
     //endregion
 
     //region meeting
-    _route(
+    _growRoute(
       RouteName.meeting,
       (_, state) => MultiBlocProvider(
         providers: [

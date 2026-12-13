@@ -309,7 +309,7 @@
 //         ? CustomPaint(
 //             size: const Size(2, double.infinity),
 //             painter: DashedLineVerticalPainter(
-//                 AppColorManager.mainColor.withValues(alpha: 0.3)),
+//                 context.mc.p.withValues(alpha: 0.3)),
 //             child: SizedBox(
 //               width: 1.0,
 //               height: _isCurrent(index) ? 0.0 : 27.0.h,
@@ -338,8 +338,8 @@
 //       width: 24.0.spMin,
 //       height: 24.0.spMin,
 //       color: _isCurrent(index)
-//           ? AppColorManager.mainColor
-//           : AppColorManager.mainColor.withValues(alpha: 0.3),
+//           ? context.mc.p
+//           : context.mc.p.withValues(alpha: 0.3),
 //     );
 //   }
 //
@@ -369,7 +369,7 @@
 //           child: Center(
 //             child: CustomPaint(
 //               size: const Size(2, double.infinity),
-//               painter: DashedLineVerticalPainter(AppColorManager.mainColor),
+//               painter: DashedLineVerticalPainter(context.mc.p),
 //               child: const SizedBox(
 //                 width: 1.0,
 //                 height: double.infinity,

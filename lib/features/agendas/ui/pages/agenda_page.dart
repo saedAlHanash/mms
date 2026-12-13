@@ -1,4 +1,5 @@
 import 'package:animated_tree_view/animated_tree_view.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:drawable_text/drawable_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -182,7 +183,7 @@ class _AgendaPageState extends State<AgendaPage> {
                         drawableStart: ImageMultiType(
                           url: Assets.iconsComment,
                           color: node.data!.myComment!.isMyComment
-                              ? AppColorManager.mainColor
+                              ? context.mc.p
                               : Colors.black,
                         ),
                       ),

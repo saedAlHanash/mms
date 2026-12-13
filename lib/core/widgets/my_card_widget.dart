@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:mms/core/util/my_style.dart';
 
 /// `normal`: white, 1px `neutral100` border, radius 12.
@@ -34,8 +34,8 @@ class MyCardWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isSoft = tone == .soft;
-    final color = cardColor ?? (isSoft ? AppColorManager.neutral25 : AppColorManager.neutral0);
-    final borderColor = isSoft ? AppColorManager.neutral50 : AppColorManager.neutral100;
+    final color = cardColor ?? (isSoft ? context.mc.bg : context.mc.surf);
+    final borderColor = isSoft ? context.mc.bg : context.mc.sub;
     final radius = radios ?? (isSoft ? 16.0.r : 12.0.r);
 
     return Card(

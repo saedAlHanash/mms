@@ -4,15 +4,14 @@ import 'dart:io';
 
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
+import 'package:mms/core/widgets/mc/mc.dart';
 import 'package:flutter_background/flutter_background.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
-import 'package:image_multi_type/image_multi_type.dart';
 import 'package:livekit_client/livekit_client.dart' as client;
 import 'package:livekit_client/livekit_client.dart';
 import 'package:drawable_text/drawable_text.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:mms/core/strings/enum_manager.dart';
 import 'package:mms/core/util/snack_bar_message.dart';
 import 'package:mms/generated/l10n.dart';
@@ -175,7 +174,7 @@ class _ControlsWidgetState extends State<ControlsWidget> {
       text: S.of(context).endCallConfirm,
       description: S.of(context).endCallConfirmDescription,
       textButton: S.of(context).endCall,
-      image: Icons.call_end_rounded,
+      image: Symbols.call_end_rounded,
       destructive: true,
       onConfirm: () => widget.room.disconnect(),
     );
@@ -189,22 +188,22 @@ class _ControlsWidgetState extends State<ControlsWidget> {
     required IconData icon,
     required String tooltip,
     required VoidCallback onPressed,
-    Color background = AppColorManager.neutral0,
-    Color foreground = AppColorManager.neutral900,
+    Color? background,
+    Color? foreground,
   }) {
     return Tooltip(
       message: tooltip,
       child: Material(
-        color: background,
-        borderRadius: BorderRadius.circular(10.0.r),
+        color: background ?? context.mc.surf,
+        borderRadius: BorderRadius.circular(14),
         child: InkWell(
-          borderRadius: BorderRadius.circular(10.0.r),
+          borderRadius: BorderRadius.circular(14),
           onTap: onPressed,
           child: SizedBox(
             width: 44.0.r,
             height: 44.0.r,
             child: Center(
-              child: ImageMultiType(url: icon, width: 20.0.r, height: 20.0.r, color: foreground),
+              child: McIcon(icon, size: 21, color: foreground ?? context.mc.ink),
             ),
           ),
         ),
@@ -217,8 +216,8 @@ class _ControlsWidgetState extends State<ControlsWidget> {
       icon: icon,
       tooltip: tooltip,
       onPressed: onPressed,
-      background: AppColorManager.dangerSoft,
-      foreground: AppColorManager.dangerText,
+      background: context.mc.badSoft,
+      foreground: context.mc.bad,
     );
   }
 
@@ -231,9 +230,9 @@ class _ControlsWidgetState extends State<ControlsWidget> {
   }) {
     return Material(
       color: background,
-      borderRadius: BorderRadius.circular(10.0.r),
+      borderRadius: BorderRadius.circular(14),
       child: InkWell(
-        borderRadius: BorderRadius.circular(10.0.r),
+        borderRadius: BorderRadius.circular(14),
         onTap: onPressed,
         child: SizedBox(
           height: 44.0.r,
@@ -263,8 +262,8 @@ class _ControlsWidgetState extends State<ControlsWidget> {
           width: 44.0.r,
           height: 44.0.r,
           decoration: BoxDecoration(
-            color: AppColorManager.neutral0,
-            borderRadius: BorderRadius.circular(10.0.r),
+            color: context.mc.surf,
+            borderRadius: BorderRadius.circular(14),
           ),
           child: Tooltip(
             message: S.of(context).quickMessage,
@@ -286,17 +285,17 @@ class _ControlsWidgetState extends State<ControlsWidget> {
         );
 
         final fullscreen = _control(
-          icon: Icons.fullscreen_rounded,
+          icon: Symbols.fullscreen_rounded,
           tooltip: S.of(context).fullscreen,
           onPressed: _onFullScreen,
         );
 
         final end = _control(
-          icon: Icons.call_end_rounded,
+          icon: Symbols.call_end_rounded,
           tooltip: S.of(context).endCall,
           onPressed: _onTapDisconnect,
-          background: AppColorManager.danger,
-          foreground: AppColorManager.neutral0,
+          background: context.mc.bad,
+          foreground: Colors.white,
         );
 
         if (state.isSuspend) {
@@ -305,8 +304,8 @@ class _ControlsWidgetState extends State<ControlsWidget> {
             Expanded(
               child: _wideButton(
                 text: S.of(context).endCall,
-                background: AppColorManager.danger,
-                foreground: AppColorManager.neutral0,
+                background: context.mc.bad,
+                foreground: Colors.white,
                 onPressed: _onTapDisconnect,
               ),
             ),
@@ -319,19 +318,18 @@ class _ControlsWidgetState extends State<ControlsWidget> {
             Expanded(
               child: _wideButton(
                 text: _requestSent ? S.of(context).requestSent : S.of(context).requestToSpeak,
-                background: _requestSent ? AppColorManager.primary100 : AppColorManager.primary500,
-                foreground: _requestSent ? AppColorManager.primary700 : AppColorManager.neutral0,
+                background: _requestSent ? context.mc.pSoft : context.mc.btn,
+                foreground: _requestSent ? context.mc.p : context.mc.onBtn,
                 icon: state.loadingPermissions
                     ? SizedBox(
                         width: 18.0.r,
                         height: 18.0.r,
-                        child: const CircularProgressIndicator(strokeWidth: 2, color: AppColorManager.neutral0),
+                        child: McLogoLoader(size: 18, color: context.mc.onBtn),
                       )
-                    : ImageMultiType(
-                        url: Icons.back_hand_outlined,
-                        width: 18.0.r,
-                        height: 18.0.r,
-                        color: _requestSent ? AppColorManager.primary700 : AppColorManager.neutral0,
+                    : McIcon(
+                        Symbols.front_hand_rounded,
+                        size: 18,
+                        color: _requestSent ? context.mc.p : context.mc.onBtn,
                       ),
                 onPressed: () async {
                   context.read<RoomCubit>().raiseHand();
@@ -345,22 +343,22 @@ class _ControlsWidgetState extends State<ControlsWidget> {
           // Can publish: mic, camera, screen share, messages, fullscreen, end.
           children.addAll([
             if (participant.isMicrophoneEnabled())
-              _control(icon: Icons.mic_none_rounded, tooltip: S.of(context).muteMic, onPressed: _disableAudio)
+              _control(icon: Symbols.mic_rounded, tooltip: S.of(context).muteMic, onPressed: _disableAudio)
             else
-              _offControl(icon: Icons.mic_off_rounded, tooltip: S.of(context).unmuteMic, onPressed: _enableAudio),
+              _offControl(icon: Symbols.mic_off_rounded, tooltip: S.of(context).unmuteMic, onPressed: _enableAudio),
             if (participant.isCameraEnabled())
-              _control(icon: Icons.videocam_outlined, tooltip: S.of(context).cameraOff, onPressed: _disableVideo)
+              _control(icon: Symbols.videocam_rounded, tooltip: S.of(context).cameraOff, onPressed: _disableVideo)
             else
-              _offControl(icon: Icons.videocam_off_outlined, tooltip: S.of(context).cameraOn, onPressed: _enableVideo),
+              _offControl(icon: Symbols.videocam_off_rounded, tooltip: S.of(context).cameraOn, onPressed: _enableVideo),
             if (participant.isScreenShareEnabled())
               _control(
-                icon: Icons.screen_share_outlined,
+                icon: Symbols.screen_share_rounded,
                 tooltip: S.of(context).stopShare,
                 onPressed: () => _disableScreenShare(),
               )
             else
               _offControl(
-                icon: Icons.stop_screen_share_outlined,
+                icon: Symbols.stop_screen_share_rounded,
                 tooltip: S.of(context).shareScreen,
                 onPressed: () => _enableScreenShare(),
               ),
@@ -379,8 +377,8 @@ class _ControlsWidgetState extends State<ControlsWidget> {
         return Container(
           padding: EdgeInsets.all(6.0.r),
           decoration: BoxDecoration(
-            color: AppColorManager.neutral50,
-            borderRadius: BorderRadius.circular(12.0.r),
+            color: context.mc.sub,
+            borderRadius: BorderRadius.circular(20),
           ),
           child: Row(
             mainAxisAlignment: .center,

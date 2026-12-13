@@ -1,9 +1,9 @@
 import 'dart:math' as math;
+import 'package:mms/core/theme/mc_colors.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_multi_type/image_multi_type.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 
 /// Shown when no participant is selected: 72 circle (`primary800`) with the
 /// existing "video off" icon. Scales down in small boxes.
@@ -20,12 +20,12 @@ class NoVideoWidget extends StatelessWidget {
               width: size,
               height: size,
               alignment: .center,
-              decoration: const BoxDecoration(shape: BoxShape.circle, color: AppColorManager.primary800),
+              decoration: BoxDecoration(shape: BoxShape.circle, color: context.mc.pIco),
               child: ImageMultiType(
                 url: Icons.videocam_off_outlined,
                 width: size * 0.42,
                 height: size * 0.42,
-                color: AppColorManager.neutral0,
+                color: Colors.white,
               ),
             );
           },

@@ -98,10 +98,11 @@ class APIService {
     String type = 'POST',
     List<UploadFile?>? files,
     Map<String, dynamic>? fields,
+    void Function(double sent)? onProgress,
   }) async {
     final uri = getUri(url: url, query: fields, path: path, type: ApiType.post);
 
-    var request = http.MultipartRequest(type, uri);
+    final request = onProgress == null ? http.MultipartRequest(type, uri) : _ProgressRequest(type, uri, onProgress);
 
     for (var uploadFile in (files ?? <UploadFile?>[])) {
       if (uploadFile?.fileBytes == null) continue;
@@ -129,6 +130,31 @@ class APIService {
     logResponse(url: url, response: response, type: ApiType.post);
 
     return response;
+  }
+}
+
+/// A multipart request that reports how much of the body has been sent (0..1).
+class _ProgressRequest extends http.MultipartRequest {
+  _ProgressRequest(super.method, super.url, this.onProgress);
+
+  final void Function(double sent) onProgress;
+
+  @override
+  http.ByteStream finalize() {
+    final total = contentLength;
+    final body = super.finalize();
+    var sent = 0;
+    return http.ByteStream(
+      body.transform(
+        StreamTransformer.fromHandlers(
+          handleData: (data, sink) {
+            sent += data.length;
+            if (total > 0) onProgress((sent / total).clamp(0, 1).toDouble());
+            sink.add(data);
+          },
+        ),
+      ),
+    );
   }
 }
 

@@ -39,7 +39,7 @@
 //       enableStepTapping: false,
 //       steppingEnabled: false,
 //       enableNextPreviousButtons: false,
-//       lineColor: AppColorManager.mainColor,
+//       lineColor: context.mc.p,
 //       activeStepColor: Colors.transparent,
 //     );
 //   }

@@ -1,39 +1,44 @@
 import 'package:flutter/material.dart';
 
 class AppColorManager {
-  //region design tokens (redesign)
-  static const primary50 = Color(0xFFF6EEFA);
-  static const primary100 = Color(0xFFEBDAF3);
-  static const primary200 = Color(0xFFD6B5E6);
-  static const primary300 = Color(0xFFBC88D4);
-  static const primary400 = Color(0xFF9A4FBB);
-  static const primary500 = Color(0xFF8431A7);
-  static const primary600 = Color(0xFF6E2690);
-  static const primary700 = Color(0xFF591E75);
-  static const primary800 = Color(0xFF44175A);
-  static const primary900 = Color(0xFF2E0F3D);
+  //region design tokens — MeetCore teal (light theme)
+  // These stay static so existing screens keep compiling; they match
+  // `McColors.light`. Redesigned screens read `context.mc` instead, which also
+  // follows dark mode.
+  static const primary50 = Color(0xFFE4F4F2); // p-soft
+  static const primary100 = Color(0xFFC9EDE9); // p-soft2
+  static const primary200 = Color(0xFF9EDDD6);
+  static const primary300 = Color(0xFF5EC7BD);
+  static const primary400 = Color(0xFF18A79C); // p-bright
+  static const primary500 = Color(0xFF116D64); // p, btn
+  static const primary600 = Color(0xFF0E564F); // hero
+  static const primary700 = Color(0xFF0B4540);
+  static const primary800 = Color(0xFF083631);
+  static const primary900 = Color(0xFF052421);
 
-  static const neutral0 = Color(0xFFFFFFFF);
-  static const neutral25 = Color(0xFFFAF9FB);
-  static const neutral50 = Color(0xFFF4F2F6);
-  static const neutral100 = Color(0xFFEAE7EE);
-  static const neutral200 = Color(0xFFD9D5DF);
-  static const neutral300 = Color(0xFFB9B3C2);
-  static const neutral500 = Color(0xFF6F6878);
-  static const neutral700 = Color(0xFF3F3947);
-  static const neutral900 = Color(0xFF1D1922);
+  static const neutral0 = Color(0xFFFFFFFF); // surf
+  static const neutral25 = Color(0xFFF8F9FA);
+  static const neutral50 = Color(0xFFF4F6F7); // bg
+  static const neutral100 = Color(0xFFEEF1F3); // sub
+  static const neutral200 = Color(0xFFE3E6E9); // line
+  static const neutral300 = Color(0xFFD3D7DC); // line2
+  static const neutral500 = Color(0xFF5F6368); // muted
+  static const neutral700 = Color(0xFF3A3E44); // ink2
+  static const neutral900 = Color(0xFF1C1F23); // ink
 
-  static const success = Color(0xFF1F8A3B);
-  static const successSoft = Color(0xFFE3F6E6);
-  static const successText = Color(0xFF1A6E27);
-  static const warning = Color(0xFFB26B00);
-  static const warningSoft = Color(0xFFFFF4D6);
-  static const warningText = Color(0xFF8A5A00);
-  static const danger = Color(0xFFC62828);
-  static const dangerSoft = Color(0xFFFCE8E8);
-  static const dangerText = Color(0xFFB42323);
-  static const info = Color(0xFF2449C4);
-  static const infoSoft = Color(0xFFE6EDFE);
+  static const success = Color(0xFF15803D);
+  static const successSoft = Color(0xFFE4F4E9);
+  static const successText = Color(0xFF166534);
+  static const warning = Color(0xFFB45309);
+  static const warningSoft = Color(0xFFFCF0E1);
+  static const warningText = Color(0xFF92400E);
+  static const danger = Color(0xFFB91C1C);
+  static const dangerSoft = Color(0xFFFBE7E7);
+  static const dangerText = Color(0xFFB91C1C);
+  static const info = Color(0xFF4F46E5); // indigo partner
+  static const infoSoft = Color(0xFFECEBFD);
+  static const rose = Color(0xFFBE185D); // rose partner
+  static const roseSoft = Color(0xFFFBE8F0);
   //endregion
 
   //region legacy names (aliases to the new tokens)
@@ -41,19 +46,17 @@ class AppColorManager {
   static const mainColorDark = primary600;
   static const mainColorLight = primary700;
   static const textColor = neutral700;
-  static const black = Color(0xFF000000);
+  static const black = neutral900;
   static const ampere = Color(0xFFFFC107);
   static const grey = neutral500;
-  static const lightGray = Color(0xFFFBFBFB);
+  static const lightGray = neutral25;
   static const offWhit = neutral200;
   static const whit = Color(0xFFFFFFFF);
   static const red = danger;
-  static const cardColor = Color(0xFFEFEFEF);
+  static const cardColor = neutral100;
 
-  static const f9 = Color(0xFFf9f9f9);
-  static const f8f9 = Color(0xFFF8F9FA);
-
-
+  static const f9 = neutral50;
+  static const f8f9 = neutral25;
   //endregion
 
   static Color getColor(int i) {
@@ -74,21 +77,16 @@ class AppColorManager {
   }
 
   static Color getPollColor(int i) {
-    switch (i) {
-      case 0:
-        return Color(0xFF45227B);
-      case 1:
-        return Color(0xFF572C9A);
-      case 2:
-        return Color(0xFF624296);
-      case 3:
-        return Color(0xFF8F64D5);
-      case 4:
-        return Color(0xFFB085F5);
-      case 5:
-        return Color(0xffbaa2ff);
-    }
-    return f8f9;
+    const palette = [
+      Color(0xFF0B4540),
+      Color(0xFF116D64),
+      Color(0xFF12897F),
+      Color(0xFF18A79C),
+      Color(0xFF5EC7BD),
+      Color(0xFF9EDDD6),
+    ];
+    if (i < 0 || i >= palette.length) return f8f9;
+    return palette[i];
   }
 
   /// Same palette as [getPollColor], but picks well-separated shades

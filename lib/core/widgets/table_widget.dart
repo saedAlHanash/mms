@@ -1,4 +1,5 @@
 import 'package:drawable_text/drawable_text.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mms/core/strings/app_color_manager.dart';
@@ -32,7 +33,7 @@ class MyTableWidget extends StatelessWidget {
             width: 100.0.w,
             child: DrawableText(
               text: key,
-              color: AppColorManager.black,
+              color: context.mc.ink,
               textAlign: TextAlign.center,
             ),
           ),
@@ -41,7 +42,7 @@ class MyTableWidget extends StatelessWidget {
             child: DrawableText(
               text: value,
               textAlign: TextAlign.center,
-              color: AppColorManager.black,
+              color: context.mc.ink,
             ),
           )
         ],
@@ -57,7 +58,7 @@ class MyTableWidget extends StatelessWidget {
       child: Column(
         children: [
           Ink(
-            color: AppColorManager.mainColor,
+            color: context.mc.p,
             child: DrawableText(
               matchParent: true,
               textAlign: TextAlign.center,

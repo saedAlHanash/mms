@@ -64,6 +64,7 @@ dependencies:
   mobile_scanner: ^7.5.0
   file_picker: ^13.4.1
   qr_flutter: ^4.1.0
+  material_symbols_icons: ^4.2960.0
 
 dependency_overrides:
   awesome_dialog: 3.2.1
@@ -82,13 +83,27 @@ flutter:
     - assets/images/
     - assets/
   fonts:
-    - family: cairo
+    - family: Inter
       fonts:
-        - asset: assets/fonts/cairo.ttf
+        - asset: assets/fonts/inter_400.ttf
           weight: 400
-        - asset: assets/fonts/cairo_semi_bold.ttf
+        - asset: assets/fonts/inter_500.ttf
+          weight: 500
+        - asset: assets/fonts/inter_600.ttf
           weight: 600
-        - asset: assets/fonts/cairo_bold.ttf
+        - asset: assets/fonts/inter_700.ttf
+          weight: 700
+        - asset: assets/fonts/inter_800.ttf
+          weight: 800
+    - family: IBMPlexSansArabic
+      fonts:
+        - asset: assets/fonts/ibm_plex_arabic_regular.ttf
+          weight: 400
+        - asset: assets/fonts/ibm_plex_arabic_medium.ttf
+          weight: 500
+        - asset: assets/fonts/ibm_plex_arabic_semibold.ttf
+          weight: 600
+        - asset: assets/fonts/ibm_plex_arabic_bold.ttf
           weight: 700
 
 flutter_intl:

@@ -7,7 +7,6 @@ import 'package:mms/features/auth/data/request/login_request.dart';
 
 import 'package:mms/core/api_manager/api_service.dart';
 import 'package:mms/core/app/app_provider.dart';
-import 'package:mms/core/error/error_manager.dart';
 import 'package:mms/core/strings/enum_manager.dart';
 import 'package:mms/core/util/pair_class.dart';
 import 'package:mms/generated/l10n.dart';
@@ -25,8 +24,8 @@ class LoginCubit extends Cubit<LoginInitial> {
     final pair = await _loginApi();
 
     if (pair.first == null) {
+      // The sign-in page shows the failure itself (a toast and red fields).
       emit(state.copyWith(statuses: CubitStatuses.error, error: pair.second));
-      showErrorFromApi(state);
     } else {
       await AppProvider.login(response: pair.first!);
       final p = await _getData();

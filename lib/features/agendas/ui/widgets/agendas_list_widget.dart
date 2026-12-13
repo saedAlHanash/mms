@@ -1,4 +1,5 @@
 import 'package:go_router/go_router.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:drawable_text/drawable_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -9,7 +10,6 @@ import 'package:mms/core/widgets/expansion/item_expansion.dart';
 import 'package:mms/core/widgets/expansion/my_expansion_widget.dart';
 import 'package:mms/features/meetings/bloc/meeting_cubit/meeting_cubit.dart';
 
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:mms/router/go_router.dart';
 import 'package:mms/features/agendas/data/response/agendas_response.dart';
 
@@ -62,7 +62,7 @@ class AgendaWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: AppColorManager.f9,
+        color: context.mc.bg,
         borderRadius: BorderRadius.circular(8.0.r),
       ),
       margin: const EdgeInsets.symmetric(vertical: 10.0).h,

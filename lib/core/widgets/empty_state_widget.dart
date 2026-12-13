@@ -1,8 +1,8 @@
 import 'package:drawable_text/drawable_text.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_multi_type/image_multi_type.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:mms/core/widgets/dashed_border.dart';
 
 /// Empty state.
@@ -47,13 +47,13 @@ class EmptyStateWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (_card) return _buildCard();
-    return _inline ? _buildInline() : _buildLarge();
+    if (_card) return _buildCard(context);
+    return _inline ? _buildInline(context) : _buildLarge(context);
   }
 
-  Widget _buildCard() {
+  Widget _buildCard(BuildContext context) {
     return DashedBorder(
-      color: AppColorManager.neutral200,
+      color: context.mc.line,
       radius: 12.0.r,
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.0.w, vertical: 24.0.h),
@@ -61,13 +61,13 @@ class EmptyStateWidget extends StatelessWidget {
           mainAxisSize: .min,
           crossAxisAlignment: .stretch,
           children: [
-            Center(child: _circle(56, 26)),
+            Center(child: _circle(context, 56, 26)),
             10.0.verticalSpace,
             DrawableText(
               text: title,
               size: 16.0.sp,
               fontWeight: .w700,
-              color: AppColorManager.neutral900,
+              color: context.mc.ink,
               textAlign: .center,
             ),
             if ((description ?? '').isNotEmpty) ...[
@@ -75,7 +75,7 @@ class EmptyStateWidget extends StatelessWidget {
               DrawableText(
                 text: description!,
                 size: 13.0.sp,
-                color: AppColorManager.neutral500,
+                color: context.mc.muted,
                 textAlign: .center,
               ),
             ],
@@ -85,33 +85,33 @@ class EmptyStateWidget extends StatelessWidget {
     );
   }
 
-  Widget _circle(double size, double iconSize) => Container(
+  Widget _circle(BuildContext context, double size, double iconSize) => Container(
         width: size.r,
         height: size.r,
         alignment: .center,
-        decoration: const BoxDecoration(shape: BoxShape.circle, color: AppColorManager.primary50),
+        decoration: BoxDecoration(shape: BoxShape.circle, color: context.mc.pSoft),
         child: ImageMultiType(
           url: icon,
           width: iconSize.r,
           height: iconSize.r,
-          color: AppColorManager.primary500,
+          color: context.mc.p,
         ),
       );
 
-  Widget _buildLarge() {
+  Widget _buildLarge(BuildContext context) {
     return Center(
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 32.0.w, vertical: 24.0.h),
         child: Column(
           mainAxisSize: .min,
           children: [
-            _circle(88, 36),
+            _circle(context, 88, 36),
             16.0.verticalSpace,
             DrawableText(
               text: title,
               size: 18.0.sp,
               fontWeight: .w700,
-              color: AppColorManager.neutral900,
+              color: context.mc.ink,
               textAlign: .center,
             ),
             if ((description ?? '').isNotEmpty) ...[
@@ -119,7 +119,7 @@ class EmptyStateWidget extends StatelessWidget {
               DrawableText(
                 text: description!,
                 size: 14.0.sp,
-                color: AppColorManager.neutral500,
+                color: context.mc.muted,
                 textAlign: .center,
               ),
             ],
@@ -130,15 +130,15 @@ class EmptyStateWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildInline() {
+  Widget _buildInline(BuildContext context) {
     return DashedBorder(
-      color: AppColorManager.neutral200,
+      color: context.mc.line,
       radius: 12.0.r,
       child: Padding(
         padding: EdgeInsets.all(14.0.r),
         child: Row(
           children: [
-            _circle(44, 22),
+            _circle(context, 44, 22),
             12.0.horizontalSpace,
             Expanded(
               child: Column(
@@ -149,13 +149,13 @@ class EmptyStateWidget extends StatelessWidget {
                     text: title,
                     size: 15.0.sp,
                     fontWeight: .w700,
-                    color: AppColorManager.neutral900,
+                    color: context.mc.ink,
                   ),
                   if ((description ?? '').isNotEmpty)
                     DrawableText(
                       text: description!,
                       size: 13.0.sp,
-                      color: AppColorManager.neutral500,
+                      color: context.mc.muted,
                     ),
                 ],
               ),

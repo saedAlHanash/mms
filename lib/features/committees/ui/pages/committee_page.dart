@@ -1,393 +1,553 @@
-import 'package:go_router/go_router.dart';
+import 'dart:math' as math;
+
 import 'package:drawable_text/drawable_text.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:image_multi_type/image_multi_type.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart' show DateFormat;
 import 'package:m_cubit/m_cubit.dart';
-import 'package:mms/core/extensions/extensions.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
+import 'package:mms/core/app/app_provider.dart';
+import 'package:mms/core/helper/launcher_helper.dart';
 import 'package:mms/core/strings/enum_manager.dart';
-import 'package:mms/core/widgets/app_bar/app_bar_widget.dart';
-import 'package:mms/core/widgets/icon_tile.dart';
+import 'package:mms/core/widgets/mc/mc.dart';
 import 'package:mms/core/widgets/refresh_widget/refresh_widget.dart';
-import 'package:mms/core/widgets/small_widgets.dart';
 import 'package:mms/features/circulation/bloc/circulations_cubit/circulations_cubit.dart';
 import 'package:mms/features/committees/bloc/committee_cubit/committee_cubit.dart';
+import 'package:mms/features/committees/data/response/committees_response.dart';
+import 'package:mms/features/committees/ui/widgets/committee_kit.dart';
 import 'package:mms/features/delegation/bloc/delegations_cubit/delegations_cubit.dart';
 import 'package:mms/features/delegation/ui/widgets/delegation_widgets.dart';
-import 'package:mms/features/documents/ui/widgets/documents_list_widget.dart';
-import 'package:mms/features/goals/ui/widgets/goals_list_widget.dart';
-import 'package:mms/features/members/ui/widgets/members_list_widget.dart';
+import 'package:mms/features/documents/data/response/documents_response.dart';
+import 'package:mms/features/goals/data/response/goals_response.dart';
+import 'package:mms/features/meetings/bloc/meetings_cubit/meetings_cubit.dart';
 import 'package:mms/generated/l10n.dart';
 import 'package:mms/router/go_router.dart';
 
-class CommitteePage extends StatelessWidget {
+/// The committee (S3): the band with its name, the user's role and when it
+/// was formed, four counters on the band's edge (members, this year's
+/// meetings, circulations, attendance) and tabs that stay on top while
+/// scrolling: overview, goals, documents and the tools (lead tools for the
+/// chair and secretary).
+class CommitteePage extends StatefulWidget {
   const CommitteePage({super.key});
 
   @override
+  State<CommitteePage> createState() => _CommitteePageState();
+}
+
+enum _Tab { overview, goals, docs, tools }
+
+class _CommitteePageState extends State<CommitteePage> {
+  _Tab? _tab;
+
+  Future<void> _refresh() async {
+    context.read<DelegationsCubit>().getData();
+    context.read<CirculationsCubit>().getData();
+    context.read<MeetingsCubit>().getData(newData: true);
+    await context.read<CommitteeCubit>().getData(newData: true);
+  }
+
+  String get _lang => Localizations.localeOf(context).languageCode;
+
+  @override
   Widget build(BuildContext context) {
+    final c = context.mc;
     return Scaffold(
-      appBar: AppBarWidget(
-        title: BlocBuilder<CommitteeCubit, CommitteeInitial>(
-          builder: (context, state) {
-            return DrawableText(
-              text: state.result.name,
-              size: 18.0.sp,
-              fontWeight: .w700,
-              color: AppColorManager.neutral900,
-              maxLines: 2,
-            );
-          },
-        ),
-      ),
-      endDrawer: Drawer(
-        width: 320.0.w,
-        backgroundColor: AppColorManager.neutral0,
-        surfaceTintColor: AppColorManager.neutral0,
-        shape: const RoundedRectangleBorder(),
-        child: BlocBuilder<CommitteeCubit, CommitteeInitial>(
-          builder: (context, state) => MembersListWidget(members: state.result.members),
-        ),
-      ),
+      backgroundColor: c.bg,
       body: BlocBuilder<CommitteeCubit, CommitteeInitial>(
         builder: (context, state) {
           final item = state.result;
-          final showSkeleton = state.loading && item.id.isEmpty;
-
+          if (state.loading && item.id.isEmpty) return const _Skeleton();
+          final lead = item.member.membershipType.isLead;
+          final tab = _tab ?? (lead ? _Tab.tools : _Tab.overview);
           return RefreshWidget(
             isLoading: state.loading,
-            onRefresh: () {
-              context.read<DelegationsCubit>().getData();
-              return context.read<CommitteeCubit>().getData(newData: true);
-            },
-            child: showSkeleton
-                ? const _CommitteeSkeleton()
-                : ListView(
-                    padding: EdgeInsets.fromLTRB(20.0.w, 16.0.h, 20.0.w, 32.0.h),
-                    children: [
-                      const ActingAsBanner(),
-                      // Membership + formation date.
-                      Wrap(
-                        spacing: 12.0.w,
-                        runSpacing: 8.0.h,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [
-                          Container(
-                            padding: EdgeInsets.symmetric(horizontal: 10.0.w),
-                            decoration: BoxDecoration(
-                              color: AppColorManager.primary100,
-                              borderRadius: BorderRadius.circular(999),
-                            ),
-                            child: DrawableText(
-                              text: '${S.of(context).yourMembership}: ${item.member.membershipType.name}',
-                              size: 13.0.sp,
-                              fontWeight: .w600,
-                              color: AppColorManager.primary700,
-                            ),
-                          ),
-                          if (item.formationDate != null)
-                            Row(
-                              mainAxisSize: .min,
-                              children: [
-                                ImageMultiType(
-                                  url: Icons.calendar_today_outlined,
-                                  width: 15.0.r,
-                                  height: 15.0.r,
-                                  color: AppColorManager.neutral500,
-                                ),
-                                6.0.horizontalSpace,
-                                DrawableText(
-                                  text: S.of(context).formationDate,
-                                  size: 13.0.sp,
-                                  color: AppColorManager.neutral700,
-                                ),
-                                6.0.horizontalSpace,
-                                Directionality(
-                                  textDirection: .ltr,
-                                  child: DrawableText(
-                                    text: item.formationDate!.formatDate,
-                                    size: 13.0.sp,
-                                    fontWeight: .w600,
-                                    color: AppColorManager.neutral900,
-                                  ),
-                                ),
-                              ],
-                            ),
-                        ],
-                      ),
-                      12.0.verticalSpace,
-                      // Action cards.
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Builder(
-                              builder: (context) => _ActionCard(
-                                icon: Icons.groups_outlined,
-                                title: S.of(context).members,
-                                subtitle: S.of(context).membersCount(item.members.length),
-                                onTap: () => Scaffold.of(context).openEndDrawer(),
-                              ),
-                            ),
-                          ),
-                          12.0.horizontalSpace,
-                          Expanded(
-                            child: _ActionCard(
-                              icon: Icons.calendar_month_outlined,
-                              title: S.of(context).meetings,
-                              subtitle: S.of(context).committeeCalendar,
-                              onTap: () {
-                                context.pushNamed(
-                                  RouteName.calenderMeetings,
-                                  extra: FilterRequest(
-                                    filters: {
-                                      "committeeId": Filter(
-                                        name: 'committeeId',
-                                        val: context.read<CommitteeCubit>().state.uuid,
-                                      ),
-                                    },
-                                  ),
-                                );
-                              },
-                            ),
-                          ),
-                        ],
-                      ),
-                      12.0.verticalSpace,
-                      BlocBuilder<CirculationsCubit, CirculationsInitial>(
-                        builder: (context, circulations) {
-                          final awaiting = circulations.awaitingMyVote;
-                          return _ActionCard(
-                            icon: Icons.how_to_vote_outlined,
-                            title: S.of(context).circulations,
-                            subtitle: awaiting > 0
-                                ? S.of(context).circulationsAwaiting(awaiting)
-                                : S.of(context).circulationsSubtitle,
-                            badge: awaiting,
-                            onTap: () async {
-                              final cubit = context.read<CirculationsCubit>();
-                              await context.pushNamed(
-                                RouteName.circulations,
-                                queryParameters: {RouteParam.id: context.read<CommitteeCubit>().state.uuid},
-                              );
-                              cubit.getData();
-                            },
-                          );
-                        },
-                      ),
-                      12.0.verticalSpace,
-                      Row(
-                        children: [
-                          Expanded(
-                            child: _ActionCard(
-                              icon: Icons.event_available_outlined,
-                              title: S.of(context).attendanceCompliance,
-                              subtitle: item.member.membershipType.isLead
-                                  ? S.of(context).attendanceSubtitleLead
-                                  : S.of(context).attendanceSubtitleMember,
-                              onTap: () => context.pushNamed(
-                                RouteName.compliance,
-                                queryParameters: {RouteParam.id: item.id},
-                              ),
-                            ),
-                          ),
-                          // The annual report is for the chair and the secretary.
-                          if (item.member.membershipType.isLead) ...[
-                            12.0.horizontalSpace,
-                            Expanded(
-                              child: _ActionCard(
-                                icon: Icons.insights_outlined,
-                                title: S.of(context).committeeReport,
-                                subtitle: S.of(context).committeeReportSubtitle,
-                                onTap: () => context.pushNamed(
-                                  RouteName.annualReport,
-                                  queryParameters: {RouteParam.id: item.id},
-                                ),
-                              ),
-                            ),
-                          ],
-                        ],
-                      ),
-                      12.0.verticalSpace,
-                      BlocBuilder<DelegationsCubit, DelegationsInitial>(
-                        builder: (context, delegations) {
-                          // Leads, and a delegate with the Decisions scope, answer recommendations.
-                          final acting = delegations.actingAs;
-                          final isLead = item.member.membershipType.isLead ||
-                              (acting != null && acting.scopes & DelegationScope.decisions.flag != 0);
-                          return Row(
-                            children: [
-                              Expanded(
-                                child: _ActionCard(
-                                  icon: Icons.assignment_ind_outlined,
-                                  title: S.of(context).workload,
-                                  subtitle: S.of(context).workloadSubtitle,
-                                  onTap: () => context.pushNamed(
-                                    RouteName.workload,
-                                    queryParameters: {RouteParam.id: item.id},
-                                  ),
-                                ),
-                              ),
-                              12.0.horizontalSpace,
-                              Expanded(
-                                child: _ActionCard(
-                                  icon: Icons.recommend_outlined,
-                                  title: S.of(context).recommendations,
-                                  subtitle: S.of(context).recommendationsSubtitle,
-                                  onTap: () => context.pushNamed(
-                                    RouteName.recommendations,
-                                    queryParameters: {RouteParam.id: item.id, 'lead': isLead ? '1' : '0'},
-                                  ),
-                                ),
-                              ),
-                            ],
-                          );
-                        },
-                      ),
-                      DelegationsSection(committee: item),
-                      24.0.verticalSpace,
-                      // Description + statement.
-                      Container(
-                        padding: EdgeInsets.all(16.0.r),
-                        decoration: BoxDecoration(
-                          border: Border.all(color: AppColorManager.neutral100),
-                          borderRadius: BorderRadius.circular(12.0.r),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: .start,
-                          children: [
-                            _SmallTitle(text: S.of(context).committeeDescription),
-                            6.0.verticalSpace,
-                            _ExpandableText(
-                              text: item.description,
-                              emptyText: S.of(context).noCommitteeDescription,
-                            ),
-                            Padding(
-                              padding: EdgeInsets.only(top: 4.0.h, bottom: 12.0.h),
-                              child: const Divider(height: 1, color: AppColorManager.neutral50),
-                            ),
-                            _SmallTitle(text: S.of(context).committeeStatement),
-                            6.0.verticalSpace,
-                            _ExpandableText(
-                              text: item.statement,
-                              emptyText: S.of(context).noCommitteeStatement,
-                            ),
-                          ],
-                        ),
-                      ),
-                      24.0.verticalSpace,
-                      SectionHeader(
-                        title: S.of(context).documents,
-                        trailing: item.documents.isEmpty ? null : S.of(context).documentsCount(item.documents.length),
-                      ),
-                      10.0.verticalSpace,
-                      DocumentsListWidget(documents: item.documents),
-                      24.0.verticalSpace,
-                      SectionHeader(
-                        title: S.of(context).goals,
-                        trailing: item.goals.isEmpty ? null : S.of(context).goalsCount(item.goals.length),
-                      ),
-                      10.0.verticalSpace,
-                      GoalListWidget(goals: item.goals),
-                    ],
+            onRefresh: _refresh,
+            child: CustomScrollView(
+              slivers: [
+                SliverToBoxAdapter(
+                  child: McOverlap(
+                    overlap: 44,
+                    top: _band(item),
+                    bottom: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: McRise(step: 3, child: _counters(item)),
+                    ),
                   ),
+                ),
+                // Tablet: every section at once, the tools in their own column.
+                if (!context.wide) McStickyTabs(label: S.of(context).cmtSections, child: _tabs(item, tab)),
+                SliverPadding(
+                  padding: context.wide
+                      ? EdgeInsets.fromLTRB(24, 18, 24, MediaQuery.paddingOf(context).bottom + 28)
+                      : EdgeInsets.fromLTRB(McLayout.gutter(context), 0, McLayout.gutter(context), MediaQuery.paddingOf(context).bottom + 28),
+                  sliver: SliverToBoxAdapter(
+                    child: context.wide ? _dashboard(item) : AnimatedSwitcher(
+                      duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 260),
+                      transitionBuilder: (child, a) => FadeTransition(
+                        opacity: a,
+                        child: SlideTransition(
+                          position: Tween(begin: const Offset(0, .03), end: Offset.zero).animate(a),
+                          child: child,
+                        ),
+                      ),
+                      layoutBuilder: (current, previous) => Stack(
+                        alignment: Alignment.topCenter,
+                        children: [...previous, ?current],
+                      ),
+                      child: KeyedSubtree(key: ValueKey(tab), child: _panel(item, tab)),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           );
         },
       ),
     );
   }
-}
 
-class _SmallTitle extends StatelessWidget {
-  const _SmallTitle({required this.text});
+  // ---------------------------------------------------------------- band --
 
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return DrawableText(
-      text: text,
-      size: 13.0.sp,
-      fontWeight: .w700,
-      color: AppColorManager.neutral500,
+  Widget _band(Committee item) {
+    final c = context.mc;
+    final s = S.of(context);
+    final role = item.member.membershipType;
+    final (_, strong) = c.tone(committeeTone(role));
+    return McHeroBand(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          McHeroBar(
+            title: s.cmtTitle,
+            actions: [
+              McGlassButton(
+                icon: Symbols.calendar_month_rounded,
+                tooltip: s.meetings,
+                onTap: () => _openMeetings(item),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              McRise(
+                step: 1,
+                pop: true,
+                child: Container(
+                  width: 64,
+                  height: 64,
+                  decoration: BoxDecoration(
+                    color: c.surf,
+                    borderRadius: BorderRadius.circular(20),
+                    boxShadow: const [BoxShadow(color: Color(0x2E000000), offset: Offset(0, 10), blurRadius: 22)],
+                  ),
+                  alignment: Alignment.center,
+                  child: McIcon(committeeIcon(role), size: 30, color: strong, fill: true),
+                ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: McRise(
+                  step: 2,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Semantics(
+                        header: true,
+                        child: DrawableText(
+                          text: item.name,
+                          size: 22,
+                          fontWeight: FontWeight.w700,
+                          color: c.heroInk,
+                          maxLines: 3,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      McGlassPill(
+                        items: [
+                          (roleIcon(role), role.name),
+                          if (item.formationDate != null)
+                            (
+                              Symbols.event_rounded,
+                              s.cmtFormed(DateFormat('d MMM y', _lang).format(item.formationDate!.toLocal())),
+                            ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
-}
 
-/// Bordered card: 40 icon tile + title 15/700 + subtitle 13.
-class _ActionCard extends StatelessWidget {
-  const _ActionCard({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.onTap,
-    this.badge = 0,
-  });
+  // ------------------------------------------------------------ counters --
 
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final VoidCallback onTap;
+  Widget _counters(Committee item) {
+    final s = S.of(context);
+    final lead = item.member.membershipType.isLead;
+    return BlocBuilder<MeetingsCubit, MeetingsInitial>(
+      builder: (context, meetingsState) => BlocBuilder<CirculationsCubit, CirculationsInitial>(
+        builder: (context, circulations) {
+          final data = CommitteeMeetings(meetingsState.result);
+          final now = data.now;
 
-  /// Count shown at the end (hidden at 0).
-  final int badge;
+          final leads = item.members.where((m) => m.membershipType.isLead).length;
+          final rest = item.members.length - leads;
 
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: AppColorManager.neutral0,
-      borderRadius: BorderRadius.circular(12.0.r),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(12.0.r),
-        onTap: onTap,
-        child: Ink(
-          padding: EdgeInsets.all(12.0.r),
-          decoration: BoxDecoration(
-            border: Border.all(color: AppColorManager.neutral100),
-            borderRadius: BorderRadius.circular(12.0.r),
-          ),
-          child: Row(
+          final year = data.year(item.id);
+          final next = data.next(item.id);
+          final String nextText;
+          if (next == null) {
+            nextText = s.cmtNoNext;
+          } else if (DateUtils.isSameDay(next, now)) {
+            nextText = s.cmtNextToday(DateFormat('HH:mm', _lang).format(next));
+          } else {
+            nextText = s.cmtNextOn(DateFormat('d MMM', _lang).format(next));
+          }
+
+          final awaiting = circulations.awaitingMyVote;
+          final open = circulations.result.where((e) => e.status == CirculationStatus.open).length;
+
+          final (came, of) = data.attendance(item.id, myId: AppProvider.getParty.id, everyone: lead);
+          final pct = of == 0 ? 0 : (came * 100 / of).round();
+          final String attendSub;
+          if (of == 0) {
+            attendSub = s.cmtNoneHeld;
+          } else if (lead) {
+            attendSub = s.cmtCommitteeAvg;
+          } else {
+            attendSub = s.cmtAttendedOf('$came', '$of');
+          }
+
+          return Column(
             children: [
-              IconTile(icon: icon, size: 40, iconSize: 20),
-              10.0.horizontalSpace,
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: .start,
-                  mainAxisSize: .min,
-                  children: [
-                    DrawableText(
-                      text: title,
-                      size: 15.0.sp,
-                      fontWeight: .w700,
-                      color: AppColorManager.neutral900,
-                      maxLines: 1,
+              Row(
+                children: [
+                  Expanded(
+                    child: McCounterCard(
+                      icon: Symbols.group_rounded,
+                      value: item.members.length,
+                      label: s.members,
+                      sub: s.cmtLeadsAndMembers(s.cmtLeads(leads), s.homeMembers(rest)),
+                      onTap: () => context.pushNamed(RouteName.committeeMembers, extra: item),
                     ),
-                    DrawableText(
-                      text: subtitle,
-                      size: 13.0.sp,
-                      color: AppColorManager.neutral500,
-                      maxLines: 1,
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: McCounterCard(
+                      icon: Symbols.calendar_month_rounded,
+                      value: year.$2,
+                      label: s.cmtMeetingsIn('${now.year}'),
+                      sub: nextText,
+                      tone: McTone.a,
+                      delay: const Duration(milliseconds: 100),
+                      onTap: () => _openMeetings(item),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  Expanded(
+                    child: McCounterCard(
+                      icon: Symbols.how_to_vote_rounded,
+                      value: awaiting > 0 ? awaiting : open,
+                      label: s.cmtCirculations,
+                      sub: awaiting > 0 ? s.cmtWaitingVote : (open > 0 ? s.cmtOpenVotes : s.cmtNoneOpen),
+                      tone: McTone.s,
+                      delay: const Duration(milliseconds: 200),
+                      onTap: () => _openCirculations(item),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: McCounterCard(
+                      icon: Symbols.event_available_rounded,
+                      value: pct,
+                      suffix: '%',
+                      label: s.cmtAttendance,
+                      sub: attendSub,
+                      tone: of > 0 && pct < 75 ? McTone.warn : McTone.ok,
+                      delay: const Duration(milliseconds: 300),
+                      onTap: () => context.pushNamed(RouteName.compliance, queryParameters: {RouteParam.id: item.id, RouteParam.name: item.name}),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  void _openMeetings(Committee item) {
+    context.pushNamed(
+      RouteName.calenderMeetings,
+      extra: FilterRequest(filters: {'committeeId': Filter(name: 'committeeId', val: item.id)}),
+    );
+  }
+
+  Future<void> _openCirculations(Committee item) async {
+    final cubit = context.read<CirculationsCubit>();
+    await context.pushNamed(
+      RouteName.circulations,
+      queryParameters: {RouteParam.id: item.id, RouteParam.name: item.name},
+    );
+    cubit.getData();
+  }
+
+  // ---------------------------------------------------------------- tabs --
+
+  Widget _tabs(Committee item, _Tab tab) {
+    final c = context.mc;
+    final s = S.of(context);
+    final lead = item.member.membershipType.isLead;
+    return McTabs(
+      index: tab.index,
+      onChanged: (i) {
+        HapticFeedback.selectionClick();
+        setState(() => _tab = _Tab.values[i]);
+      },
+      items: [
+        McTabItem(label: s.cmtOverview, icon: Symbols.space_dashboard_rounded, color: c.pIco),
+        McTabItem(label: s.cmtGoals, icon: Symbols.target_rounded, color: c.ok, count: item.goals.length),
+        McTabItem(label: s.cmtDocs, icon: Symbols.folder_copy_rounded, color: c.s, count: item.documents.length),
+        McTabItem(
+          label: lead ? s.cmtLeadTools : s.cmtTools,
+          icon: lead ? Symbols.crown_rounded : Symbols.widgets_rounded,
+          color: c.a,
+        ),
+      ],
+    );
+  }
+
+  /// Tablet: overview, goals and documents beside the tools.
+  Widget _dashboard(Committee item) {
+    final s = S.of(context);
+    final lead = item.member.membershipType.isLead;
+    Widget header(IconData icon, String title, McTone tone, [int? count]) => Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: CommitteeSectionHeader(icon: icon, title: title, tone: tone, count: count),
+    );
+    return McTwoColumns(
+      gap: 22,
+      startFlex: 112,
+      start: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          header(Symbols.space_dashboard_rounded, s.cmtOverview, McTone.p),
+          _overview(item),
+          const SizedBox(height: 20),
+          header(Symbols.target_rounded, s.cmtGoals, McTone.ok, item.goals.length),
+          _goals(item),
+          const SizedBox(height: 20),
+          header(Symbols.folder_copy_rounded, s.cmtDocs, McTone.s, item.documents.length),
+          _docs(item),
+        ],
+      ),
+      end: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          header(lead ? Symbols.crown_rounded : Symbols.widgets_rounded, lead ? s.cmtLeadTools : s.cmtTools, McTone.a),
+          _tools(item),
+        ],
+      ),
+    );
+  }
+
+  Widget _panel(Committee item, _Tab tab) => switch (tab) {
+        _Tab.overview => _overview(item),
+        _Tab.goals => _goals(item),
+        _Tab.docs => _docs(item),
+        _Tab.tools => _tools(item),
+      };
+
+  Widget _overview(Committee item) {
+    final c = context.mc;
+    final s = S.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const ActingAsBanner(),
+        McCard(
+          roomy: true,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              DrawableText(text: s.cmtDescription, size: 12.5, fontWeight: FontWeight.w700, color: c.muted),
+              const SizedBox(height: 6),
+              _ExpandableText(text: item.description, emptyText: s.noCommitteeDescription),
+              const SizedBox(height: 10),
+              Container(
+                padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 14, 12),
+                decoration: BoxDecoration(
+                  color: c.sub,
+                  borderRadius: BorderRadius.circular(14),
+                  border: BorderDirectional(start: BorderSide(color: c.pBright, width: 3)),
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    McIcon(Symbols.format_quote_rounded, color: c.pIco, fill: true),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          DrawableText(text: s.cmtStatement, size: 11.5, fontWeight: FontWeight.w700, color: c.muted),
+                          const SizedBox(height: 3),
+                          DrawableText(
+                            text: item.statement.trim().isEmpty ? s.noCommitteeStatement : item.statement,
+                            size: 13.5,
+                            fontWeight: item.statement.trim().isEmpty ? FontWeight.w400 : FontWeight.w600,
+                            color: item.statement.trim().isEmpty ? c.muted : c.ink,
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
               ),
-              if (badge > 0)
-                Container(
-                  constraints: BoxConstraints(minWidth: 24.0.r),
-                  height: 24.0.r,
-                  padding: EdgeInsets.symmetric(horizontal: 7.0.w),
-                  alignment: .center,
-                  decoration: BoxDecoration(
-                    color: AppColorManager.primary500,
-                    borderRadius: BorderRadius.circular(999),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _goals(Committee item) {
+    final s = S.of(context);
+    if (item.goals.isEmpty) {
+      return McEmpty(icon: Symbols.target_rounded, tone: McTone.ok, title: s.noGoalsYet, text: s.noGoalsYetDescription);
+    }
+    return Column(
+      children: [
+        for (var i = 0; i < item.goals.length; i++)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: McRise(step: i, child: _GoalCard(goal: item.goals[i])),
+          ),
+      ],
+    );
+  }
+
+  Widget _docs(Committee item) {
+    final s = S.of(context);
+    if (item.documents.isEmpty) {
+      return McEmpty(
+        icon: Symbols.folder_copy_rounded,
+        tone: McTone.s,
+        title: s.noDocumentsYet,
+        text: s.noDocumentsYetDescription,
+      );
+    }
+    return McRise(
+      child: CommitteeRowsCard(children: [for (final d in item.documents) _DocumentRow(document: d)]),
+    );
+  }
+
+  Widget _tools(Committee item) {
+    final s = S.of(context);
+    final lead = item.member.membershipType.isLead;
+    return BlocBuilder<DelegationsCubit, DelegationsInitial>(
+      builder: (context, delegations) {
+        // Leads, and a delegate with the Decisions scope, answer recommendations.
+        final acting = delegations.actingAs;
+        final answers = lead || (acting != null && acting.scopes & DelegationScope.decisions.flag != 0);
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            McRise(
+              child: CommitteeRowsCard(
+                children: [
+                  _ToolRow(
+                    icon: Symbols.event_available_rounded,
+                    tone: lead ? McTone.warn : McTone.ok,
+                    title: lead ? s.cmtToolCompliance : s.cmtToolMyAttendance,
+                    sub: lead ? s.cmtToolComplianceSub : s.cmtToolMyAttendanceSub,
+                    onTap: () => context.pushNamed(RouteName.compliance, queryParameters: {RouteParam.id: item.id, RouteParam.name: item.name}),
                   ),
-                  child: DrawableText(
-                    text: '$badge',
-                    size: 12.0.sp,
-                    fontWeight: .w700,
-                    color: AppColorManager.neutral0,
+                  // The annual report is for the chair and the secretary.
+                  if (lead)
+                    _ToolRow(
+                      icon: Symbols.insights_rounded,
+                      tone: McTone.a,
+                      title: s.cmtToolReport,
+                      sub: s.cmtToolReportSub,
+                      onTap: () => context.pushNamed(RouteName.annualReport, queryParameters: {RouteParam.id: item.id, RouteParam.name: item.name}),
+                    ),
+                  _ToolRow(
+                    icon: Symbols.assignment_ind_rounded,
+                    tone: McTone.p,
+                    title: s.cmtToolWorkload,
+                    sub: s.cmtToolWorkloadSub,
+                    onTap: () => context.pushNamed(RouteName.workload, queryParameters: {RouteParam.id: item.id, RouteParam.name: item.name}),
                   ),
+                  _ToolRow(
+                    icon: Symbols.recommend_rounded,
+                    tone: McTone.s,
+                    title: s.cmtToolRecs,
+                    sub: answers ? s.cmtToolRecsLeadSub : s.cmtToolRecsSub,
+                    onTap: () => context.pushNamed(
+                      RouteName.recommendations,
+                      queryParameters: {RouteParam.id: item.id, 'lead': answers ? '1' : '0'},
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            McRise(step: 1, child: DelegationsSection(committee: item)),
+          ],
+        );
+      },
+    );
+  }
+}
+
+// ----------------------------------------------------------------- rows --
+
+class _ToolRow extends StatelessWidget {
+  const _ToolRow({required this.icon, required this.tone, required this.title, required this.sub, required this.onTap});
+
+  final IconData icon;
+  final McTone tone;
+  final String title;
+  final String sub;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.mc;
+    return InkWell(
+      onTap: onTap,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 64),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          child: Row(
+            children: [
+              McTile(icon, tone: tone, size: McTileSize.sm),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    DrawableText(text: title, size: 14, fontWeight: FontWeight.w700, color: c.ink, maxLines: 1),
+                    DrawableText(text: sub, size: 12, color: c.muted, maxLines: 2),
+                  ],
                 ),
+              ),
+              const SizedBox(width: 8),
+              McIcon(Symbols.chevron_right_rounded, size: 20, color: c.faint, mirror: true),
             ],
           ),
         ),
@@ -396,8 +556,273 @@ class _ActionCard extends StatelessWidget {
   }
 }
 
-/// 15/26 text clamped to 3 lines with a "Show more / Show less" toggle
-/// (only when the text is longer than 3 lines).
+class _DocumentRow extends StatelessWidget {
+  const _DocumentRow({required this.document});
+
+  final Document document;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.mc;
+    final s = S.of(context);
+    final mime = document.media.mime.toLowerCase();
+    final name = document.name.isNotEmpty ? document.name : document.media.originalFileName;
+    final ext = name.contains('.') ? name.split('.').last : document.media.fileName.split('.').last;
+    final (icon, tone) = switch (mime) {
+      _ when mime.contains('pdf') => (Symbols.picture_as_pdf_rounded, McTone.bad),
+      _ when mime.startsWith('image') => (Symbols.image_rounded, McTone.p),
+      _ when mime.contains('sheet') || mime.contains('excel') => (Symbols.table_chart_rounded, McTone.ok),
+      _ => (Symbols.description_rounded, McTone.a),
+    };
+    final (soft, strong) = c.tone(tone);
+    final lang = Localizations.localeOf(context).languageCode;
+    final date = document.documentDate == null ? null : DateFormat('d MMM y', lang).format(document.documentDate!.toLocal());
+    final published = document.isPublished;
+    final meta = [
+      if (ext.isNotEmpty && ext.length <= 5) ext.toUpperCase(),
+      ?date,
+      if (!published) s.cmtDocNotPublished,
+    ].join(' · ');
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 64),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        child: Row(
+          children: [
+            Container(
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(color: soft, borderRadius: BorderRadius.circular(11)),
+              alignment: Alignment.center,
+              child: McIcon(icon, size: 20, color: strong),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  DrawableText(text: name, size: 14, fontWeight: FontWeight.w700, color: c.ink, maxLines: 2),
+                  if (meta.isNotEmpty) DrawableText(text: meta, size: 12, color: c.muted, maxLines: 1),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            CommitteeRoundButton(
+              icon: Symbols.download_rounded,
+              tooltip: s.download,
+              onTap: published ? () => LauncherHelper.openPage(document.media.savedPath) : null,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A goal (`.cmc.gl`): a ring with how much of its time has passed (from
+/// its first task's start to its date), its name, dates and tasks. Tap to
+/// see the tasks.
+class _GoalCard extends StatefulWidget {
+  const _GoalCard({required this.goal});
+
+  final Goal goal;
+
+  @override
+  State<_GoalCard> createState() => _GoalCardState();
+}
+
+class _GoalCardState extends State<_GoalCard> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.mc;
+    final s = S.of(context);
+    final g = widget.goal;
+    final lang = Localizations.localeOf(context).languageCode;
+    final fmt = DateFormat('d MMM y', lang);
+    final now = DateTime.now();
+
+    final starts = g.tasks.map((t) => t.startDate).whereType<DateTime>().toList()..sort();
+    final ends = g.tasks.map((t) => t.dueDate).whereType<DateTime>().toList()..sort();
+    final start = starts.firstOrNull?.toLocal();
+    final end = (g.goalDate ?? ends.lastOrNull)?.toLocal();
+
+    int? pct;
+    if (start != null && end != null && end.isAfter(start)) {
+      pct = (now.difference(start).inMinutes * 100 / end.difference(start).inMinutes).round().clamp(0, 100);
+    } else if (end != null) {
+      pct = now.isAfter(end) ? 100 : null;
+    }
+    final overdue = end != null && now.isAfter(end);
+    final color = overdue || (pct ?? 0) >= 85 ? c.warn : ((pct ?? 0) >= 50 ? c.a : c.ok);
+
+    final dates = switch ((start, end)) {
+      (final a?, final b?) => '${fmt.format(a)} ← ${fmt.format(b)}',
+      (null, final b?) => fmt.format(b),
+      _ => s.cmtGoalNoDate,
+    };
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    final datesText = rtl ? dates : dates.replaceAll('←', '→');
+
+    return McCard(
+      roomy: true,
+      onTap: g.tasks.isEmpty ? null : () => setState(() => _open = !_open),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Semantics(
+                label: pct == null ? null : '${s.cmtGoalRing} $pct%',
+                child: ExcludeSemantics(child: _Ring(value: (pct ?? 0) / 100, color: color, text: pct == null ? '–' : '$pct%')),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    DrawableText(text: g.name, size: 14.5, fontWeight: FontWeight.w700, color: c.ink, maxLines: 2),
+                    const SizedBox(height: 4),
+                    Row(
+                      children: [
+                        McIcon(Symbols.date_range_rounded, size: 15, color: c.muted),
+                        const SizedBox(width: 4),
+                        Flexible(child: DrawableText(text: datesText, size: 12, color: c.muted, maxLines: 1)),
+                      ],
+                    ),
+                    const SizedBox(height: 3),
+                    DrawableText(
+                      text: [
+                        s.cmtGoalTasks(g.tasks.length),
+                        if (overdue) s.cmtGoalOverdue else if (pct != null) s.cmtGoalTimeUsed('$pct'),
+                      ].join(' · '),
+                      size: 12,
+                      fontWeight: FontWeight.w600,
+                      color: overdue ? c.warn : c.ink2,
+                      maxLines: 1,
+                    ),
+                  ],
+                ),
+              ),
+              if (g.tasks.isNotEmpty)
+                AnimatedRotation(
+                  turns: _open ? .5 : 0,
+                  duration: const Duration(milliseconds: 200),
+                  child: McIcon(Symbols.expand_more_rounded, color: c.faint),
+                ),
+            ],
+          ),
+          AnimatedSize(
+            duration: const Duration(milliseconds: 240),
+            curve: Curves.easeOutCubic,
+            alignment: Alignment.topCenter,
+            child: !_open
+                ? const SizedBox(width: double.infinity)
+                : Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: Column(
+                      children: [
+                        for (final t in g.tasks) _TaskLine(task: t, fmt: fmt),
+                      ],
+                    ),
+                  ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _TaskLine extends StatelessWidget {
+  const _TaskLine({required this.task, required this.fmt});
+
+  final Task task;
+  final DateFormat fmt;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.mc;
+    final due = task.dueDate?.toLocal();
+    final late = due != null && DateTime.now().isAfter(due);
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Container(width: 7, height: 7, decoration: BoxDecoration(color: c.line2, shape: BoxShape.circle)),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: DrawableText(
+              text: task.name.isNotEmpty ? task.name : task.description,
+              size: 13,
+              color: c.ink2,
+              maxLines: 2,
+            ),
+          ),
+          if (due != null) ...[
+            const SizedBox(width: 8),
+            DrawableText(text: fmt.format(due), size: 11.5, fontWeight: FontWeight.w600, color: late ? c.warn : c.muted),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// The goal ring (`.gring`): a track and an arc that fills on first show.
+class _Ring extends StatelessWidget {
+  const _Ring({required this.value, required this.color, required this.text});
+
+  final double value;
+  final Color color;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.mc;
+    return SizedBox(
+      width: 54,
+      height: 54,
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: value),
+        duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 1400),
+        curve: const Cubic(.2, .8, .2, 1),
+        builder: (_, v, child) => CustomPaint(painter: _RingPainter(v, color, c.sub), child: child),
+        child: Center(child: DrawableText(text: text, size: 12.5, fontWeight: FontWeight.w800, color: c.ink)),
+      ),
+    );
+  }
+}
+
+class _RingPainter extends CustomPainter {
+  _RingPainter(this.value, this.color, this.track);
+
+  final double value;
+  final Color color;
+  final Color track;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const stroke = 6.0;
+    final rect = (Offset.zero & size).deflate(stroke / 2);
+    final paint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = stroke
+      ..strokeCap = StrokeCap.round;
+    canvas.drawArc(rect, 0, math.pi * 2, false, paint..color = track);
+    if (value > 0) canvas.drawArc(rect, -math.pi / 2, math.pi * 2 * value, false, paint..color = color);
+  }
+
+  @override
+  bool shouldRepaint(covariant _RingPainter old) => old.value != value || old.color != color || old.track != track;
+}
+
+/// Text clamped to four lines with "Show more / Show less" when longer.
 class _ExpandableText extends StatefulWidget {
   const _ExpandableText({required this.text, required this.emptyText});
 
@@ -409,26 +834,16 @@ class _ExpandableText extends StatefulWidget {
 }
 
 class _ExpandableTextState extends State<_ExpandableText> {
-  static const _maxLines = 3;
+  static const _maxLines = 4;
   bool _expanded = false;
 
   @override
   Widget build(BuildContext context) {
+    final c = context.mc;
     if (widget.text.trim().isEmpty) {
-      return DrawableText(
-        text: widget.emptyText,
-        size: 15.0.sp,
-        color: AppColorManager.neutral500,
-        matchParent: true,
-      );
+      return DrawableText(text: widget.emptyText, size: 13.5, color: c.muted, matchParent: true);
     }
-
-    final style = TextStyle(
-      fontSize: 15.0.sp,
-      height: 26 / 15,
-      color: AppColorManager.neutral700,
-    );
-
+    final style = TextStyle(fontSize: 13.5, height: 1.6, color: c.ink2);
     return LayoutBuilder(
       builder: (context, constraints) {
         final painter = TextPainter(
@@ -438,28 +853,28 @@ class _ExpandableTextState extends State<_ExpandableText> {
           textScaler: MediaQuery.textScalerOf(context),
         )..layout(maxWidth: constraints.maxWidth);
         final overflows = painter.didExceedMaxLines;
-
         return Column(
-          crossAxisAlignment: .start,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            DrawableText(
-              text: widget.text,
-              style: Theme.of(context).textTheme.bodyMedium?.merge(style),
-              maxLines: _expanded ? null : _maxLines,
-              matchParent: true,
+            AnimatedSize(
+              duration: const Duration(milliseconds: 220),
+              alignment: Alignment.topCenter,
+              child: DrawableText(
+                text: widget.text,
+                style: Theme.of(context).textTheme.bodyMedium?.merge(style),
+                maxLines: _expanded ? null : _maxLines,
+                matchParent: true,
+              ),
             ),
             if (overflows || _expanded)
               TextButton(
                 onPressed: () => setState(() => _expanded = !_expanded),
-                style: TextButton.styleFrom(
-                  minimumSize: Size(44.0.w, 44.0.h),
-                  padding: EdgeInsets.zero,
-                ),
+                style: TextButton.styleFrom(minimumSize: const Size(44, 44), padding: EdgeInsets.zero),
                 child: DrawableText(
                   text: _expanded ? S.of(context).showLess : S.of(context).showMore,
-                  size: 14.0.sp,
-                  fontWeight: .w700,
-                  color: AppColorManager.primary600,
+                  size: 13,
+                  fontWeight: FontWeight.w700,
+                  color: c.pIco,
                 ),
               ),
           ],
@@ -469,39 +884,47 @@ class _ExpandableTextState extends State<_ExpandableText> {
   }
 }
 
-class _CommitteeSkeleton extends StatelessWidget {
-  const _CommitteeSkeleton();
+class _Skeleton extends StatelessWidget {
+  const _Skeleton();
 
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: EdgeInsets.fromLTRB(20.0.w, 16.0.h, 20.0.w, 32.0.h),
+      padding: EdgeInsets.zero,
       children: [
-        Row(
-          children: [
-            SkeletonBox(width: 96.0.w, height: 24, radius: 999),
-            8.0.horizontalSpace,
-            SkeletonBox(width: 150.0.w, height: 24, radius: 999),
-          ],
+        McOverlap(
+          overlap: 44,
+          top: McHeroBand(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                McHeroBar(title: S.of(context).cmtTitle),
+                const SizedBox(height: 12),
+                const SizedBox(height: 64),
+              ],
+            ),
+          ),
+          bottom: const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16),
+            child: Column(
+              children: [
+                Row(children: [Expanded(child: McSkel(height: 120, radius: 16)), SizedBox(width: 10), Expanded(child: McSkel(height: 120, radius: 16))]),
+                SizedBox(height: 10),
+                Row(children: [Expanded(child: McSkel(height: 120, radius: 16)), SizedBox(width: 10), Expanded(child: McSkel(height: 120, radius: 16))]),
+              ],
+            ),
+          ),
         ),
-        24.0.verticalSpace,
-        Row(
-          children: [
-            const Expanded(child: SkeletonBox(height: 66, radius: 12)),
-            12.0.horizontalSpace,
-            const Expanded(child: SkeletonBox(height: 66, radius: 12)),
-          ],
+        const Padding(
+          padding: EdgeInsets.fromLTRB(16, 14, 16, 0),
+          child: Column(
+            children: [
+              McSkel(height: 96, radius: 24),
+              SizedBox(height: 14),
+              McSkel(height: 180, radius: 20),
+            ],
+          ),
         ),
-        24.0.verticalSpace,
-        const SkeletonBox(height: 180, radius: 12),
-        24.0.verticalSpace,
-        SkeletonBox(width: 120.0.w, height: 20, radius: 6),
-        10.0.verticalSpace,
-        const SkeletonBox(height: 128, radius: 12),
-        24.0.verticalSpace,
-        SkeletonBox(width: 120.0.w, height: 20, radius: 6),
-        10.0.verticalSpace,
-        const SkeletonBox(height: 128, radius: 12),
       ],
     );
   }

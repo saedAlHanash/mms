@@ -1,9 +1,9 @@
 import 'package:drawable_text/drawable_text.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_multi_type/image_multi_type.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:mms/core/util/my_style.dart';
 import 'package:mms/core/util/snack_bar_message.dart';
 import 'package:mms/core/widgets/my_button.dart';
@@ -13,6 +13,7 @@ import 'package:mms/features/agendas/ui/widgets/comment_sheet.dart';
 import 'package:mms/features/interest/bloc/meeting_interests_cubit/meeting_interests_cubit.dart';
 import 'package:mms/features/interest/data/response/interest_response.dart';
 import 'package:mms/generated/l10n.dart';
+import 'package:mms/core/widgets/mc/mc_logo.dart';
 
 /// Under an agenda item: my declared interest (with withdraw), or the
 /// "Declare an interest" action when [canDeclare].
@@ -48,26 +49,26 @@ class InterestAction extends StatelessWidget {
             style: TextButton.styleFrom(
               minimumSize: Size(0, 44.0.h),
               padding: EdgeInsets.zero,
-              foregroundColor: AppColorManager.neutral500,
+              foregroundColor: context.mc.muted,
               tapTargetSize: MaterialTapTargetSize.padded,
             ),
             icon: sending
                 ? SizedBox(
                     width: 16.0.r,
                     height: 16.0.r,
-                    child: const CircularProgressIndicator(strokeWidth: 2, color: AppColorManager.neutral500),
+                    child: McLogoLoader(size: 16, color: context.mc.muted),
                   )
                 : ImageMultiType(
                     url: Icons.outlined_flag_rounded,
                     width: 18.0.r,
                     height: 18.0.r,
-                    color: AppColorManager.neutral500,
+                    color: context.mc.muted,
                   ),
             label: DrawableText(
               text: S.of(context).declareInterest,
               size: 13.0.sp,
               fontWeight: .w600,
-              color: AppColorManager.neutral500,
+              color: context.mc.muted,
             ),
           ),
         );
@@ -102,7 +103,7 @@ class _DeclaredBadge extends StatelessWidget {
     return Container(
       padding: EdgeInsetsDirectional.only(start: 12.0.w, end: 4.0.w, top: 10.0.h, bottom: 10.0.h),
       decoration: BoxDecoration(
-        color: AppColorManager.warningSoft,
+        color: context.mc.warnSoft,
         borderRadius: BorderRadius.circular(10.0.r),
       ),
       child: Row(
@@ -111,7 +112,7 @@ class _DeclaredBadge extends StatelessWidget {
             url: Icons.flag_rounded,
             width: 18.0.r,
             height: 18.0.r,
-            color: AppColorManager.warning,
+            color: context.mc.warn,
           ),
           8.0.horizontalSpace,
           Expanded(
@@ -122,14 +123,14 @@ class _DeclaredBadge extends StatelessWidget {
                   text: S.of(context).interestDeclared,
                   size: 13.0.sp,
                   fontWeight: .w700,
-                  color: AppColorManager.warningText,
+                  color: context.mc.warn,
                 ),
                 if (disclosure.note.isNotEmpty) ...[
                   2.0.verticalSpace,
                   DrawableText(
                     text: disclosure.note,
                     size: 12.0.sp,
-                    color: AppColorManager.warningText,
+                    color: context.mc.warn,
                     maxLines: 3,
                   ),
                 ],
@@ -145,7 +146,7 @@ class _DeclaredBadge extends StatelessWidget {
                       child: SizedBox(
                         width: 18.0.r,
                         height: 18.0.r,
-                        child: const CircularProgressIndicator(strokeWidth: 2, color: AppColorManager.warning),
+                        child: McLogoLoader(size: 16, color: context.mc.warn),
                       ),
                     ),
                   )
@@ -154,13 +155,13 @@ class _DeclaredBadge extends StatelessWidget {
                     style: TextButton.styleFrom(
                       minimumSize: Size(44.0.r, 44.0.r),
                       padding: EdgeInsets.symmetric(horizontal: 8.0.w),
-                      foregroundColor: AppColorManager.warningText,
+                      foregroundColor: context.mc.warn,
                     ),
                     child: DrawableText(
                       text: S.of(context).withdraw,
                       size: 13.0.sp,
                       fontWeight: .w700,
-                      color: AppColorManager.warningText,
+                      color: context.mc.warn,
                     ),
                   ),
         ],
@@ -218,7 +219,7 @@ class _InterestSheetState extends State<InterestSheet> {
   Widget build(BuildContext context) {
     final border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(8.0.r),
-      borderSide: const BorderSide(color: AppColorManager.neutral200),
+      borderSide: BorderSide(color: context.mc.line),
     );
 
     return BlocBuilder<MeetingInterestsCubit, MeetingInterestsInitial>(
@@ -236,7 +237,7 @@ class _InterestSheetState extends State<InterestSheet> {
                     text: S.of(context).declareInterest,
                     size: 18.0.sp,
                     fontWeight: .w700,
-                    color: AppColorManager.neutral900,
+                    color: context.mc.ink,
                   ),
                 ),
                 IconButton(
@@ -247,7 +248,7 @@ class _InterestSheetState extends State<InterestSheet> {
                     url: Icons.close_rounded,
                     width: 22.0.r,
                     height: 22.0.r,
-                    color: AppColorManager.neutral700,
+                    color: context.mc.ink2,
                   ),
                 ),
               ],
@@ -257,8 +258,8 @@ class _InterestSheetState extends State<InterestSheet> {
             Container(
               padding: EdgeInsets.symmetric(horizontal: 12.0.w, vertical: 10.0.h),
               decoration: BoxDecoration(
-                color: AppColorManager.neutral25,
-                border: Border.all(color: AppColorManager.neutral50),
+                color: context.mc.bg,
+                border: Border.all(color: context.mc.bg),
                 borderRadius: BorderRadius.circular(10.0.r),
               ),
               child: Row(
@@ -273,13 +274,13 @@ class _InterestSheetState extends State<InterestSheet> {
                         DrawableText(
                           text: S.of(context).agendaItem,
                           size: 12.0.sp,
-                          color: AppColorManager.neutral500,
+                          color: context.mc.muted,
                         ),
                         DrawableText(
                           text: widget.agenda.title,
                           size: 14.0.sp,
                           fontWeight: .w600,
-                          color: AppColorManager.neutral900,
+                          color: context.mc.ink,
                           maxLines: 2,
                         ),
                       ],
@@ -293,20 +294,20 @@ class _InterestSheetState extends State<InterestSheet> {
             Container(
               padding: EdgeInsets.all(12.0.r),
               decoration: BoxDecoration(
-                color: AppColorManager.warningSoft,
+                color: context.mc.warnSoft,
                 borderRadius: BorderRadius.circular(10.0.r),
               ),
               child: DrawableText(
                 text: S.of(context).declareInterestHint,
                 size: 13.0.sp,
-                color: AppColorManager.warningText,
+                color: context.mc.warn,
                 matchParent: true,
                 drawablePadding: 8.0.w,
                 drawableStart: ImageMultiType(
                   url: Icons.info_outline_rounded,
                   width: 18.0.r,
                   height: 18.0.r,
-                  color: AppColorManager.warning,
+                  color: context.mc.warn,
                 ),
               ),
             ),
@@ -315,7 +316,7 @@ class _InterestSheetState extends State<InterestSheet> {
               text: S.of(context).interestNoteOptional,
               size: 14.0.sp,
               fontWeight: .w600,
-              color: AppColorManager.neutral700,
+              color: context.mc.ink2,
             ),
             6.0.verticalSpace,
             SizedBox(
@@ -328,15 +329,15 @@ class _InterestSheetState extends State<InterestSheet> {
                 buildCounter: (_, {required currentLength, required isFocused, required maxLength}) => null,
                 textAlignVertical: TextAlignVertical.top,
                 onChanged: (_) => setState(() {}),
-                style: MyStyle.bodyLg.copyWith(color: AppColorManager.neutral900),
+                style: MyStyle.bodyLg.copyWith(color: context.mc.ink),
                 decoration: InputDecoration(
                   hintText: S.of(context).interestNoteHint,
-                  hintStyle: MyStyle.bodyLg.copyWith(color: AppColorManager.neutral500),
+                  hintStyle: MyStyle.bodyLg.copyWith(color: context.mc.muted),
                   contentPadding: EdgeInsets.symmetric(horizontal: 12.0.w, vertical: 10.0.h),
                   border: border,
                   enabledBorder: border,
                   focusedBorder: border.copyWith(
-                    borderSide: const BorderSide(color: AppColorManager.primary500, width: 2),
+                    borderSide: BorderSide(color: context.mc.p, width: 2),
                   ),
                 ),
               ),
@@ -349,7 +350,7 @@ class _InterestSheetState extends State<InterestSheet> {
                 child: DrawableText(
                   text: '${_controller.text.length}/$_maxNote',
                   size: 12.0.sp,
-                  color: AppColorManager.neutral500,
+                  color: context.mc.muted,
                 ),
               ),
             ),

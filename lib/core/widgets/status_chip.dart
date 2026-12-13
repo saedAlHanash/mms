@@ -2,6 +2,7 @@ import 'package:drawable_text/drawable_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mms/core/strings/enum_manager.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:mms/core/widgets/dashed_border.dart';
 import 'package:mms/generated/l10n.dart';
 
@@ -49,18 +50,23 @@ class StatusChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // The status colours are made for a light page; in dark the pill is a
+    // faint wash of the dot with a lighter label.
+    final dark = context.mc.isDark;
+    final bg = !dark || colors.bg == Colors.transparent ? colors.bg : colors.dot.withValues(alpha: .18);
+    final fg = dark ? Color.lerp(colors.dot, Colors.white, .45)! : colors.fg;
     final chip = Container(
       height: 24.0.h,
       padding: EdgeInsets.symmetric(horizontal: 10.0.w),
       decoration: BoxDecoration(
-        color: colors.bg,
+        color: bg,
         borderRadius: BorderRadius.circular(999),
       ),
       child: DrawableText(
         text: label,
         size: 13.0.sp,
         fontWeight: .w600,
-        color: colors.fg,
+        color: fg,
         maxLines: 1,
         drawablePadding: 6.0.w,
         drawableStart: Container(
@@ -77,7 +83,7 @@ class StatusChip extends StatelessWidget {
       ),
     );
 
-    final border = colors.border;
+    final border = dark ? colors.border?.withValues(alpha: .5) : colors.border;
     if (border == null) return chip;
     return DashedBorder(color: border, radius: 999, child: chip);
   }

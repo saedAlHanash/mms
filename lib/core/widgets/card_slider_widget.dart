@@ -1,8 +1,8 @@
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_multi_type/image_multi_type.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:mms/core/widgets/my_card_widget.dart';
 
 class CardSlider extends StatelessWidget {
@@ -263,7 +263,7 @@ class IndicatorSliderWidgetState extends State<IndicatorSliderWidget> {
             height: 7.spMin,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(200.0),
-              color: AppColorManager.mainColor.withValues(alpha: selected == i ? 1 : 0.3),
+              color: context.mc.p.withValues(alpha: selected == i ? 1 : 0.3),
             ),
             duration: const Duration(milliseconds: 150),
           );

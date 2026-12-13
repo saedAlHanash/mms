@@ -1,15 +1,16 @@
 import 'package:drawable_text/drawable_text.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_multi_type/image_multi_type.dart';
 import 'package:mms/core/extensions/extensions.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:mms/core/util/my_style.dart';
 import 'package:mms/core/widgets/my_button.dart';
 import 'package:mms/core/widgets/small_widgets.dart';
 import 'package:mms/features/agendas/bloc/add_comment_cubit/add_comment_cubit.dart';
 import 'package:mms/generated/l10n.dart';
+import 'package:mms/core/widgets/mc/mc_logo.dart';
 
 /// Bottom sheet to add a comment on an agenda item or a discussion.
 /// Uses the existing [AddCommentCubit]; closes itself when the comment is sent.
@@ -63,7 +64,7 @@ class _CommentSheetState extends State<CommentSheet> {
   Widget build(BuildContext context) {
     final border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(8.0.r),
-      borderSide: const BorderSide(color: AppColorManager.neutral200),
+      borderSide: BorderSide(color: context.mc.line),
     );
 
     return BlocConsumer<AddCommentCubit, AddCommentInitial>(
@@ -81,7 +82,7 @@ class _CommentSheetState extends State<CommentSheet> {
                     text: S.of(context).addComment,
                     size: 18.0.sp,
                     fontWeight: .w700,
-                    color: AppColorManager.neutral900,
+                    color: context.mc.ink,
                   ),
                 ),
                 IconButton(
@@ -92,7 +93,7 @@ class _CommentSheetState extends State<CommentSheet> {
                     url: Icons.close_rounded,
                     width: 22.0.r,
                     height: 22.0.r,
-                    color: AppColorManager.neutral700,
+                    color: context.mc.ink2,
                   ),
                 ),
               ],
@@ -102,8 +103,8 @@ class _CommentSheetState extends State<CommentSheet> {
             Container(
               padding: EdgeInsets.symmetric(horizontal: 12.0.w, vertical: 10.0.h),
               decoration: BoxDecoration(
-                color: AppColorManager.neutral25,
-                border: Border.all(color: AppColorManager.neutral50),
+                color: context.mc.bg,
+                border: Border.all(color: context.mc.bg),
                 borderRadius: BorderRadius.circular(10.0.r),
               ),
               child: Row(
@@ -120,13 +121,13 @@ class _CommentSheetState extends State<CommentSheet> {
                         DrawableText(
                           text: widget.contextLabel,
                           size: 12.0.sp,
-                          color: AppColorManager.neutral500,
+                          color: context.mc.muted,
                         ),
                         DrawableText(
                           text: widget.title,
                           size: 14.0.sp,
                           fontWeight: .w600,
-                          color: AppColorManager.neutral900,
+                          color: context.mc.ink,
                           maxLines: 2,
                         ),
                       ],
@@ -140,7 +141,7 @@ class _CommentSheetState extends State<CommentSheet> {
               text: S.of(context).yourComment,
               size: 14.0.sp,
               fontWeight: .w600,
-              color: AppColorManager.neutral700,
+              color: context.mc.ink2,
             ),
             6.0.verticalSpace,
             SizedBox(
@@ -155,15 +156,15 @@ class _CommentSheetState extends State<CommentSheet> {
                   cubit.setText = value;
                   setState(() {});
                 },
-                style: MyStyle.bodyLg.copyWith(color: AppColorManager.neutral900),
+                style: MyStyle.bodyLg.copyWith(color: context.mc.ink),
                 decoration: InputDecoration(
                   hintText: S.of(context).writeYourComment,
-                  hintStyle: MyStyle.bodyLg.copyWith(color: AppColorManager.neutral500),
+                  hintStyle: MyStyle.bodyLg.copyWith(color: context.mc.muted),
                   contentPadding: EdgeInsets.symmetric(horizontal: 12.0.w, vertical: 10.0.h),
                   border: border,
                   enabledBorder: border,
                   focusedBorder: border.copyWith(
-                    borderSide: const BorderSide(color: AppColorManager.primary500, width: 2),
+                    borderSide: BorderSide(color: context.mc.p, width: 2),
                   ),
                 ),
               ),
@@ -172,7 +173,7 @@ class _CommentSheetState extends State<CommentSheet> {
             DrawableText(
               text: S.of(context).commentHint,
               size: 13.0.sp,
-              color: AppColorManager.neutral500,
+              color: context.mc.muted,
             ),
             16.0.verticalSpace,
             Row(
@@ -218,14 +219,14 @@ class AgendaNumberBox extends StatelessWidget {
       height: 28.0.r,
       alignment: .center,
       decoration: BoxDecoration(
-        color: AppColorManager.primary50,
+        color: context.mc.pSoft,
         borderRadius: BorderRadius.circular(8.0.r),
       ),
       child: DrawableText(
         text: number,
         size: 14.0.sp,
         fontWeight: .w700,
-        color: AppColorManager.primary700,
+        color: context.mc.pIco,
       ),
     );
   }
@@ -248,7 +249,7 @@ class AddCommentButton extends StatelessWidget {
           child: SizedBox(
             width: 24.0.r,
             height: 24.0.r,
-            child: const CircularProgressIndicator(strokeWidth: 2, color: AppColorManager.primary500),
+            child: const McLogoLoader(size: 24),
           ),
         ),
       );
@@ -257,7 +258,7 @@ class AddCommentButton extends StatelessWidget {
     return Tooltip(
       message: S.of(context).addComment,
       child: Material(
-        color: AppColorManager.primary50,
+        color: context.mc.pSoft,
         borderRadius: BorderRadius.circular(12.0.r),
         child: InkWell(
           borderRadius: BorderRadius.circular(12.0.r),
@@ -270,7 +271,7 @@ class AddCommentButton extends StatelessWidget {
                 url: Icons.add_comment_outlined,
                 width: 20.0.r,
                 height: 20.0.r,
-                color: AppColorManager.primary600,
+                color: context.mc.pIco,
               ),
             ),
           ),

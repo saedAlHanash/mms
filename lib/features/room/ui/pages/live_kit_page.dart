@@ -1,9 +1,9 @@
 import 'dart:async';
+import 'package:mms/core/theme/mc_colors.dart';
 
 import 'package:drawable_text/drawable_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_multi_type/image_multi_type.dart';
 import 'package:livekit_client/livekit_client.dart';
@@ -160,7 +160,7 @@ onlineMeetingUrl: ${result.onlineMeetingUrl}
                                 DrawableText(
                                   text: S.of(context).joinOnlineHint,
                                   size: 14.0.sp,
-                                  color: AppColorManager.neutral700,
+                                  color: context.mc.ink2,
                                   matchParent: true,
                                 ),
                                 // MyTextFormOutLineWidget(
@@ -184,7 +184,7 @@ onlineMeetingUrl: ${result.onlineMeetingUrl}
                                     url: Icons.videocam_outlined,
                                     width: 20.0.r,
                                     height: 20.0.r,
-                                    color: AppColorManager.neutral0,
+                                    color: Colors.white,
                                   ),
                                   text: S.of(context).connect,
                                 ),
@@ -221,7 +221,7 @@ class _Temp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColorManager.black,
+      backgroundColor: context.mc.ink,
       body: SafeArea(
         child: SizedBox(
           height: 1.0.sh,

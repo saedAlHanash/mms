@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/material.dart';
 import 'package:mms/features/members/data/response/member_response.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -17,6 +18,7 @@ class AppSharedPreference {
   static const _notifications = '7';
   static const _party = '8';
   static const _readNotifications = 'readNotifications';
+  static const _themeMode = 'themeMode';
 
   static late SharedPreferences _prefs;
 
@@ -76,6 +78,11 @@ class AppSharedPreference {
   }
 
   static StartPage get getStartPage => StartPage.values[_prefs.getInt(_screenType) ?? 0];
+
+  /// Light, dark or follow the system ([ThemeMode.index]). Light by default.
+  static Future<void> cashThemeMode(ThemeMode mode) async => await _prefs.setInt(_themeMode, mode.index);
+
+  static ThemeMode get getThemeMode => ThemeMode.values[_prefs.getInt(_themeMode) ?? ThemeMode.light.index];
 
   static Future<void> clear() async => await _prefs.clear();
 

@@ -1,4 +1,5 @@
 import 'package:collection/collection.dart';
+import 'package:mms/core/theme/mc_colors.dart';
 import 'package:drawable_text/drawable_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -7,7 +8,6 @@ import 'package:go_router/go_router.dart';
 import 'package:image_multi_type/image_multi_type.dart';
 import 'package:mms/core/app/app_provider.dart';
 import 'package:mms/core/extensions/extensions.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:mms/core/strings/enum_manager.dart';
 import 'package:mms/core/widgets/my_button.dart';
 import 'package:mms/core/widgets/my_card_widget.dart';
@@ -39,7 +39,7 @@ class CheckInCard extends StatelessWidget {
       return Container(
         padding: EdgeInsets.symmetric(horizontal: 16.0.w, vertical: 14.0.h),
         decoration: BoxDecoration(
-          color: AppColorManager.successSoft,
+          color: context.mc.okSoft,
           borderRadius: BorderRadius.circular(16.0.r),
         ),
         child: Row(
@@ -48,14 +48,14 @@ class CheckInCard extends StatelessWidget {
               url: Icons.verified_rounded,
               width: 22.0.r,
               height: 22.0.r,
-              color: AppColorManager.success,
+              color: context.mc.ok,
             ),
             10.0.horizontalSpace,
             DrawableText(
               text: S.of(context).checkedInAt,
               size: 14.0.sp,
               fontWeight: .w600,
-              color: AppColorManager.successText,
+              color: context.mc.ok,
             ),
             6.0.horizontalSpace,
             Directionality(
@@ -64,7 +64,7 @@ class CheckInCard extends StatelessWidget {
                 text: checkedInAt.formatTime,
                 size: 14.0.sp,
                 fontWeight: .w700,
-                color: AppColorManager.successText,
+                color: context.mc.ok,
               ),
             ),
           ],
@@ -86,14 +86,14 @@ class CheckInCard extends StatelessWidget {
                 height: 44.0.r,
                 alignment: .center,
                 decoration: BoxDecoration(
-                  color: AppColorManager.primary50,
+                  color: context.mc.pSoft,
                   borderRadius: BorderRadius.circular(12.0.r),
                 ),
                 child: ImageMultiType(
                   url: Icons.qr_code_2_rounded,
                   width: 24.0.r,
                   height: 24.0.r,
-                  color: AppColorManager.primary500,
+                  color: context.mc.p,
                 ),
               ),
               12.0.horizontalSpace,
@@ -105,13 +105,13 @@ class CheckInCard extends StatelessWidget {
                       text: S.of(context).checkInCardTitle,
                       size: 15.0.sp,
                       fontWeight: .w700,
-                      color: AppColorManager.neutral900,
+                      color: context.mc.ink,
                     ),
                     2.0.verticalSpace,
                     DrawableText(
                       text: S.of(context).checkInCardHint,
                       size: 13.0.sp,
-                      color: AppColorManager.neutral500,
+                      color: context.mc.muted,
                     ),
                   ],
                 ),
@@ -127,7 +127,7 @@ class CheckInCard extends StatelessWidget {
               url: Icons.qr_code_scanner_rounded,
               width: 18.0.r,
               height: 18.0.r,
-              color: AppColorManager.neutral0,
+              color: Colors.white,
             ),
             onTap: () async {
               await context.pushNamed(RouteName.checkIn, queryParameters: {RouteParam.id: meeting.id});

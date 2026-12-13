@@ -39,7 +39,6 @@
  */
 
 import 'package:flutter/material.dart';
-import 'package:mms/core/strings/app_color_manager.dart';
 import 'package:livekit_client/livekit_client.dart';
 
 class SoundWaveformWidget extends StatefulWidget {
@@ -136,7 +135,7 @@ class _SoundWaveformWidgetState extends State<SoundWaveformWidget> with TickerPr
                       : samples[i],
               width: widget.width,
               decoration: BoxDecoration(
-                color: AppColorManager.neutral0,
+                color: Colors.white,
                 borderRadius: BorderRadius.circular(9999),
               ),
             ),

@@ -13,10 +13,11 @@ part 'upload_file_state.dart';
 class FileCubit extends Cubit<FileInitial> {
   FileCubit() : super(FileInitial.initial());
 
-  Future<void> uploadFile({required UploadFile request}) async {
+  /// [onProgress] gets the share of the file sent so far (0..1).
+  Future<void> uploadFile({required UploadFile request, void Function(double sent)? onProgress}) async {
     emit(state.copyWith(request: request, statuses: CubitStatuses.loading));
 
-    final pair = await _getData();
+    final pair = await _getData(onProgress);
     if (pair.first == null) {
       emit(state.copyWith(statuses: CubitStatuses.error, error: pair.second));
       showErrorFromApi(state);
@@ -25,10 +26,11 @@ class FileCubit extends Cubit<FileInitial> {
     }
   }
 
-  Future<Pair<FileResponse?, String?>> _getData() async {
+  Future<Pair<FileResponse?, String?>> _getData(void Function(double sent)? onProgress) async {
     final response = await APIService().uploadMultiPart(
       url: PostUrl.uploadFile,
       files: [state.request],
+      onProgress: onProgress,
     );
 
     if (response.statusCode.success) {
