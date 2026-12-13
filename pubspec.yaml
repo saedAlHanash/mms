@@ -71,6 +71,8 @@ dependency_overrides:
   dropdown_button2: ^2.3.9
 
 dev_dependencies:
+  flutter_test:
+    sdk: flutter
   flutter_lints: ^6.0.0
 
 flutter:

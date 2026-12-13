@@ -28,3 +28,7 @@
 //     expect(find.text('1'), findsOneWidget);
 //   });
 // }
+
+// The template test above stays commented (the app has no counter); an empty
+// main keeps `flutter test` able to load this file.
+void main() {}
