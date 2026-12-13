@@ -36,6 +36,7 @@ class _GalleryBodyState extends State<_GalleryBody> {
   String _vote = 'for';
   String _type = 'open';
   int _month = DateTime.now().month - 1;
+  int _tab = 0;
   DateTime _selected = DateTime.now();
 
   @override
@@ -92,6 +93,8 @@ class _GalleryBodyState extends State<_GalleryBody> {
           DsSection(title: s.dsGalCalendar, child: _calendar(s, lang)),
           _gap,
           DsSection(title: s.dsGalFeedback, child: _feedback(s)),
+          _gap,
+          DsSection(title: s.dsGalNavigation, child: _navigation(s)),
         ],
       ),
     );
@@ -394,6 +397,59 @@ class _GalleryBodyState extends State<_GalleryBody> {
           DsMonthGrid(labels: months, selected: _month, onSelect: (m) => setState(() => _month = m)),
         ],
       ),
+    );
+  }
+
+  Widget _navigation(S s) {
+    final items = [
+      DsNavItem(icon: Symbols.home_rounded, label: s.navHome),
+      DsNavItem(icon: Symbols.groups_rounded, label: s.tbCommittees),
+      DsNavItem(icon: Symbols.calendar_month_rounded, label: s.navCalendar),
+      DsNavItem(icon: Symbols.settings_rounded, label: s.navSettings),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(DsRadius.card),
+          child: MediaQuery.removePadding(
+            context: context,
+            removeBottom: true,
+            child: DsBottomNav(items: items, index: _tab, onTap: (i) => setState(() => _tab = i)),
+          ),
+        ),
+        const SizedBox(height: 16),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(DsRadius.card),
+            child: SizedBox(
+              height: 520,
+              child: MediaQuery.removePadding(
+                context: context,
+                removeTop: true,
+                removeBottom: true,
+                child: DsRail(
+                  items: items,
+                  index: _tab,
+                  onTap: (i) => setState(() => _tab = i),
+                  mark: Icon(Symbols.hexagon_rounded, size: 36, color: context.ds.primary),
+                  footer: [
+                    DsIconButton(
+                      icon: Symbols.notifications_rounded,
+                      tooltip: s.notifications,
+                      dot: true,
+                      onPressed: () {},
+                    ),
+                    const SizedBox(height: 8),
+                    DsAvatar(name: s.dsSampleName),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 

@@ -79,10 +79,10 @@ class AppSharedPreference {
 
   static StartPage get getStartPage => StartPage.values[_prefs.getInt(_screenType) ?? 0];
 
-  /// Light, dark or follow the system ([ThemeMode.index]). Light by default.
+  /// Light, dark or follow the system ([ThemeMode.index]). Follows the system by default.
   static Future<void> cashThemeMode(ThemeMode mode) async => await _prefs.setInt(_themeMode, mode.index);
 
-  static ThemeMode get getThemeMode => ThemeMode.values[_prefs.getInt(_themeMode) ?? ThemeMode.light.index];
+  static ThemeMode get getThemeMode => ThemeMode.values[_prefs.getInt(_themeMode) ?? ThemeMode.system.index];
 
   static Future<void> clear() async => await _prefs.clear();
 

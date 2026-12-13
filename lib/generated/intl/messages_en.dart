@@ -1095,6 +1095,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "dsGalFeedback": MessageLookupByLibrary.simpleMessage("Feedback"),
     "dsGalInputs": MessageLookupByLibrary.simpleMessage("Inputs"),
     "dsGalLists": MessageLookupByLibrary.simpleMessage("Lists"),
+    "dsGalNavigation": MessageLookupByLibrary.simpleMessage("Navigation"),
     "dsGalOpenSheet": MessageLookupByLibrary.simpleMessage("Open sheet"),
     "dsGalShowToast": MessageLookupByLibrary.simpleMessage("Show toast"),
     "dsGalStatus": MessageLookupByLibrary.simpleMessage("Status"),
@@ -1596,6 +1597,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Join with audio and video here while the meeting page stays in front of you.",
     ),
     "ku": MessageLookupByLibrary.simpleMessage("Kurdish"),
+    "langDatesNote": MessageLookupByLibrary.simpleMessage(
+      "Dates show in both Gregorian and Hijri in either language.",
+    ),
     "language": MessageLookupByLibrary.simpleMessage("Language"),
     "lastName": MessageLookupByLibrary.simpleMessage("Last name"),
     "lesson": MessageLookupByLibrary.simpleMessage("Lesson"),
@@ -1981,6 +1985,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "navCalendar": MessageLookupByLibrary.simpleMessage("Calendar"),
     "navCommittees": MessageLookupByLibrary.simpleMessage("My committees"),
     "navHome": MessageLookupByLibrary.simpleMessage("Home"),
+    "navMain": MessageLookupByLibrary.simpleMessage("Main"),
+    "navMyProfile": MessageLookupByLibrary.simpleMessage("My profile"),
     "navSettings": MessageLookupByLibrary.simpleMessage("Settings"),
     "need11": MessageLookupByLibrary.simpleMessage(
       "The Phone Number Is 11 Digits",
@@ -2704,6 +2710,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "themeDark": MessageLookupByLibrary.simpleMessage("Dark"),
     "themeLight": MessageLookupByLibrary.simpleMessage("Light"),
     "themeSystem": MessageLookupByLibrary.simpleMessage("System"),
+    "themeSystemNote": MessageLookupByLibrary.simpleMessage(
+      "Matches your device setting.",
+    ),
     "toCommittee": m154,
     "toLabel": MessageLookupByLibrary.simpleMessage("To"),
     "today": MessageLookupByLibrary.simpleMessage("Today"),

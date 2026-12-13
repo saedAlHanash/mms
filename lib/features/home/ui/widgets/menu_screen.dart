@@ -4,13 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mms/core/app/app_provider.dart';
-import 'package:mms/core/app/app_widget.dart';
 import 'package:mms/core/helper/launcher_helper.dart';
 import 'package:mms/core/util/shared_preferences.dart';
 import 'package:mms/core/widgets/mc/mc.dart';
 import 'package:mms/features/auth/bloc/get_me_cubit/get_me_cubit.dart';
 import 'package:mms/features/committees/ui/widgets/committee_kit.dart';
 import 'package:mms/features/home/ui/widgets/bottom_nav_widget.dart';
+import 'package:mms/features/home/ui/widgets/preference_sheets.dart';
 import 'package:mms/features/notice_preferences/bloc/notice_preferences_cubit/notice_preferences_cubit.dart';
 import 'package:mms/generated/l10n.dart';
 import 'package:mms/router/go_router.dart';
@@ -55,19 +55,7 @@ class _MenuScreenState extends State<MenuScreen> {
     }
   }
 
-  Future<void> _openLanguage() async {
-    final current = AppSharedPreference.getLocal == 'ar' ? 'ar' : 'en';
-    final code = await showMcSheet<String>(
-      context,
-      title: S.of(context).language,
-      subtitle: S.of(context).stLangSub,
-      icon: Symbols.translate_rounded,
-      tone: McTone.a,
-      child: _LanguageSheet(current: current),
-    );
-    if (code == null || code == current || !mounted) return;
-    MyApp.setLocale(context, code);
-  }
+  Future<void> _openLanguage() => showLanguageSheet(context);
 
   Future<void> _logout() async {
     final s = S.of(context);
@@ -146,14 +134,10 @@ class _MenuScreenState extends State<MenuScreen> {
                         _Row(
                           icon: c.isDark ? Symbols.dark_mode_rounded : Symbols.light_mode_rounded,
                           tone: McTone.s,
-                          title: s.stDarkMode,
-                          sub: c.isDark ? s.stDarkOn : s.stDarkOff,
-                          onTap: () => MyApp.setThemeMode(context, c.isDark ? ThemeMode.light : ThemeMode.dark),
-                          trailing: _Switch(
-                            value: c.isDark,
-                            label: s.stDarkMode,
-                            onChanged: (v) => MyApp.setThemeMode(context, v ? ThemeMode.dark : ThemeMode.light),
-                          ),
+                          title: s.appearance,
+                          sub: themeModeLabel(s, AppSharedPreference.getThemeMode),
+                          onTap: () => showAppearanceSheet(context),
+                          trailing: McIcon(Symbols.chevron_right_rounded, size: 22, color: c.faint, mirror: true),
                         ),
                         _Row(
                           icon: Symbols.translate_rounded,
@@ -544,120 +528,6 @@ class _Footer extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-/// The language picker: Arabic and English with a badge, a line about the
-/// writing direction, and a check on the current one. Pops the code.
-class _LanguageSheet extends StatelessWidget {
-  const _LanguageSheet({required this.current});
-
-  final String current;
-
-  @override
-  Widget build(BuildContext context) {
-    final s = S.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        _LanguageOption(
-          code: 'ar',
-          badge: 'ع',
-          name: 'العربية',
-          sub: s.stLangArSub,
-          tone: McTone.a,
-          on: current == 'ar',
-        ),
-        const SizedBox(height: 10),
-        _LanguageOption(
-          code: 'en',
-          badge: 'EN',
-          name: 'English',
-          sub: s.stLangEnSub,
-          tone: McTone.p,
-          on: current == 'en',
-        ),
-        const SizedBox(height: 8),
-      ],
-    );
-  }
-}
-
-class _LanguageOption extends StatelessWidget {
-  const _LanguageOption({
-    required this.code,
-    required this.badge,
-    required this.name,
-    required this.sub,
-    required this.tone,
-    required this.on,
-  });
-
-  final String code;
-  final String badge;
-  final String name;
-  final String sub;
-  final McTone tone;
-  final bool on;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.mc;
-    final (soft, strong) = c.tone(tone);
-    final radius = BorderRadius.circular(16);
-    return Semantics(
-      button: true,
-      selected: on,
-      child: Material(
-        color: on ? c.pSoft : c.surf,
-        shape: RoundedRectangleBorder(
-          borderRadius: radius,
-          side: BorderSide(color: on ? c.p : c.line, width: on ? 2 : 1),
-        ),
-        child: InkWell(
-          borderRadius: radius,
-          onTap: () => Navigator.pop(context, code),
-          child: Container(
-            constraints: const BoxConstraints(minHeight: 68),
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-            child: Row(
-              children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(shape: BoxShape.circle, color: soft),
-                  child: DrawableText(text: badge, size: 15, fontWeight: FontWeight.w800, color: strong),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      DrawableText(text: name, size: 15.5, fontWeight: FontWeight.w700, color: c.ink),
-                      DrawableText(text: sub, size: 12, fontWeight: FontWeight.w500, color: c.muted),
-                    ],
-                  ),
-                ),
-                AnimatedOpacity(
-                  duration: const Duration(milliseconds: 200),
-                  opacity: on ? 1 : 0,
-                  child: Container(
-                    width: 26,
-                    height: 26,
-                    decoration: BoxDecoration(shape: BoxShape.circle, color: c.btn),
-                    alignment: Alignment.center,
-                    child: McIcon(Symbols.check_rounded, size: 17, color: c.onBtn),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

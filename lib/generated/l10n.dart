@@ -12717,6 +12717,46 @@ class S {
       args: [],
     );
   }
+
+  /// `Main`
+  String get navMain {
+    return Intl.message('Main', name: 'navMain', desc: '', args: []);
+  }
+
+  /// `My profile`
+  String get navMyProfile {
+    return Intl.message('My profile', name: 'navMyProfile', desc: '', args: []);
+  }
+
+  /// `Matches your device setting.`
+  String get themeSystemNote {
+    return Intl.message(
+      'Matches your device setting.',
+      name: 'themeSystemNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Dates show in both Gregorian and Hijri in either language.`
+  String get langDatesNote {
+    return Intl.message(
+      'Dates show in both Gregorian and Hijri in either language.',
+      name: 'langDatesNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Navigation`
+  String get dsGalNavigation {
+    return Intl.message(
+      'Navigation',
+      name: 'dsGalNavigation',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

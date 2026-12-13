@@ -1531,5 +1531,10 @@
   "dsSampleCode": "رمز التحقق",
   "dsSampleSendTo": "إرسال إلى",
   "dsSampleBoard": "مجلس الإدارة",
-  "dsSampleNote": "أضف ملاحظة قصيرة"
+  "dsSampleNote": "أضف ملاحظة قصيرة",
+  "navMain": "التنقل الرئيسي",
+  "navMyProfile": "ملفي الشخصي",
+  "themeSystemNote": "يتبع إعداد جهازك.",
+  "langDatesNote": "تظهر التواريخ بالميلادي والهجري في اللغتين.",
+  "dsGalNavigation": "التنقل"
 }

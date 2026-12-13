@@ -160,9 +160,13 @@ class DsIconButton extends StatelessWidget {
     this.filled = false,
     this.color,
     this.background,
+    this.showTooltip = true,
   });
 
   final IconData icon;
+
+  /// Off where there is no Overlay above (the side rail sits outside the Navigator).
+  final bool showTooltip;
 
   /// Also the screen-reader label.
   final String tooltip;
@@ -175,45 +179,43 @@ class DsIconButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.ds;
-    return Tooltip(
-      message: tooltip,
-      child: Semantics(
-        button: true,
-        label: tooltip,
-        excludeSemantics: true,
-        child: Material(
-          color: background ?? Colors.transparent,
-          borderRadius: BorderRadius.circular(DsRadius.iconButton),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: onPressed,
-            child: SizedBox.square(
-              dimension: 44,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  DsIcon(icon, color: color ?? c.ink, filled: filled),
-                  if (dot)
-                    PositionedDirectional(
-                      top: 10,
-                      end: 10,
-                      child: Container(
-                        width: 8,
-                        height: 8,
-                        decoration: BoxDecoration(
-                          color: c.live,
-                          shape: BoxShape.circle,
-                          border: Border.all(color: c.bg, width: 2, strokeAlign: BorderSide.strokeAlignOutside),
-                        ),
+    final button = Semantics(
+      button: true,
+      label: tooltip,
+      excludeSemantics: true,
+      child: Material(
+        color: background ?? Colors.transparent,
+        borderRadius: BorderRadius.circular(DsRadius.iconButton),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onPressed,
+          child: SizedBox.square(
+            dimension: 44,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                DsIcon(icon, color: color ?? c.ink, filled: filled),
+                if (dot)
+                  PositionedDirectional(
+                    top: 10,
+                    end: 10,
+                    child: Container(
+                      width: 8,
+                      height: 8,
+                      decoration: BoxDecoration(
+                        color: c.live,
+                        shape: BoxShape.circle,
+                        border: Border.all(color: c.bg, width: 2, strokeAlign: BorderSide.strokeAlignOutside),
                       ),
                     ),
-                ],
-              ),
+                  ),
+              ],
             ),
           ),
         ),
       ),
     );
+    return showTooltip ? Tooltip(message: tooltip, child: button) : button;
   }
 }
 

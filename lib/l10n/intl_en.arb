@@ -1531,5 +1531,10 @@
   "dsSampleCode": "Verification code",
   "dsSampleSendTo": "Send to",
   "dsSampleBoard": "Board of Directors",
-  "dsSampleNote": "Add a short note"
+  "dsSampleNote": "Add a short note",
+  "navMain": "Main",
+  "navMyProfile": "My profile",
+  "themeSystemNote": "Matches your device setting.",
+  "langDatesNote": "Dates show in both Gregorian and Hijri in either language.",
+  "dsGalNavigation": "Navigation"
 }

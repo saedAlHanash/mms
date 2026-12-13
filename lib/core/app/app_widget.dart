@@ -1,5 +1,6 @@
 import 'package:mms/features/room/ui/widgets/pip_view.dart';
-import 'package:mms/features/home/ui/widgets/tablet_shell.dart';
+import 'package:mms/features/home/ui/widgets/app_shell.dart';
+import 'package:mms/core/theme/ds/ds_theme.dart';
 import 'package:drawable_text/drawable_text.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -20,7 +21,6 @@ import 'package:mms/features/room/bloc/user_control_cubit/user_control_cubit.dar
 import 'package:mms/generated/assets.dart';
 import 'package:mms/generated/l10n.dart';
 import 'package:mms/router/go_router.dart';
-import 'package:mms/core/app_theme.dart';
 import 'package:mms/core/injection/injection_container.dart';
 import 'package:mms/core/util/shared_preferences.dart';
 
@@ -138,15 +138,15 @@ class _MyAppState extends State<MyApp> {
                 child: MediaQuery(
                   data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(1.0)),
                   // In PiP only the call video is shown; the app stays mounted underneath.
-                  child: PipHost(child: TabletShell(child: child!)),
+                  child: PipHost(child: AppShell(child: child!)),
                 ),
               ),
             );
           },
           scrollBehavior: MyCustomScrollBehavior(),
           debugShowCheckedModeBanner: false,
-          theme: appTheme,
-          darkTheme: appDarkTheme,
+          theme: buildDsTheme(Brightness.light, arabic: AppSharedPreference.getLocal == 'ar'),
+          darkTheme: buildDsTheme(Brightness.dark, arabic: AppSharedPreference.getLocal == 'ar'),
           themeMode: AppSharedPreference.getThemeMode,
         );
       },

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:image_multi_type/circle_image_widget.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mms/core/theme/ds/ds_theme.dart';
 import 'package:mms/core/widgets/ds/ds_buttons.dart';
+import 'package:mms/generated/assets.dart';
 
 /// A list row: min 64 high (52 when [small]), 14×16 padding, 14 gap.
 /// Put rows in a [DsRowGroup] to get the 1px dividers between them.
@@ -109,11 +111,22 @@ class DsRowGroup extends StatelessWidget {
 
 /// The 40 avatar: initials on the soft accent (or a photo).
 class DsAvatar extends StatelessWidget {
-  const DsAvatar({super.key, required this.name, this.size = 40, this.image, this.background, this.foreground});
+  const DsAvatar({
+    super.key,
+    required this.name,
+    this.size = 40,
+    this.image,
+    this.photoUrl,
+    this.background,
+    this.foreground,
+  });
 
   final String name;
   final double size;
   final ImageProvider? image;
+
+  /// A photo from the server; initials show while there is none.
+  final String? photoUrl;
   final Color? background;
   final Color? foreground;
 
@@ -129,6 +142,16 @@ class DsAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.ds;
+    final url = photoUrl?.trim() ?? '';
+    if (url.isNotEmpty && url != Assets.imagesAvatar) {
+      return Semantics(
+        label: name,
+        excludeSemantics: true,
+        child: ClipOval(
+          child: CircleImageWidget(url: url, size: size),
+        ),
+      );
+    }
     return Semantics(
       label: name,
       excludeSemantics: true,

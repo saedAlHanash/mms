@@ -7,6 +7,7 @@ export 'package:mms/core/widgets/ds/ds_buttons.dart';
 export 'package:mms/core/widgets/ds/ds_calendar.dart';
 export 'package:mms/core/widgets/ds/ds_feedback.dart';
 export 'package:mms/core/widgets/ds/ds_inputs.dart';
+export 'package:mms/core/widgets/ds/ds_nav.dart';
 export 'package:mms/core/widgets/ds/ds_rows.dart';
 export 'package:mms/core/widgets/ds/ds_status.dart';
 export 'package:mms/core/widgets/ds/ds_surfaces.dart';

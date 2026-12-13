@@ -1,17 +1,26 @@
 import 'package:flutter/material.dart';
-import 'package:mms/services/notification_open_service.dart';
-import 'package:mms/core/widgets/mc/mc.dart';
+import 'package:mms/core/widgets/ds/ds.dart';
+import 'package:mms/features/committees/ui/pages/my_committees_page.dart';
 import 'package:mms/features/home/ui/pages/home_tab.dart';
-import 'package:mms/features/home/ui/widgets/bottom_nav_widget.dart';
+import 'package:mms/features/home/ui/widgets/app_shell.dart';
 import 'package:mms/features/home/ui/widgets/menu_screen.dart';
 import 'package:mms/features/meetings/ui/pages/calender_screen.dart';
+import 'package:mms/generated/l10n.dart';
+import 'package:mms/services/notification_open_service.dart';
 
-/// The Home tab on show (0 Home, 1 Calendar, 2 Settings). The tablet side
-/// menu sets it too.
+/// The main tab on show. The bottom nav and the tablet rail both set it.
 abstract final class HomeTabs {
-  static final index = ValueNotifier<int>(0);
+  static const home = 0;
+  static const committees = 1;
+  static const calendar = 2;
+  static const settings = 3;
+  static const count = 4;
+
+  static final index = ValueNotifier<int>(home);
 }
 
+/// The four main tabs: Home, Committees, Calendar and Settings. On a phone it
+/// carries the bottom nav; on a tablet the app shell's rail replaces it.
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
@@ -20,13 +29,9 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  late PageController _pageController;
-
   @override
   void initState() {
     super.initState();
-    _pageController = PageController(initialPage: HomeTabs.index.value);
-    pageIndex = HomeTabs.index.value;
     HomeTabs.index.addListener(_onTab);
     // A notification tapped before the app was open waits for the home page.
     WidgetsBinding.instance.addPostFrameCallback((_) => NotificationOpenService.openPending());
@@ -35,45 +40,47 @@ class _HomePageState extends State<HomePage> {
   @override
   void dispose() {
     HomeTabs.index.removeListener(_onTab);
-    _pageController.dispose();
     super.dispose();
   }
-
-  var pageIndex = 0;
 
   void _go(int index) => HomeTabs.index.value = index;
 
   void _onTab() {
-    final index = HomeTabs.index.value;
-    if (index == pageIndex) return;
-    pageIndex = index;
-    if (_pageController.hasClients) setState(() => _pageController.jumpToPage(index));
+    if (mounted) setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
+    final index = HomeTabs.index.value.clamp(0, HomeTabs.count - 1);
+    final rail = DsLayout.hasRail(context);
     return PopScope(
-      canPop: pageIndex == 0,
-      onPopInvoked: (didPop) {
-        if (pageIndex != 0) _go(0);
+      canPop: index == HomeTabs.home,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _go(HomeTabs.home);
       },
       child: Scaffold(
-        backgroundColor: context.mc.bg,
-        // The floating nav bar sits over the tabs; each tab adds bottom padding.
-        extendBody: true,
-        // Tablets have the side menu instead.
-        bottomNavigationBar: McLayout.tablet ? null : NewNav(onChange: _go, controller: _pageController),
-        body: SizedBox.expand(
-          child: PageView(
-            controller: _pageController,
-            physics: const NeverScrollableScrollPhysics(),
-            children: [
-              HomeTab(onCalendar: () => _go(1), onSettings: () => _go(2)),
-              // Home and Calendar run their bands under the status bar; Settings keeps clear of it.
-              const CalenderScreen(),
-              const SafeArea(bottom: false, child: MenuScreen()),
-            ],
-          ),
+        backgroundColor: context.ds.bg,
+        bottomNavigationBar: rail
+            ? null
+            : DsBottomNav(
+                label: S.of(context).navMain,
+                items: AppShell.items(S.of(context)),
+                index: index,
+                onTap: _go,
+              ),
+        body: IndexedStack(
+          index: index,
+          sizing: StackFit.expand,
+          children: [
+            HomeTab(
+              onCalendar: () => _go(HomeTabs.calendar),
+              onSettings: () => _go(HomeTabs.settings),
+            ),
+            const MyCommitteesPage(),
+            // Home and Calendar run their bands under the status bar; Settings keeps clear of it.
+            const CalenderScreen(),
+            const SafeArea(bottom: false, child: MenuScreen()),
+          ],
         ),
       ),
     );

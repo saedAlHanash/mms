@@ -1073,6 +1073,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "dsGalFeedback": MessageLookupByLibrary.simpleMessage("الرسائل والحالات"),
     "dsGalInputs": MessageLookupByLibrary.simpleMessage("الحقول"),
     "dsGalLists": MessageLookupByLibrary.simpleMessage("القوائم"),
+    "dsGalNavigation": MessageLookupByLibrary.simpleMessage("التنقل"),
     "dsGalOpenSheet": MessageLookupByLibrary.simpleMessage(
       "فتح النافذة السفلية",
     ),
@@ -1552,6 +1553,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "انضم بالصوت والصورة من هنا، وتبقى صفحة الاجتماع أمامك.",
     ),
     "ku": MessageLookupByLibrary.simpleMessage("كردي"),
+    "langDatesNote": MessageLookupByLibrary.simpleMessage(
+      "تظهر التواريخ بالميلادي والهجري في اللغتين.",
+    ),
     "language": MessageLookupByLibrary.simpleMessage("اللغة"),
     "lastName": MessageLookupByLibrary.simpleMessage("الاسم الأخير"),
     "lesson": MessageLookupByLibrary.simpleMessage("درس"),
@@ -1925,6 +1929,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "navCalendar": MessageLookupByLibrary.simpleMessage("التقويم"),
     "navCommittees": MessageLookupByLibrary.simpleMessage("لجاني"),
     "navHome": MessageLookupByLibrary.simpleMessage("الرئيسية"),
+    "navMain": MessageLookupByLibrary.simpleMessage("التنقل الرئيسي"),
+    "navMyProfile": MessageLookupByLibrary.simpleMessage("ملفي الشخصي"),
     "navSettings": MessageLookupByLibrary.simpleMessage("الإعدادات"),
     "need11": MessageLookupByLibrary.simpleMessage(
       "يجب أن يكون رقم الهاتف مكونًا من 11 رقمًا",
@@ -2574,6 +2580,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "themeDark": MessageLookupByLibrary.simpleMessage("داكن"),
     "themeLight": MessageLookupByLibrary.simpleMessage("فاتح"),
     "themeSystem": MessageLookupByLibrary.simpleMessage("حسب النظام"),
+    "themeSystemNote": MessageLookupByLibrary.simpleMessage(
+      "يتبع إعداد جهازك.",
+    ),
     "toCommittee": m154,
     "toLabel": MessageLookupByLibrary.simpleMessage("إلى"),
     "today": MessageLookupByLibrary.simpleMessage("اليوم"),
