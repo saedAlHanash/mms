@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:drawable_text/drawable_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:mms/core/widgets/ds/ds.dart' show DsPushBanner;
 import 'package:mms/core/widgets/mc/mc.dart';
 import 'package:mms/features/notification/data/response/notification_response.dart';
 import 'package:mms/generated/l10n.dart';
@@ -61,7 +61,13 @@ class NotificationBanner {
   static Timer? _timer;
 
   /// False when there's no overlay to show it on.
-  static bool show(OverlayState? overlay, {required String title, required String body, required String target}) {
+  static bool show(
+    OverlayState? overlay, {
+    required String title,
+    required String body,
+    required String target,
+    Map<String, dynamic> data = const {},
+  }) {
     if (overlay == null || !overlay.mounted) return false;
     hide();
     final key = GlobalKey<_BannerState>();
@@ -70,6 +76,7 @@ class NotificationBanner {
         key: key,
         title: title,
         body: body,
+        icon: notificationKind(data).$1,
         onTap: target.isEmpty
             ? null
             : () {
@@ -97,9 +104,17 @@ class NotificationBanner {
 }
 
 class _Banner extends StatefulWidget {
-  const _Banner({super.key, required this.title, required this.body, required this.onTap, required this.onClose});
+  const _Banner({
+    super.key,
+    required this.title,
+    required this.body,
+    required this.icon,
+    required this.onTap,
+    required this.onClose,
+  });
 
   final String title;
+  final IconData icon;
   final String body;
   final VoidCallback? onTap;
   final VoidCallback onClose;
@@ -121,12 +136,11 @@ class _BannerState extends State<_Banner> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.mc;
     final s = S.of(context);
     final curve = CurvedAnimation(parent: _controller, curve: const Cubic(.2, .8, .2, 1.1));
 
     return Positioned(
-      top: MediaQuery.paddingOf(context).top + 8,
+      top: MediaQuery.paddingOf(context).top + 10,
       left: 10,
       right: 10,
       child: SlideTransition(
@@ -140,75 +154,13 @@ class _BannerState extends State<_Banner> with SingleTickerProviderStateMixin {
                 widget.onClose();
               }
             },
-            child: Semantics(
-              liveRegion: true,
-              button: widget.onTap != null,
-              child: Material(
-                color: c.surf,
-                borderRadius: BorderRadius.circular(22),
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(22),
-                  onTap: widget.onTap,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(22),
-                      border: Border.all(color: c.line),
-                      boxShadow: c.shadowLg,
-                    ),
-                    padding: const EdgeInsetsDirectional.fromSTEB(12, 12, 6, 12),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          width: 40,
-                          height: 40,
-                          decoration: BoxDecoration(color: c.hero, borderRadius: BorderRadius.circular(12)),
-                          alignment: Alignment.center,
-                          child: const McLogoMark(size: 28, on: McLogoOn.hero),
-                        ),
-                        const SizedBox(width: 11),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: DrawableText(
-                                      text: 'MeetCore',
-                                      size: 11.5,
-                                      fontWeight: FontWeight.w700,
-                                      color: c.muted,
-                                    ),
-                                  ),
-                                  DrawableText(text: s.ntNow, size: 11, color: c.faint),
-                                ],
-                              ),
-                              const SizedBox(height: 2),
-                              DrawableText(
-                                text: widget.title,
-                                size: 13.5,
-                                fontWeight: FontWeight.w700,
-                                color: c.ink,
-                                maxLines: 2,
-                              ),
-                              if (widget.body.isNotEmpty)
-                                DrawableText(text: widget.body, size: 12.5, color: c.ink2, maxLines: 3),
-                            ],
-                          ),
-                        ),
-                        IconButton(
-                          onPressed: widget.onClose,
-                          tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-                          constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
-                          icon: McIcon(Symbols.close_rounded, size: 18, color: c.muted),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
+            child: DsPushBanner(
+              appName: 'MeetCore',
+              time: s.ntNow,
+              title: widget.title,
+              body: widget.body,
+              icon: widget.icon,
+              onTap: widget.onTap,
             ),
           ),
         ),

@@ -13087,6 +13087,318 @@ class S {
       args: [],
     );
   }
+
+  /// `Good morning, {name}`
+  String hmGoodMorning(Object name) {
+    return Intl.message(
+      'Good morning, $name',
+      name: 'hmGoodMorning',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Good afternoon, {name}`
+  String hmGoodAfternoon(Object name) {
+    return Intl.message(
+      'Good afternoon, $name',
+      name: 'hmGoodAfternoon',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Good evening, {name}`
+  String hmGoodEvening(Object name) {
+    return Intl.message(
+      'Good evening, $name',
+      name: 'hmGoodEvening',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Welcome, {name}`
+  String hmWelcome(Object name) {
+    return Intl.message(
+      'Welcome, $name',
+      name: 'hmWelcome',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `{count, plural, =0{Notifications} =1{Notifications, 1 new} other{Notifications, {count} new}}`
+  String hmNotifNew(num count) {
+    return Intl.plural(
+      count,
+      zero: 'Notifications',
+      one: 'Notifications, 1 new',
+      other: 'Notifications, $count new',
+      name: 'hmNotifNew',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Next meeting`
+  String get hmNextH {
+    return Intl.message('Next meeting', name: 'hmNextH', desc: '', args: []);
+  }
+
+  /// `Happening now`
+  String get hmNowH {
+    return Intl.message('Happening now', name: 'hmNowH', desc: '', args: []);
+  }
+
+  /// `{n, plural, =1{Starts in 1 min} other{Starts in {n} min}}`
+  String hmStartsInMin(num n) {
+    return Intl.plural(
+      n,
+      one: 'Starts in 1 min',
+      other: 'Starts in $n min',
+      name: 'hmStartsInMin',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `{n, plural, =1{Starts in 1 hour} other{Starts in {n} hours}}`
+  String hmStartsInHours(num n) {
+    return Intl.plural(
+      n,
+      one: 'Starts in 1 hour',
+      other: 'Starts in $n hours',
+      name: 'hmStartsInHours',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `Starting now`
+  String get hmStartingNow {
+    return Intl.message(
+      'Starting now',
+      name: 'hmStartingNow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Today`
+  String get hmToday {
+    return Intl.message('Today', name: 'hmToday', desc: '', args: []);
+  }
+
+  /// `Check in`
+  String get hmCheckIn {
+    return Intl.message('Check in', name: 'hmCheckIn', desc: '', args: []);
+  }
+
+  /// `Join online`
+  String get hmJoin {
+    return Intl.message('Join online', name: 'hmJoin', desc: '', args: []);
+  }
+
+  /// `Open meeting`
+  String get hmOpenMeeting {
+    return Intl.message(
+      'Open meeting',
+      name: 'hmOpenMeeting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{n, plural, =1{Live · 1 min} other{Live · {n} min}}`
+  String hmLiveFor(num n) {
+    return Intl.plural(
+      n,
+      one: 'Live · 1 min',
+      other: 'Live · $n min',
+      name: 'hmLiveFor',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `you chair it`
+  String get hmYouChair {
+    return Intl.message('you chair it', name: 'hmYouChair', desc: '', args: []);
+  }
+
+  /// `Needs you · {count}`
+  String hmNeedsCount(Object count) {
+    return Intl.message(
+      'Needs you · $count',
+      name: 'hmNeedsCount',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Needs you`
+  String get hmNeeds {
+    return Intl.message('Needs you', name: 'hmNeeds', desc: '', args: []);
+  }
+
+  /// `See all`
+  String get hmSeeAll {
+    return Intl.message('See all', name: 'hmSeeAll', desc: '', args: []);
+  }
+
+  /// `All caught up`
+  String get hmCaughtT {
+    return Intl.message('All caught up', name: 'hmCaughtT', desc: '', args: []);
+  }
+
+  /// `No votes, minutes or tasks are waiting for you.`
+  String get hmCaughtS {
+    return Intl.message(
+      'No votes, minutes or tasks are waiting for you.',
+      name: 'hmCaughtS',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No committees yet`
+  String get hmEmptyT {
+    return Intl.message(
+      'No committees yet',
+      name: 'hmEmptyT',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `When a committee secretary adds you, your meetings, votes and minutes show here.`
+  String get hmEmptyS {
+    return Intl.message(
+      'When a committee secretary adds you, your meetings, votes and minutes show here.',
+      name: 'hmEmptyS',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Refresh`
+  String get hmRefresh {
+    return Intl.message('Refresh', name: 'hmRefresh', desc: '', args: []);
+  }
+
+  /// `While you wait`
+  String get hmWaitH {
+    return Intl.message('While you wait', name: 'hmWaitH', desc: '', args: []);
+  }
+
+  /// `Check your profile`
+  String get hmProfileT {
+    return Intl.message(
+      'Check your profile',
+      name: 'hmProfileT',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The secretary uses your name and email to add you.`
+  String get hmProfileS {
+    return Intl.message(
+      'The secretary uses your name and email to add you.',
+      name: 'hmProfileS',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Turn on notifications`
+  String get hmNotifT {
+    return Intl.message(
+      'Turn on notifications',
+      name: 'hmNotifT',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `So you hear about your first invite right away.`
+  String get hmNotifS {
+    return Intl.message(
+      'So you hear about your first invite right away.',
+      name: 'hmNotifS',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count, plural, =1{1 vote is open} other{{count} votes are open}}`
+  String hmVotesOpen(num count) {
+    return Intl.plural(
+      count,
+      one: '1 vote is open',
+      other: '$count votes are open',
+      name: 'hmVotesOpen',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `by {date}`
+  String hmTaskBy(Object date) {
+    return Intl.message('by $date', name: 'hmTaskBy', desc: '', args: [date]);
+  }
+
+  /// `No due date`
+  String get hmNoDue {
+    return Intl.message('No due date', name: 'hmNoDue', desc: '', args: []);
+  }
+
+  /// `This week`
+  String get hmWeekH {
+    return Intl.message('This week', name: 'hmWeekH', desc: '', args: []);
+  }
+
+  /// `No meetings in the next seven days.`
+  String get hmWeekEmpty {
+    return Intl.message(
+      'No meetings in the next seven days.',
+      name: 'hmWeekEmpty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open calendar`
+  String get hmOpenCal {
+    return Intl.message('Open calendar', name: 'hmOpenCal', desc: '', args: []);
+  }
+
+  /// `{count, plural, =0{No one invited yet} =1{1 invited} other{{count} invited}}`
+  String hmInvited(num count) {
+    return Intl.plural(
+      count,
+      zero: 'No one invited yet',
+      one: '1 invited',
+      other: '$count invited',
+      name: 'hmInvited',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{count, plural, =0{no agenda yet} =1{1 agenda item} other{{count} agenda items}}`
+  String hmItems(num count) {
+    return Intl.plural(
+      count,
+      zero: 'no agenda yet',
+      one: '1 agenda item',
+      other: '$count agenda items',
+      name: 'hmItems',
+      desc: '',
+      args: [count],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -115,8 +115,9 @@ class DsButton extends StatelessWidget {
         else if (icon != null)
           DsIcon(icon!, size: small ? 18 : 22, color: fg),
         if (loading || icon != null) const SizedBox(width: 8),
+        // Shrinks a little rather than cut the label in a narrow button.
         Flexible(
-          child: Text(label, style: text, maxLines: 1, overflow: TextOverflow.ellipsis),
+          child: FittedBox(fit: BoxFit.scaleDown, child: Text(label, style: text, maxLines: 1)),
         ),
       ],
     );

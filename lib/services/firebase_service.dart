@@ -54,7 +54,7 @@ class FirebaseService {
       if (!AppProvider.isNotLogin) {
         ctx?.read<NotificationsCubit>().getData(newData: true);
         final overlay = sl<GlobalKey<NavigatorState>>().currentState?.overlay;
-        if (NotificationBanner.show(overlay, title: title, body: body, target: target)) return;
+        if (NotificationBanner.show(overlay, title: title, body: body, target: target, data: message.data)) return;
       }
       Note.showBigTextNotification(title: title, body: body, payload: target);
     });
