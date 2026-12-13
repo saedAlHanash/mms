@@ -125,10 +125,14 @@ class DsDayCellLarge extends StatelessWidget {
     this.outside = false,
     this.onTap,
     this.semanticLabel,
+    this.height = 108,
   });
 
   final String label;
   final List<String> events;
+
+  /// 108 in the design; shorter when six weeks must fit.
+  final double height;
   final bool today;
   final bool selected;
   final bool outside;
@@ -146,7 +150,7 @@ class DsDayCellLarge extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Container(
-          height: 108,
+          height: height,
           padding: const EdgeInsets.all(6),
           decoration: BoxDecoration(
             border: Border(top: BorderSide(color: c.line)),
@@ -177,7 +181,7 @@ class DsDayCellLarge extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 3),
-              for (final e in events.take(2))
+              for (final e in events.take(height < 100 ? 1 : 2))
                 Padding(
                   padding: const EdgeInsets.only(bottom: 3),
                   child: Container(

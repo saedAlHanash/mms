@@ -14019,6 +14019,176 @@ class S {
   String get cmDlgRevoke {
     return Intl.message('Revoke', name: 'cmDlgRevoke', desc: '', args: []);
   }
+
+  /// `Calendar`
+  String get clTitle {
+    return Intl.message('Calendar', name: 'clTitle', desc: '', args: []);
+  }
+
+  /// `Today`
+  String get clToday {
+    return Intl.message('Today', name: 'clToday', desc: '', args: []);
+  }
+
+  /// `Filter committees`
+  String get clFilter {
+    return Intl.message(
+      'Filter committees',
+      name: 'clFilter',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Previous month`
+  String get clPrev {
+    return Intl.message('Previous month', name: 'clPrev', desc: '', args: []);
+  }
+
+  /// `Next month`
+  String get clNext {
+    return Intl.message('Next month', name: 'clNext', desc: '', args: []);
+  }
+
+  /// `Pick a month`
+  String get clPickMonth {
+    return Intl.message(
+      'Pick a month',
+      name: 'clPickMonth',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Previous year`
+  String get clPrevYear {
+    return Intl.message(
+      'Previous year',
+      name: 'clPrevYear',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Next year`
+  String get clNextYear {
+    return Intl.message('Next year', name: 'clNextYear', desc: '', args: []);
+  }
+
+  /// `A free day`
+  String get clFreeTitle {
+    return Intl.message('A free day', name: 'clFreeTitle', desc: '', args: []);
+  }
+
+  /// `No meetings on this day. Days with a dot have meetings.`
+  String get clFreeSub {
+    return Intl.message(
+      'No meetings on this day. Days with a dot have meetings.',
+      name: 'clFreeSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No meetings on this day.`
+  String get clFreeSubTablet {
+    return Intl.message(
+      'No meetings on this day.',
+      name: 'clFreeSubTablet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Show meetings from`
+  String get clFilterTitle {
+    return Intl.message(
+      'Show meetings from',
+      name: 'clFilterTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count, plural, =0{Choose a committee} =1{Show 1 committee} other{Show {count} committees}}`
+  String clShowN(num count) {
+    return Intl.plural(
+      count,
+      zero: 'Choose a committee',
+      one: 'Show 1 committee',
+      other: 'Show $count committees',
+      name: 'clShowN',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{count, plural, =1{1 meeting} other{{count} meetings}}`
+  String clMeetingsN(num count) {
+    return Intl.plural(
+      count,
+      one: '1 meeting',
+      other: '$count meetings',
+      name: 'clMeetingsN',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{day}, has meetings`
+  String clHasMeetings(Object day) {
+    return Intl.message(
+      '$day, has meetings',
+      name: 'clHasMeetings',
+      desc: '',
+      args: [day],
+    );
+  }
+
+  /// `{name} · meetings`
+  String clCommitteeSub(Object name) {
+    return Intl.message(
+      '$name · meetings',
+      name: 'clCommitteeSub',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Sun`
+  String get clWd0 {
+    return Intl.message('Sun', name: 'clWd0', desc: '', args: []);
+  }
+
+  /// `Mon`
+  String get clWd1 {
+    return Intl.message('Mon', name: 'clWd1', desc: '', args: []);
+  }
+
+  /// `Tue`
+  String get clWd2 {
+    return Intl.message('Tue', name: 'clWd2', desc: '', args: []);
+  }
+
+  /// `Wed`
+  String get clWd3 {
+    return Intl.message('Wed', name: 'clWd3', desc: '', args: []);
+  }
+
+  /// `Thu`
+  String get clWd4 {
+    return Intl.message('Thu', name: 'clWd4', desc: '', args: []);
+  }
+
+  /// `Fri`
+  String get clWd5 {
+    return Intl.message('Fri', name: 'clWd5', desc: '', args: []);
+  }
+
+  /// `Sat`
+  String get clWd6 {
+    return Intl.message('Sat', name: 'clWd6', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
