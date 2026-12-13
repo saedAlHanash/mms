@@ -3,22 +3,25 @@ import 'package:mms/core/theme/ds/ds_theme.dart';
 import 'package:mms/core/widgets/ds/ds_buttons.dart';
 import 'package:mms/core/widgets/ds/ds_surfaces.dart';
 
-/// The 28-high pill: soft accent, or [live] (with the pulsing dot).
+/// The 28-high pill: soft accent, [live] (with the pulsing dot) or [muted]
+/// (grey, for something that is over).
 class DsPill extends StatelessWidget {
-  const DsPill({super.key, required this.label, this.icon, this.live = false});
+  const DsPill({super.key, required this.label, this.icon, this.live = false, this.muted = false});
 
   final String label;
   final IconData? icon;
   final bool live;
+  final bool muted;
 
   @override
   Widget build(BuildContext context) {
     final c = context.ds;
-    final fg = live ? c.live : c.primary;
+    final fg = live ? c.live : (muted ? c.muted : c.primary);
+    final bg = live ? c.liveSoft : (muted ? c.seg : c.primarySoft);
     return Container(
       height: 28,
       padding: const EdgeInsetsDirectional.symmetric(horizontal: 12),
-      decoration: BoxDecoration(color: live ? c.liveSoft : c.primarySoft, borderRadius: BorderRadius.circular(999)),
+      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(999)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [

@@ -1,20 +1,34 @@
+import 'package:collection/collection.dart';
 import 'package:drawable_text/drawable_text.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mms/core/app/app_provider.dart';
 import 'package:mms/core/extensions/extensions.dart';
+import 'package:mms/core/helper/launcher_helper.dart';
 import 'package:mms/core/strings/enum_manager.dart';
+import 'package:mms/core/util/snack_bar_message.dart';
+import 'package:mms/core/widgets/ds/ds.dart';
 import 'package:mms/core/widgets/in_app_notification.dart';
 import 'package:mms/core/widgets/mc/mc.dart';
-import 'package:mms/core/widgets/refresh_widget/refresh_widget.dart';
+import 'package:mms/core/widgets/small_widgets.dart';
+import 'package:mms/features/absence/ui/widgets/absence_requests_section.dart';
 import 'package:mms/features/agenda_request/bloc/my_agenda_requests_cubit/my_agenda_requests_cubit.dart';
 import 'package:mms/features/agenda_request/bloc/review_agenda_requests_cubit/review_agenda_requests_cubit.dart';
+import 'package:mms/features/agenda_request/ui/widgets/agenda_requests_section.dart';
 import 'package:mms/features/agenda_request/ui/widgets/review_requests_section.dart';
-import 'package:mms/features/committees/ui/widgets/committee_kit.dart';
+import 'package:mms/features/agendas/bloc/add_comment_cubit/add_comment_cubit.dart';
+import 'package:mms/features/agendas/data/response/agendas_response.dart';
+import 'package:mms/features/agendas/ui/widgets/comment_btn.dart';
+import 'package:mms/features/check_in/ui/widgets/check_in_card.dart';
+import 'package:mms/features/check_in/ui/widgets/check_in_code_entry.dart';
+import 'package:mms/features/committees/bloc/my_committees_cubit/my_committees_cubit.dart';
+import 'package:mms/features/decision/ui/widgets/decisions_section.dart';
 import 'package:mms/features/hall_service/bloc/hall_services_cubit/hall_services_cubit.dart';
 import 'package:mms/features/hall_service/ui/widgets/hall_services_section.dart';
+import 'package:mms/features/home/ui/widgets/home_data.dart';
 import 'package:mms/features/interest/bloc/meeting_interests_cubit/meeting_interests_cubit.dart';
+import 'package:mms/features/interest/ui/widgets/interest_widgets.dart';
 import 'package:mms/features/meeting_hub/bloc/meeting_hub_cubit/meeting_hub_cubit.dart';
 import 'package:mms/features/meeting_hub/ui/widgets/hub_widgets.dart';
 import 'package:mms/features/meeting_live/bloc/meeting_live_cubit/meeting_live_cubit.dart';
@@ -22,8 +36,10 @@ import 'package:mms/features/meeting_live/ui/widgets/live_view.dart';
 import 'package:mms/features/meetings/bloc/add_absence_cubit/add_absence_cubit.dart';
 import 'package:mms/features/meetings/bloc/meeting_cubit/meeting_cubit.dart';
 import 'package:mms/features/meetings/data/response/meetings_response.dart';
-import 'package:mms/features/meetings/ui/widgets/meeting_pass.dart';
-import 'package:mms/features/meetings/ui/widgets/meeting_tabs.dart';
+import 'package:mms/features/meetings/ui/widgets/absent_widget.dart';
+import 'package:mms/features/meetings/ui/widgets/discussions_tree.dart';
+import 'package:mms/features/meetings/ui/widgets/meeting_screen.dart';
+import 'package:mms/features/meetings/ui/widgets/meeting_view.dart';
 import 'package:mms/features/minutes/bloc/minutes_cubit/minutes_cubit.dart';
 import 'package:mms/features/minutes/ui/widgets/minutes_section.dart';
 import 'package:mms/features/quorum/bloc/quorum_cubit/quorum_cubit.dart';
@@ -31,15 +47,14 @@ import 'package:mms/features/quorum/ui/widgets/quorum_card.dart';
 import 'package:mms/features/room/bloc/room_cubit/room_cubit.dart';
 import 'package:mms/features/room/ui/pages/live_kit_page.dart';
 import 'package:mms/generated/l10n.dart';
+import 'package:mms/router/go_router.dart';
 import 'package:mms/services/pip.dart';
 
-/// The meeting (S5): the band with the title, committee and state, the
-/// "pass" on its edge (date, time, place, mode, countdown and the role's
-/// actions), then tabs that stay on top while scrolling. Before and during
-/// the meeting: agenda, people, files, votes (and the lead tools); after
-/// it: decisions, minutes, agenda and people. While it runs (S6) the band
-/// shows the live state and the clock, the live view takes the pass's
-/// place, and the online call sits in a dock at the bottom.
+/// The meeting (N4 / TN5). This page keeps the meeting's live wiring (hub
+/// messages, the live state, PiP during a call, the secretary's and the
+/// chair's data) and hands what to show to [MeetingScreen]. While the
+/// meeting runs, the live view sits under the details and the online call
+/// in a dock at the bottom.
 class MeetingPage extends StatefulWidget {
   const MeetingPage({super.key});
 
@@ -54,32 +69,12 @@ class _MeetingPageState extends State<MeetingPage> with WidgetsBindingObserver {
 
   MeetingLiveCubit get _liveCubit => context.read<MeetingLiveCubit>();
 
-  /// The tab the user picked (null: the first tab of the meeting's state).
-  MeetingTab? _tab;
-
-  /// Whether the online call panel is open (the pass's "Join" opens it).
+  /// Whether the online call panel is open ("Join" opens it).
   final _callOpen = ValueNotifier(false);
-
-  final _tabsKey = GlobalKey();
 
   /// The topic of a vote that was just opened (the toast on the live view).
   String? _voteTopic;
   int _voteSeq = 0;
-
-  /// Shows [tab] and scrolls the page so the tabs sit on top.
-  void _goTo(MeetingTab tab) {
-    HapticFeedback.selectionClick();
-    setState(() => _tab = tab);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final ctx = _tabsKey.currentContext;
-      if (ctx == null || !ctx.mounted) return;
-      Scrollable.ensureVisible(
-        ctx,
-        duration: MediaQuery.disableAnimationsOf(ctx) ? Duration.zero : const Duration(milliseconds: 380),
-        curve: Curves.easeOutCubic,
-      );
-    });
-  }
 
   /// The live state is followed only while the meeting is running.
   void _syncLive(Meeting meeting) {
@@ -144,6 +139,21 @@ class _MeetingPageState extends State<MeetingPage> with WidgetsBindingObserver {
     }
   }
 
+  void _openVotes() => context.pushNamed(RouteName.votes, extra: _meetingCubit);
+
+  Future<void> _checkIn(Meeting m) async {
+    final cubit = _meetingCubit;
+    await context.pushNamed(RouteName.checkIn, queryParameters: {RouteParam.id: m.id});
+    if (mounted) cubit.getData(newData: true);
+  }
+
+  Future<bool> _sendAbsence(Meeting m, String reason) async {
+    final s = S.of(context);
+    final ok = await context.read<AddAbsenceCubit>().addAbsence(meetingId: m.id, comment: reason);
+    if (ok && mounted) NoteMessage.showSuccessSnackBar(message: s.mgAbsSent, context: context);
+    return ok;
+  }
+
   @override
   Widget build(BuildContext context) {
     return MultiBlocListener(
@@ -198,268 +208,230 @@ class _MeetingPageState extends State<MeetingPage> with WidgetsBindingObserver {
         ),
       ],
       child: BlocBuilder<RoomCubit, RoomInitial>(
-        builder: (context, state) {
-          return PopScope(
-            // During a call, back minimises the meeting into PiP instead of leaving it.
-            canPop: !PipService.canEnter,
-            onPopInvokedWithResult: (didPop, result) async {
-              if (didPop) return;
-              final entered = await PipService.enter();
-              if (!entered && context.mounted) Navigator.of(context).pop(result);
-            },
-            child: Scaffold(
-              backgroundColor: context.mc.bg,
-              body: BlocBuilder<MeetingCubit, MeetingInitial>(
-                builder: (context, state) {
-                  final item = state.result;
-                  if (state.loading && item.id.isEmpty) return const _MeetingSkeleton();
-                  final isRunning = item.status == MeetingStatus.running;
-                  final all = meetingTabsFor(item);
-                  // Tablet: people and files sit in a column beside the tabs.
-                  final wide = context.wide;
-                  final side = wide
-                      ? [
-                          for (final t in const [MeetingTab.people, MeetingTab.files])
-                            if (all.contains(t)) t,
-                        ]
-                      : const <MeetingTab>[];
-                  final tabs = [
-                    for (final t in all)
-                      if (!side.contains(t)) t,
-                  ];
-                  final tab = _tab != null && tabs.contains(_tab) ? _tab! : tabs.first;
-                  final pad = wide ? 24.0 : McLayout.gutter(context);
-                  final quorum = QuorumCard.showsFor(item);
-
-                  return Stack(
-                    children: [
-                      RefreshWidget(
-                        onRefresh: () => context.read<MeetingCubit>().getData(newData: true),
-                        isLoading: state.loading,
-                        child: CustomScrollView(
-                          slivers: [
-                            SliverToBoxAdapter(
-                              child: McOverlap(
-                                overlap: 42,
-                                top: _band(item),
-                                bottom: Padding(
-                                  padding: EdgeInsets.symmetric(horizontal: wide ? 24 : 16),
-                                  child: isRunning
-                                      ? LiveView(
-                                          meeting: item,
-                                          toast: _voteTopic == null
-                                              ? null
-                                              : LiveVoteToast(
-                                                  key: ValueKey(_voteSeq),
-                                                  topic: _voteTopic!,
-                                                  onVote: () {
-                                                    setState(() => _voteTopic = null);
-                                                    _goTo(MeetingTab.votes);
-                                                  },
-                                                  onDone: () => setState(() => _voteTopic = null),
-                                                ),
-                                        )
-                                      : McRise(
-                                          step: 3,
-                                          child: MeetingPass(
-                                            meeting: item,
-                                            tabs: tabs,
-                                            onTab: _goTo,
-                                            onJoin: () => _callOpen.value = true,
-                                          ),
-                                        ),
-                                ),
-                              ),
-                            ),
-                            // While it runs, the live view has its own quorum ring.
-                            if (quorum && !isRunning)
-                              SliverPadding(
-                                padding: EdgeInsets.fromLTRB(pad, 6, pad, 0),
-                                sliver: SliverToBoxAdapter(child: QuorumCard(meeting: item)),
-                              ),
-                            if (isRunning) const SliverToBoxAdapter(child: SizedBox(height: 6)),
-                            McStickyTabs(
-                              label: S.of(context).mtSections,
-                              child: KeyedSubtree(
-                                key: _tabsKey,
-                                child: McTabs(
-                                  index: tabs.indexOf(tab),
-                                  onChanged: (i) {
-                                    HapticFeedback.selectionClick();
-                                    setState(() => _tab = tabs[i]);
-                                  },
-                                  items: [for (final t in tabs) meetingTabItem(context, item, t)],
-                                ),
-                              ),
-                            ),
-                            SliverPadding(
-                              padding: EdgeInsets.fromLTRB(
-                                pad,
-                                0,
-                                pad,
-                                MediaQuery.paddingOf(context).bottom + (isRunning ? 120 : 28),
-                              ),
-                              sliver: SliverToBoxAdapter(
-                                child: _withSide(
-                                  item,
-                                  side,
-                                  AnimatedSwitcher(
-                                    duration: MediaQuery.disableAnimationsOf(context)
-                                        ? Duration.zero
-                                        : const Duration(milliseconds: 260),
-                                    transitionBuilder: (child, a) => FadeTransition(
-                                      opacity: a,
-                                      child: SlideTransition(
-                                        position: Tween(begin: const Offset(0, .03), end: Offset.zero).animate(a),
-                                        child: child,
-                                      ),
-                                    ),
-                                    layoutBuilder: (current, previous) => Stack(
-                                      alignment: Alignment.topCenter,
-                                      children: [...previous, ?current],
-                                    ),
-                                    child: KeyedSubtree(
-                                      key: ValueKey(tab),
-                                      child: MeetingTabPanel(meeting: item, tab: tab),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      if (isRunning)
-                        Align(
-                          alignment: Alignment.bottomCenter,
-                          child: _VideoCall(open: _callOpen),
-                        ),
-                    ],
-                  );
-                },
-              ),
-            ),
-          );
-        },
-      ),
-    );
-  }
-
-  /// The tab's panel, with [side] panels in a column beside it on a tablet.
-  Widget _withSide(Meeting item, List<MeetingTab> side, Widget panel) {
-    if (side.isEmpty) return panel;
-    return Padding(
-      padding: const EdgeInsets.only(top: 14),
-      child: McTwoColumns(
-        gap: 20,
-        start: panel,
-        end: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            for (final (i, t) in side.indexed) ...[
-              if (i > 0) const SizedBox(height: 18),
-              Builder(
-                builder: (context) {
-                  final info = meetingTabItem(context, item, t);
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 4),
-                    child: Row(
-                      children: [
-                        McTile(info.icon, size: McTileSize.sm),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: DrawableText(
-                            text: info.label,
-                            size: 16,
-                            fontWeight: FontWeight.w700,
-                            color: context.mc.ink,
-                          ),
-                        ),
-                        if ((info.count ?? 0) > 0) McCount(info.count!, tone: McTone.p),
-                      ],
-                    ),
-                  );
-                },
-              ),
-              MeetingTabPanel(meeting: item, tab: t),
-            ],
-          ],
+        builder: (context, _) => BlocBuilder<MeetingCubit, MeetingInitial>(
+          builder: (context, state) {
+            final m = state.result;
+            if (state.loading && m.id.isEmpty) return const _MeetingSkeleton();
+            return _screen(context, m, state.loading);
+          },
         ),
       ),
     );
   }
 
-  // ---------------------------------------------------------------- band --
+  Widget _screen(BuildContext context, Meeting m, bool loading) {
+    final running = m.status == MeetingStatus.running;
+    final done = meetingIsDone(m);
+    final role = m.callerMembershipType;
+    final me = m.attendeesList.firstWhereOrNull((e) => e.partyId == AppProvider.getParty.id);
+    final committee = context.watch<MyCommitteesCubit>().state.result.firstWhereOrNull((e) => e.id == m.committeeId);
+    final quorum = context.watch<QuorumCubit>().state.result;
+    final mine = context.watch<MyAgendaRequestsCubit>().state.result;
+    final review = context.watch<ReviewAgendaRequestsCubit>().state;
+    final tools =
+        CheckInCodeEntry.showsFor(m) ||
+        ReviewRequestsSection.showsFor(m) ||
+        AbsenceRequestsSection.showsFor(m) ||
+        HallServicesSection.showsFor(m);
+    final toolsBadge = (role?.isSecretary ?? false)
+        ? review.pendingCount
+        : m.absenceRequests.where((e) => e.absenceStatus == AbsenceStatus.pending).length;
+    final minutesPath = m.minutes.media?.savedPath ?? '';
+    final joinable = m.mode != MeetingMode.inPerson && (m.mode != null || m.onlineMeetingUrl.isNotEmpty);
 
-  Widget _band(Meeting item) {
-    final c = context.mc;
-    final role = item.callerMembershipType;
-    final (_, strong) = c.tone(role == null ? McTone.p : committeeTone(role));
-    final (_, statusIcon, statusLabel) = meetingStatusChip(context, item, DateTime.now());
-    final running = item.status == MeetingStatus.running;
-    return McHeroBand(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    return MeetingScreen(
+      meeting: m,
+      committee: committee,
+      loading: loading,
+      onRefresh: () => _meetingCubit.getData(newData: true),
+      quorumMet: !done || quorum.isEmpty || !quorum.hasRule ? null : (quorum.recordedMet ?? quorum.met),
+      leaveBlocked: PipService.canEnter,
+      requestsCount: mine.length,
+      showRequests: AgendaRequestsSection.canPropose(m) || mine.isNotEmpty,
+      showTools: tools,
+      toolsBadge: tools ? toolsBadge : 0,
+      showQuorum: QuorumCard.showsFor(m) && !done,
+      showRecords: DecisionsSection.showsFor(m) || MinutesSection.showsFor(m),
+      checkedInAt: me?.checkedInAt,
+      canCheckIn: CheckInCard.showsFor(m),
+      canJoin: joinable,
+      canShowQr: CheckInCodeEntry.showsFor(m),
+      canAbsence: AbsentWidget.showsFor(m),
+      live: running
+          ? LiveView(
+              meeting: m,
+              toast: _voteTopic == null
+                  ? null
+                  : LiveVoteToast(
+                      key: ValueKey(_voteSeq),
+                      topic: _voteTopic!,
+                      onVote: () {
+                        setState(() => _voteTopic = null);
+                        _openVotes();
+                      },
+                      onDone: () => setState(() => _voteTopic = null),
+                    ),
+            )
+          : null,
+      dock: running ? _VideoCall(open: _callOpen) : null,
+      actions: MeetingActions(
+        onCheckIn: () => _checkIn(m),
+        onJoin: running ? () => _callOpen.value = true : null,
+        onShowQr: () => context.pushNamed(RouteName.checkInCode, queryParameters: {RouteParam.id: m.id}),
+        onVotes: _openVotes,
+        onAbsence: (reason) => _sendAbsence(m, reason),
+        onOpenFile: LauncherHelper.openPage,
+        onDownloadMinutes: minutesPath.isEmpty ? null : () => LauncherHelper.openPage(minutesPath),
+        onLeave: () async {
+          if (!PipService.canEnter) return false;
+          return PipService.enter();
+        },
+      ),
+      partBuilder: (context, part) => _part(context, m, part),
+    );
+  }
+
+  Widget _part(BuildContext context, Meeting m, MeetingPart part) {
+    final s = S.of(context);
+    Widget empty(IconData icon, String title) => DsCard(
+      child: DsEmptyState(icon: icon, title: title),
+    );
+    switch (part.kind) {
+      case MeetingPartKind.item:
+        return _AgendaItemPart(
+          agenda: part.agenda!,
+          number: part.number,
+          canDeclare: m.status != MeetingStatus.archived && m.status != MeetingStatus.canceled,
+        );
+      case MeetingPartKind.records:
+        final parts = [
+          if (DecisionsSection.showsFor(m)) DecisionsSection(meeting: m),
+          if (MinutesSection.showsFor(m)) MinutesSection(meeting: m),
+        ];
+        if (parts.isEmpty) return empty(Symbols.gavel_rounded, s.mgNoRecords);
+        return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: parts);
+      case MeetingPartKind.tools:
+        final parts = [
+          if (CheckInCodeEntry.showsFor(m)) CheckInCodeEntry(meeting: m),
+          if (ReviewRequestsSection.showsFor(m)) ReviewRequestsSection(meeting: m),
+          if (AbsenceRequestsSection.showsFor(m)) AbsenceRequestsSection(meeting: m),
+          if (HallServicesSection.showsFor(m)) HallServicesSection(meeting: m),
+        ];
+        if (parts.isEmpty) return empty(Symbols.tune_rounded, s.mgNoTools);
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final (i, p) in parts.indexed) ...[if (i > 0) const SizedBox(height: 16), p],
+          ],
+        );
+      case MeetingPartKind.requests:
+        return AgendaRequestsSection(meeting: m);
+      case MeetingPartKind.discussions:
+        return DiscussionsTree(discussions: m.discussions);
+      case MeetingPartKind.quorum:
+        return QuorumCard(meeting: m);
+    }
+  }
+}
+
+/// An agenda item opened from the list: its time, notes and sub-items, the
+/// user's comment and the comment and conflict-of-interest actions.
+class _AgendaItemPart extends StatelessWidget {
+  const _AgendaItemPart({required this.agenda, required this.number, required this.canDeclare});
+
+  final Agenda agenda;
+  final String number;
+  final bool canDeclare;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.ds;
+    final s = S.of(context);
+    final from = agenda.fromDate?.toLocal();
+    final to = agenda.toDate?.toLocal();
+    final time = [
+      if (from != null) homeDate(from, 'HH:mm', 'en'),
+      if (to != null) homeDate(to, 'HH:mm', 'en'),
+    ].join(' – ');
+    return BlocBuilder<AddCommentCubit, AddCommentInitial>(
+      buildWhen: (p, n) => n.done,
+      builder: (context, _) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (running)
-            McHeroBar(title: S.of(context).lvTitle, actions: const [LiveHubChip()])
-          else
-            McHeroBar(title: S.of(context).meeting),
-          const SizedBox(height: 12),
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              McRise(
-                step: 1,
-                pop: true,
-                child: Container(
-                  width: 64,
-                  height: 64,
-                  decoration: BoxDecoration(
-                    color: c.surf,
-                    borderRadius: BorderRadius.circular(20),
-                    boxShadow: const [BoxShadow(color: Color(0x2E000000), offset: Offset(0, 10), blurRadius: 22)],
-                  ),
-                  alignment: Alignment.center,
-                  child: McIcon(
-                    role == null ? Symbols.event_rounded : committeeIcon(role),
-                    size: 30,
-                    color: strong,
-                    fill: true,
-                  ),
-                ),
-              ),
+              DsNumberCircle(number),
               const SizedBox(width: 14),
               Expanded(
-                child: McRise(
-                  step: 2,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Semantics(
-                        header: true,
-                        child: DrawableText(
-                          text: item.title,
-                          size: 21,
-                          fontWeight: FontWeight.w700,
-                          color: c.heroInk,
-                          maxLines: 3,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      if (running)
-                        LiveBandPill(committee: item.committeeName)
-                      else
-                        McGlassPill(
-                          items: [
-                            if (item.committeeName.isNotEmpty) (Symbols.groups_rounded, item.committeeName),
-                            (statusIcon, statusLabel),
-                          ],
-                        ),
-                    ],
-                  ),
+                child: Semantics(
+                  header: true,
+                  child: Text(agenda.title, style: DsText.cardTitle.copyWith(color: c.ink)),
                 ),
               ),
             ],
+          ),
+          if (time.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            DsInfoLine(icon: Symbols.schedule_rounded, text: time, textDirection: TextDirection.ltr),
+          ],
+          if (agenda.description.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Text(agenda.description, style: DsText.body.copyWith(color: c.ink2)),
+          ],
+          if (agenda.childrenItems.isNotEmpty) ...[
+            const SizedBox(height: 20),
+            DsSectionHeader(s.mgSubItems),
+            const SizedBox(height: 12),
+            DsRowGroup(
+              children: [
+                for (final (i, sub) in agenda.childrenItems.indexed)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Row(
+                          children: [
+                            Text(
+                              '$number.${i + 1}',
+                              textDirection: TextDirection.ltr,
+                              style: DsText.label.copyWith(color: c.muted, fontFeatures: DsText.tabular),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Text(
+                                sub.title,
+                                style: DsText.body.copyWith(color: c.ink, fontWeight: FontWeight.w500),
+                              ),
+                            ),
+                            CommentBtn(agenda: sub, number: '$number.${i + 1}', deep: 1),
+                          ],
+                        ),
+                        if (sub.myComment case final mine?) CommentBubble(text: mine.text),
+                        InterestAction(agenda: sub, number: '$number.${i + 1}', canDeclare: canDeclare),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ],
+          if (agenda.myComment case final mine?) ...[const SizedBox(height: 16), CommentBubble(text: mine.text)],
+          const SizedBox(height: 16),
+          DsCard(
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 8, 8),
+            child: Row(
+              children: [
+                if (agenda.comments.isNotEmpty) ...[
+                  Text(s.mgCommentsN(agenda.comments.length), style: DsText.rowDetail.copyWith(color: c.muted)),
+                  const SizedBox(width: 8),
+                ],
+                Expanded(
+                  child: InterestAction(agenda: agenda, number: number, canDeclare: canDeclare),
+                ),
+                CommentBtn(agenda: agenda, number: number),
+              ],
+            ),
           ),
         ],
       ),
@@ -682,39 +654,27 @@ class _MeetingSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: EdgeInsets.zero,
-      children: [
-        McOverlap(
-          overlap: 42,
-          top: McHeroBand(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                McHeroBar(title: S.of(context).meeting),
-                const SizedBox(height: 12),
-                const SizedBox(height: 64),
-              ],
-            ),
-          ),
-          bottom: const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16),
-            child: McSkel(height: 380, radius: 26),
-          ),
-        ),
-        const Padding(
-          padding: EdgeInsets.fromLTRB(16, 14, 16, 0),
-          child: Column(
-            children: [
-              McSkel(height: 96, radius: 24),
-              SizedBox(height: 14),
-              McSkel(height: 120, radius: 20),
-              SizedBox(height: 10),
-              McSkel(height: 120, radius: 20),
-            ],
-          ),
-        ),
-      ],
+    return Scaffold(
+      backgroundColor: context.ds.bg,
+      appBar: const DsTopBar(),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
+        children: const [
+          Align(alignment: AlignmentDirectional.centerStart, child: DsSkeleton(width: 140, height: 28, radius: 999)),
+          SizedBox(height: 14),
+          DsSkeleton(height: 28),
+          SizedBox(height: 8),
+          DsSkeleton(width: 160, height: 16),
+          SizedBox(height: 24),
+          DsSkeleton(height: 18),
+          SizedBox(height: 12),
+          DsSkeleton(height: 18),
+          SizedBox(height: 24),
+          DsSkeleton(height: 48, radius: 12),
+          SizedBox(height: 20),
+          DsSkeleton(height: 300, radius: 16),
+        ],
+      ),
     );
   }
 }

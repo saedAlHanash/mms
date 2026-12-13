@@ -17,7 +17,7 @@ import 'package:mms/core/widgets/refresh_widget/refresh_widget.dart';
 import 'package:mms/features/committees/ui/widgets/committee_kit.dart';
 import 'package:mms/features/meetings/bloc/meeting_cubit/meeting_cubit.dart';
 import 'package:mms/features/meetings/data/response/meetings_response.dart';
-import 'package:mms/features/meetings/ui/widgets/meeting_pass.dart';
+import 'package:mms/features/meetings/ui/widgets/meeting_view.dart';
 import 'package:mms/features/poll/bloc/option_voters_cubit/option_voters_cubit.dart';
 import 'package:mms/features/poll/data/response/poll_response.dart';
 import 'package:mms/features/vote/bloc/create_vote_cubit/create_vote_cubit.dart';

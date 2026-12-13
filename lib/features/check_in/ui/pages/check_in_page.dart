@@ -1,50 +1,49 @@
-import 'package:drawable_text/drawable_text.dart';
-import 'package:mms/core/theme/mc_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:image_multi_type/image_multi_type.dart';
 import 'package:m_cubit/m_cubit.dart';
-import 'package:mms/core/extensions/extensions.dart';
-import 'package:mms/core/util/my_style.dart';
+import 'package:mms/core/app/app_provider.dart';
 import 'package:mms/core/util/snack_bar_message.dart';
-import 'package:mms/core/widgets/app_bar/app_bar_widget.dart';
-import 'package:mms/core/widgets/my_button.dart';
-import 'package:mms/core/widgets/my_card_widget.dart';
-import 'package:mms/core/widgets/verification_code_widget.dart';
+import 'package:mms/core/widgets/ds/ds.dart';
 import 'package:mms/features/check_in/bloc/check_in_cubit/check_in_cubit.dart';
 import 'package:mms/features/check_in/data/response/check_in_response.dart';
+import 'package:mms/features/home/ui/widgets/home_data.dart';
+import 'package:mms/features/meetings/ui/widgets/meeting_view.dart';
 import 'package:mms/generated/l10n.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
-import 'package:mms/core/widgets/mc/mc_logo.dart';
 
-/// Hall check-in: scan the QR at the door, or type its six digits.
-/// Pops `true` once the arrival is recorded.
+/// Hall check-in (N19): scan the QR on the room's screen, or type its six
+/// digits; then "You're checked in". Pops `true` once the arrival is recorded.
 class CheckInPage extends StatefulWidget {
   const CheckInPage({super.key, required this.meetingId});
 
   final String meetingId;
+
+  /// Off in widget tests, where there is no camera.
+  @visibleForTesting
+  static bool useCamera = true;
 
   @override
   State<CheckInPage> createState() => _CheckInPageState();
 }
 
 class _CheckInPageState extends State<CheckInPage> {
-  final _scanner = MobileScannerController(
-    formats: const [BarcodeFormat.qrCode],
-    detectionSpeed: DetectionSpeed.noDuplicates,
-  );
+  late final MobileScannerController? _scanner = CheckInPage.useCamera
+      ? MobileScannerController(formats: const [BarcodeFormat.qrCode], detectionSpeed: DetectionSpeed.noDuplicates)
+      : null;
 
   final _codeController = TextEditingController();
 
   String _code = '';
 
+  /// Typing the code instead of scanning it.
+  bool _typing = false;
+
   CheckInCubit get _cubit => context.read<CheckInCubit>();
 
   @override
   void dispose() {
-    _scanner.dispose();
+    _scanner?.dispose();
     _codeController.dispose();
     super.dispose();
   }
@@ -71,15 +70,32 @@ class _CheckInPageState extends State<CheckInPage> {
     _cubit.scan(meetingId: widget.meetingId, code: _code);
   }
 
+  void _setTyping(bool typing) {
+    setState(() => _typing = typing);
+    typing ? _scanner?.stop() : _scanner?.start();
+  }
+
   @override
   Widget build(BuildContext context) {
+    final c = context.ds;
+    final s = S.of(context);
     return Scaffold(
-      appBar: AppBarWidget(titleText: S.of(context).checkIn),
+      backgroundColor: c.surface,
+      appBar: DsTopBar(
+        title: s.mgCheckIn,
+        background: c.surface,
+        leading: DsIconButton(
+          icon: Symbols.close_rounded,
+          tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+          onPressed: () => Navigator.of(context).maybePop(),
+        ),
+        actions: const [SizedBox(width: 44)],
+      ),
       body: BlocConsumer<CheckInCubit, CheckInInitial>(
         listenWhen: (p, c) => p.statuses != c.statuses,
         listener: (context, state) {
           // Recorded: the camera isn't needed any more.
-          if (state.statuses == CubitStatuses.done) _scanner.stop();
+          if (state.statuses == CubitStatuses.done) _scanner?.stop();
           // Rejected: start the typed code again.
           if (state.statuses == CubitStatuses.error) {
             _codeController.clear();
@@ -87,193 +103,200 @@ class _CheckInPageState extends State<CheckInPage> {
           }
         },
         builder: (context, state) {
-          if (!state.result.isEmpty) return _Done(result: state.result);
-
-          return ListView(
-            padding: MyStyle.pagePadding.copyWith(top: 16.0.h, bottom: 32.0.h),
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(20.0.r),
-                child: AspectRatio(
-                  aspectRatio: 1,
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      ColoredBox(color: context.mc.ink),
-                      MobileScanner(
-                        controller: _scanner,
-                        onDetect: _onDetect,
-                        errorBuilder: (context, error) => _CameraError(error: error),
-                        overlayBuilder: (context, constraints) => const _Viewfinder(),
-                      ),
-                      if (state.loading)
-                        ColoredBox(
-                          color: context.mc.ink.withValues(alpha: 0.5),
-                          child: const Center(child: McLogoLoader(size: 56, on: McLogoOn.hero)),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-              12.0.verticalSpace,
-              DrawableText(
-                text: S.of(context).checkInScanHint,
-                size: 13.0.sp,
-                color: context.mc.muted,
-                textAlign: .center,
-                matchParent: true,
-              ),
-              20.0.verticalSpace,
-              const _OrDivider(),
-              20.0.verticalSpace,
-              MyCardWidget(
-                tone: .soft,
-                margin: EdgeInsets.zero,
-                padding: EdgeInsets.all(16.0.r),
-                child: Column(
-                  crossAxisAlignment: .stretch,
-                  children: [
-                    DrawableText(
-                      text: S.of(context).checkInTypeCode,
-                      size: 14.0.sp,
-                      fontWeight: .w600,
-                      color: context.mc.ink,
-                      textAlign: .center,
-                      matchParent: true,
-                    ),
-                    16.0.verticalSpace,
-                    PinCodeWidget(
-                      controller: _codeController,
-                      enabled: !state.loading,
-                      onChange: (value) => setState(() => _code = value),
-                      onCompleted: (value) {
-                        _code = value;
-                        _submitCode();
-                      },
-                    ),
-                    20.0.verticalSpace,
-                    MyButton(
-                      width: double.infinity,
-                      enable: _code.length == 6,
-                      loading: state.loading,
-                      text: S.of(context).checkIn,
-                      onTap: _submitCode,
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          );
+          if (!state.result.isEmpty) return _Done(result: state.result, meetingId: widget.meetingId);
+          return _typing ? _codeView(context, state) : _scanView(context, state);
         },
       ),
     );
   }
-}
 
-/// Dimmed frame with corner brackets marking where the code should sit.
-class _Viewfinder extends StatelessWidget {
-  const _Viewfinder();
+  Widget _scanView(BuildContext context, CheckInInitial state) {
+    final c = context.ds;
+    final s = S.of(context);
+    final meeting = AppProvider.getCurrentMeeting;
+    final place = meeting.id == widget.meetingId ? meetingPlace(meeting) : '';
+    return LayoutBuilder(
+      builder: (context, box) => SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: box.maxHeight - 48),
+          child: IntrinsicHeight(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Semantics(
+                  header: true,
+                  child: Text(
+                    s.ciScanTitle,
+                    textAlign: TextAlign.center,
+                    style: DsText.screenTitle.copyWith(fontSize: 22, color: c.ink),
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  s.ciScanSub,
+                  textAlign: TextAlign.center,
+                  style: DsText.body.copyWith(color: c.muted),
+                ),
+                const SizedBox(height: 24),
+                Center(
+                  child: _Viewfinder(
+                    label: s.ciCamera,
+                    loading: state.loading,
+                    child: _scanner == null
+                        ? null
+                        : MobileScanner(
+                            controller: _scanner,
+                            onDetect: _onDetect,
+                            errorBuilder: (context, error) => _CameraError(error: error),
+                          ),
+                  ),
+                ),
+                if (place.isNotEmpty) ...[
+                  const SizedBox(height: 24),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      DsIcon.small(Symbols.location_on_rounded, color: c.muted),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text(place, style: DsText.sub.copyWith(color: c.muted)),
+                      ),
+                    ],
+                  ),
+                ],
+                const Spacer(),
+                const SizedBox(height: 24),
+                DsButton.secondary(label: s.ciUseCode, icon: Symbols.pin_rounded, onPressed: () => _setTyping(true)),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 
-  @override
-  Widget build(BuildContext context) {
-    return IgnorePointer(
-      child: CustomPaint(
-        size: Size.infinite,
-        painter: _ViewfinderPainter(
-          dim: context.mc.ink.withValues(alpha: 0.45),
-          corner: context.mc.surf,
-          radius: 18.0.r,
+  Widget _codeView(BuildContext context, CheckInInitial state) {
+    final c = context.ds;
+    final s = S.of(context);
+    return LayoutBuilder(
+      builder: (context, box) => SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: box.maxHeight - 48),
+          child: IntrinsicHeight(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Semantics(
+                  header: true,
+                  child: Text(s.ciCodeTitle, style: DsText.screenTitle.copyWith(fontSize: 22, color: c.ink)),
+                ),
+                const SizedBox(height: 6),
+                Text(s.ciCodeSub, style: DsText.body.copyWith(color: c.muted)),
+                const SizedBox(height: 24),
+                DsCodeInput(
+                  controller: _codeController,
+                  onChanged: (value) => setState(() => _code = value),
+                  onCompleted: (value) {
+                    _code = value;
+                    _submitCode();
+                  },
+                ),
+                const Spacer(),
+                const SizedBox(height: 24),
+                DsButton(
+                  label: s.mgCheckIn,
+                  loading: state.loading,
+                  onPressed: _code.length == 6 && !state.loading ? _submitCode : null,
+                ),
+                const SizedBox(height: 12),
+                DsButton(
+                  label: s.ciUseScan,
+                  kind: DsButtonKind.plain,
+                  onPressed: state.loading ? null : () => _setTyping(false),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );
   }
 }
 
-class _ViewfinderPainter extends CustomPainter {
-  _ViewfinderPainter({required this.dim, required this.corner, required this.radius});
+/// The 260 dark frame with the four teal corners (`.vf`); the camera fills it.
+class _Viewfinder extends StatelessWidget {
+  const _Viewfinder({required this.label, required this.loading, this.child});
 
-  final Color dim;
-  final Color corner;
-  final double radius;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final side = size.shortestSide * 0.66;
-    final window = Rect.fromCenter(center: size.center(Offset.zero), width: side, height: side);
-    final r = radius;
-
-    canvas.drawPath(
-      Path.combine(
-        PathOperation.difference,
-        Path()..addRect(Offset.zero & size),
-        Path()..addRRect(RRect.fromRectAndRadius(window, Radius.circular(r))),
-      ),
-      Paint()..color = dim,
-    );
-
-    final paint = Paint()
-      ..color = corner
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 4
-      ..strokeCap = StrokeCap.round;
-    final arm = side * 0.16;
-    final l = window.left, t = window.top, rt = window.right, b = window.bottom;
-    final round = Radius.circular(r);
-
-    canvas
-      ..drawPath(
-        Path()
-          ..moveTo(l, t + arm)
-          ..lineTo(l, t + r)
-          ..arcToPoint(Offset(l + r, t), radius: round)
-          ..lineTo(l + arm, t),
-        paint,
-      )
-      ..drawPath(
-        Path()
-          ..moveTo(rt - arm, t)
-          ..lineTo(rt - r, t)
-          ..arcToPoint(Offset(rt, t + r), radius: round)
-          ..lineTo(rt, t + arm),
-        paint,
-      )
-      ..drawPath(
-        Path()
-          ..moveTo(rt, b - arm)
-          ..lineTo(rt, b - r)
-          ..arcToPoint(Offset(rt - r, b), radius: round)
-          ..lineTo(rt - arm, b),
-        paint,
-      )
-      ..drawPath(
-        Path()
-          ..moveTo(l + arm, b)
-          ..lineTo(l + r, b)
-          ..arcToPoint(Offset(l, b - r), radius: round)
-          ..lineTo(l, b - arm),
-        paint,
-      );
-  }
-
-  @override
-  bool shouldRepaint(covariant _ViewfinderPainter old) =>
-      old.dim != dim || old.corner != corner || old.radius != radius;
-}
-
-/// "—— or ——" between the scanner and the typed code.
-class _OrDivider extends StatelessWidget {
-  const _OrDivider();
+  final String label;
+  final bool loading;
+  final Widget? child;
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(child: Divider(height: 1, color: context.mc.sub)),
-        12.0.horizontalSpace,
-        DrawableText(text: S.of(context).or, size: 13.0.sp, color: context.mc.muted),
-        12.0.horizontalSpace,
-        Expanded(child: Divider(height: 1, color: context.mc.sub)),
-      ],
+    const corner = Color(0xFF5ED6CB);
+    const side = BorderSide(color: corner, width: 4);
+    Widget mark(AlignmentGeometry at, Border border, BorderRadius radius) => Align(
+      alignment: at,
+      child: Container(
+        width: 36,
+        height: 36,
+        decoration: BoxDecoration(border: border, borderRadius: radius),
+      ),
+    );
+    return Semantics(
+      label: label,
+      image: true,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(24),
+        child: SizedBox(
+          width: 260,
+          height: 260,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              const ColoredBox(color: Color(0xFF0E1116)),
+              child ??
+                  const Center(
+                    child: DsIcon(Symbols.qr_code_2_rounded, size: 56, color: Color(0x59FFFFFF)),
+                  ),
+              Padding(
+                padding: const EdgeInsets.all(18),
+                child: Stack(
+                  children: [
+                    mark(
+                      Alignment.topLeft,
+                      const Border(top: side, left: side),
+                      const BorderRadius.only(topLeft: Radius.circular(10)),
+                    ),
+                    mark(
+                      Alignment.topRight,
+                      const Border(top: side, right: side),
+                      const BorderRadius.only(topRight: Radius.circular(10)),
+                    ),
+                    mark(
+                      Alignment.bottomLeft,
+                      const Border(bottom: side, left: side),
+                      const BorderRadius.only(bottomLeft: Radius.circular(10)),
+                    ),
+                    mark(
+                      Alignment.bottomRight,
+                      const Border(bottom: side, right: side),
+                      const BorderRadius.only(bottomRight: Radius.circular(10)),
+                    ),
+                  ],
+                ),
+              ),
+              if (loading)
+                const ColoredBox(
+                  color: Color(0x800E1116),
+                  child: Center(child: CircularProgressIndicator(color: corner)),
+                ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -286,26 +309,21 @@ class _CameraError extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final s = S.of(context);
     final denied = error.errorCode == MobileScannerErrorCode.permissionDenied;
     return ColoredBox(
-      color: context.mc.bg,
+      color: const Color(0xFF0E1116),
       child: Padding(
-        padding: EdgeInsets.all(24.0.r),
+        padding: const EdgeInsets.all(32),
         child: Column(
-          mainAxisAlignment: .center,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            ImageMultiType(
-              url: Icons.no_photography_outlined,
-              width: 40.0.r,
-              height: 40.0.r,
-              color: context.mc.muted,
-            ),
-            12.0.verticalSpace,
-            DrawableText(
-              text: denied ? S.of(context).cameraPermissionDenied : S.of(context).cameraUnavailable,
-              size: 14.0.sp,
-              color: context.mc.ink2,
-              textAlign: .center,
+            const DsIcon(Symbols.no_photography_rounded, size: 36, color: Color(0xB3FFFFFF)),
+            const SizedBox(height: 12),
+            Text(
+              denied ? s.cameraPermissionDenied : s.cameraUnavailable,
+              textAlign: TextAlign.center,
+              style: DsText.sub.copyWith(color: const Color(0xE6FFFFFF)),
             ),
           ],
         ),
@@ -314,81 +332,61 @@ class _CameraError extends StatelessWidget {
   }
 }
 
-/// "Checked in at 10:02 (in the hall)".
+/// "You're checked in": the meeting and the time, then back to the meeting.
 class _Done extends StatelessWidget {
-  const _Done({required this.result});
+  const _Done({required this.result, required this.meetingId});
 
   final CheckInResult result;
+  final String meetingId;
 
   @override
   Widget build(BuildContext context) {
-    final time = result.attendedAt;
+    final c = context.ds;
+    final s = S.of(context);
+    final meeting = AppProvider.getCurrentMeeting;
+    final time = result.attendedAt?.toLocal();
     final place = switch (result.location) {
-      CheckInLocation.physical => S.of(context).checkInInHall,
-      CheckInLocation.online => S.of(context).checkInOnline,
+      CheckInLocation.physical => s.checkInInHall,
+      CheckInLocation.online => s.checkInOnline,
       null => '',
     };
-
+    final sub = [
+      if (meeting.id == meetingId) meeting.title,
+      if (time != null) '\u2066${homeDate(time, 'HH:mm', 'en')}\u2069',
+      place,
+    ].where((e) => e.isNotEmpty).join(' · ');
     return Padding(
-      padding: MyStyle.pagePadding.copyWith(top: 32.0.h, bottom: 32.0.h),
+      padding: EdgeInsets.fromLTRB(20, 24, 20, 28 + MediaQuery.paddingOf(context).bottom),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          MyCardWidget(
-            tone: .soft,
-            margin: EdgeInsets.zero,
-            padding: EdgeInsets.all(24.0.r),
+          Expanded(
             child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Container(
-                  width: 72.0.r,
-                  height: 72.0.r,
-                  alignment: .center,
-                  decoration: BoxDecoration(shape: BoxShape.circle, color: context.mc.okSoft),
-                  child: ImageMultiType(
-                    url: Icons.check_rounded,
-                    width: 40.0.r,
-                    height: 40.0.r,
-                    color: context.mc.ok,
+                const DsSuccessRing(),
+                const SizedBox(height: 14),
+                Semantics(
+                  header: true,
+                  liveRegion: true,
+                  child: Text(
+                    result.alreadyCheckedIn ? s.ciAlreadyTitle : s.ciDoneTitle,
+                    textAlign: TextAlign.center,
+                    style: DsText.screenTitle.copyWith(fontSize: 22, color: c.ink),
                   ),
                 ),
-                16.0.verticalSpace,
-                DrawableText(
-                  text: result.alreadyCheckedIn ? S.of(context).checkInAlready : S.of(context).checkInDone,
-                  size: 18.0.sp,
-                  fontWeight: .w700,
-                  color: context.mc.ink,
-                  textAlign: .center,
-                ),
-                if (time != null) ...[
-                  8.0.verticalSpace,
-                  Wrap(
-                    alignment: .center,
-                    spacing: 6.0.w,
-                    children: [
-                      DrawableText(text: S.of(context).checkInAt, size: 14.0.sp, color: context.mc.ink2),
-                      Directionality(
-                        textDirection: .ltr,
-                        child: DrawableText(
-                          text: time.formatTime,
-                          size: 14.0.sp,
-                          fontWeight: .w700,
-                          color: context.mc.ink,
-                        ),
-                      ),
-                      if (place.isNotEmpty)
-                        DrawableText(text: '($place)', size: 14.0.sp, color: context.mc.ink2),
-                    ],
+                if (sub.isNotEmpty) ...[
+                  const SizedBox(height: 14),
+                  Text(
+                    sub,
+                    textAlign: TextAlign.center,
+                    style: DsText.body.copyWith(color: c.muted),
                   ),
                 ],
               ],
             ),
           ),
-          const Spacer(),
-          MyButton(
-            width: double.infinity,
-            text: S.of(context).done,
-            onTap: () => context.pop(true),
-          ),
+          DsButton(label: s.ciOpen, onPressed: () => context.pop(true)),
         ],
       ),
     );

@@ -1,28 +1,25 @@
 import 'dart:async';
-import 'package:mms/core/theme/mc_colors.dart';
 
-import 'package:drawable_text/drawable_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:m_cubit/m_cubit.dart';
-import 'package:mms/core/widgets/app_bar/app_bar_widget.dart';
-import 'package:mms/core/widgets/empty_state_widget.dart';
-import 'package:mms/core/widgets/my_button.dart';
-import 'package:mms/core/widgets/small_widgets.dart';
+import 'package:mms/core/widgets/ds/ds.dart';
 import 'package:mms/features/check_in/bloc/check_in_code_cubit/check_in_code_cubit.dart';
 import 'package:mms/generated/l10n.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
-/// Full-screen hall QR for the secretary's tablet. Attendees scan it to check in.
+/// Full-screen hall QR for the secretary's tablet ("Show QR" on the
+/// meeting). Attendees scan it to check in, or type its six digits.
 class CheckInCodePage extends StatelessWidget {
   const CheckInCodePage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final c = context.ds;
+    final s = S.of(context);
     return Scaffold(
-      backgroundColor: context.mc.surf,
-      appBar: AppBarWidget(titleText: S.of(context).checkInCodeTitle),
+      backgroundColor: c.surface,
+      appBar: DsTopBar(title: s.ciCodeTitleQr, background: c.surface),
       body: BlocBuilder<CheckInCodeCubit, CheckInCodeInitial>(
         builder: (context, state) {
           final code = state.result;
@@ -30,51 +27,51 @@ class CheckInCodePage extends StatelessWidget {
           if (code.isEmpty) {
             if (state.statuses == CubitStatuses.error) {
               return Center(
-                child: EmptyStateWidget.large(
-                  icon: Icons.qr_code_2_rounded,
-                  title: S.of(context).checkInCodeUnavailable,
-                  description: state.error,
-                  action: MyButton(
-                    variant: .tonal,
-                    size: .medium,
-                    width: 160.0.w,
-                    text: S.of(context).retry,
-                    onTap: context.read<CheckInCodeCubit>().getData,
+                child: DsEmptyState(
+                  icon: Symbols.qr_code_2_rounded,
+                  neutral: true,
+                  title: s.checkInCodeUnavailable,
+                  message: state.error.isEmpty ? null : state.error,
+                  action: DsButton.secondary(
+                    label: s.retry,
+                    small: true,
+                    expand: false,
+                    onPressed: context.read<CheckInCodeCubit>().getData,
                   ),
                 ),
               );
             }
-            return Center(child: SkeletonBox(width: 260.0.r, height: 260.0.r, radius: 24));
+            return const Center(child: DsSkeleton(width: 260, height: 260, radius: 24));
           }
 
           return LayoutBuilder(
             builder: (context, constraints) {
               // As large as fits, leaving room for the digits and the timer.
-              final side = (constraints.maxWidth < constraints.maxHeight - 220.0.h
-                      ? constraints.maxWidth
-                      : constraints.maxHeight - 220.0.h)
-                  .clamp(180.0, 640.0) *
+              final side =
+                  (constraints.maxWidth < constraints.maxHeight - 220
+                          ? constraints.maxWidth
+                          : constraints.maxHeight - 220)
+                      .clamp(180.0, 640.0) *
                   0.8;
 
               return Center(
                 child: SingleChildScrollView(
-                  padding: EdgeInsets.symmetric(horizontal: 24.0.w, vertical: 24.0.h),
+                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
                   child: Column(
-                    mainAxisSize: .min,
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      DrawableText(
-                        text: S.of(context).checkInCodeHint,
-                        size: 15.0.sp,
-                        color: context.mc.muted,
-                        textAlign: .center,
+                      Text(
+                        s.checkInCodeHint,
+                        textAlign: TextAlign.center,
+                        style: DsText.body.copyWith(color: c.muted),
                       ),
-                      20.0.verticalSpace,
+                      const SizedBox(height: 20),
                       Container(
-                        padding: EdgeInsets.all(16.0.r),
+                        padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: context.mc.surf,
-                          borderRadius: BorderRadius.circular(24.0.r),
-                          border: Border.all(color: context.mc.sub),
+                          color: c.surface,
+                          borderRadius: BorderRadius.circular(24),
+                          border: Border.all(color: c.line),
                         ),
                         child: AnimatedSwitcher(
                           duration: const Duration(milliseconds: 250),
@@ -83,28 +80,19 @@ class CheckInCodePage extends StatelessWidget {
                             data: code.qrData,
                             size: side,
                             padding: EdgeInsets.zero,
-                            backgroundColor: context.mc.surf,
-                            eyeStyle: QrEyeStyle(eyeShape: .square, color: context.mc.ink),
-                            dataModuleStyle: QrDataModuleStyle(
-                              dataModuleShape: .square,
-                              color: context.mc.ink,
-                            ),
+                            backgroundColor: c.surface,
+                            eyeStyle: QrEyeStyle(eyeShape: QrEyeShape.square, color: c.ink),
+                            dataModuleStyle: QrDataModuleStyle(dataModuleShape: QrDataModuleShape.square, color: c.ink),
                           ),
                         ),
                       ),
-                      20.0.verticalSpace,
-                      Directionality(
-                        textDirection: .ltr,
-                        child: DrawableText(
-                          text: code.code.length == 6
-                              ? '${code.code.substring(0, 3)} ${code.code.substring(3)}'
-                              : code.code,
-                          size: 40.0.sp,
-                          fontWeight: .w700,
-                          color: context.mc.ink,
-                        ),
+                      const SizedBox(height: 20),
+                      Text(
+                        code.code.length == 6 ? '${code.code.substring(0, 3)} ${code.code.substring(3)}' : code.code,
+                        textDirection: TextDirection.ltr,
+                        style: DsText.big.copyWith(color: c.ink, fontFeatures: DsText.tabular),
                       ),
-                      12.0.verticalSpace,
+                      const SizedBox(height: 12),
                       SizedBox(
                         width: side,
                         child: _Countdown(
@@ -155,27 +143,16 @@ class _CountdownState extends State<_Countdown> {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.ds;
     final passed = DateTime.now().difference(widget.since).inMilliseconds / 1000;
     final left = (widget.secondsLeft - passed).clamp(0.0, widget.period.toDouble());
     final period = widget.period <= 0 ? 20 : widget.period;
 
     return Column(
       children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(999),
-          child: LinearProgressIndicator(
-            value: left / period,
-            minHeight: 6.0.h,
-            backgroundColor: context.mc.sub,
-            color: context.mc.p,
-          ),
-        ),
-        8.0.verticalSpace,
-        DrawableText(
-          text: S.of(context).checkInCodeNext(left.ceil()),
-          size: 13.0.sp,
-          color: context.mc.muted,
-        ),
+        DsProgressTrack(value: left / period),
+        const SizedBox(height: 8),
+        Text(S.of(context).checkInCodeNext(left.ceil()), style: DsText.sub.copyWith(color: c.muted)),
       ],
     );
   }

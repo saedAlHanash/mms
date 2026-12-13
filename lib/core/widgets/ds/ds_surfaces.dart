@@ -157,9 +157,20 @@ class DsStat extends StatelessWidget {
 
 /// The top bar of a pushed screen: back, centred title, actions (min 52 high).
 class DsTopBar extends StatelessWidget implements PreferredSizeWidget {
-  const DsTopBar({super.key, this.title, this.leading, this.actions = const [], this.showBack = true, this.onBack});
+  const DsTopBar({
+    super.key,
+    this.title,
+    this.leading,
+    this.actions = const [],
+    this.showBack = true,
+    this.onBack,
+    this.background,
+  });
 
   final String? title;
+
+  /// The page colour by default; screens on the surface pass it here.
+  final Color? background;
 
   /// Replaces the back button.
   final Widget? leading;
@@ -175,7 +186,7 @@ class DsTopBar extends StatelessWidget implements PreferredSizeWidget {
     final c = context.ds;
     final start = leading ?? (showBack ? DsBackButton(onPressed: onBack) : const SizedBox(width: 44));
     return Material(
-      color: c.bg,
+      color: background ?? c.bg,
       child: SafeArea(
         bottom: false,
         child: Padding(

@@ -14189,6 +14189,633 @@ class S {
   String get clWd6 {
     return Intl.message('Sat', name: 'clWd6', desc: '', args: []);
   }
+
+  /// `Live now`
+  String get mgLive {
+    return Intl.message('Live now', name: 'mgLive', desc: '', args: []);
+  }
+
+  /// `Ended`
+  String get mgEnded {
+    return Intl.message('Ended', name: 'mgEnded', desc: '', args: []);
+  }
+
+  /// `Ended · {duration}`
+  String mgEndedFor(Object duration) {
+    return Intl.message(
+      'Ended · $duration',
+      name: 'mgEndedFor',
+      desc: '',
+      args: [duration],
+    );
+  }
+
+  /// `Starting now`
+  String get mgStartingNow {
+    return Intl.message(
+      'Starting now',
+      name: 'mgStartingNow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{n, plural, =1{Starts in 1 min} other{Starts in {n} min}}`
+  String mgStartsInMin(num n) {
+    return Intl.plural(
+      n,
+      one: 'Starts in 1 min',
+      other: 'Starts in $n min',
+      name: 'mgStartsInMin',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `{n, plural, =1{Starts in 1 hour} other{Starts in {n} hours}}`
+  String mgStartsInHours(num n) {
+    return Intl.plural(
+      n,
+      one: 'Starts in 1 hour',
+      other: 'Starts in $n hours',
+      name: 'mgStartsInHours',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `{n, plural, =1{Starts tomorrow} other{Starts in {n} days}}`
+  String mgStartsInDays(num n) {
+    return Intl.plural(
+      n,
+      one: 'Starts tomorrow',
+      other: 'Starts in $n days',
+      name: 'mgStartsInDays',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `{m} min`
+  String mgDurM(Object m) {
+    return Intl.message('$m min', name: 'mgDurM', desc: '', args: [m]);
+  }
+
+  /// `{h, plural, =1{1 h} other{{h} h}}`
+  String mgDurH(num h) {
+    return Intl.plural(
+      h,
+      one: '1 h',
+      other: '$h h',
+      name: 'mgDurH',
+      desc: '',
+      args: [h],
+    );
+  }
+
+  /// `{h} h {m} min`
+  String mgDurHM(Object h, Object m) {
+    return Intl.message('$h h $m min', name: 'mgDurHM', desc: '', args: [h, m]);
+  }
+
+  /// `In the room`
+  String get mgModeInPerson {
+    return Intl.message(
+      'In the room',
+      name: 'mgModeInPerson',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Online`
+  String get mgModeOnline {
+    return Intl.message('Online', name: 'mgModeOnline', desc: '', args: []);
+  }
+
+  /// `Hybrid · in the room and online`
+  String get mgModeHybrid {
+    return Intl.message(
+      'Hybrid · in the room and online',
+      name: 'mgModeHybrid',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{n} of {total} attended`
+  String mgAttendedOf(Object n, Object total) {
+    return Intl.message(
+      '$n of $total attended',
+      name: 'mgAttendedOf',
+      desc: '',
+      args: [n, total],
+    );
+  }
+
+  /// `quorum met`
+  String get mgQuorumMet {
+    return Intl.message('quorum met', name: 'mgQuorumMet', desc: '', args: []);
+  }
+
+  /// `quorum not met`
+  String get mgQuorumNotMet {
+    return Intl.message(
+      'quorum not met',
+      name: 'mgQuorumNotMet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Meeting sections`
+  String get mgSections {
+    return Intl.message(
+      'Meeting sections',
+      name: 'mgSections',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Agenda · {n}`
+  String mgAgendaN(Object n) {
+    return Intl.message('Agenda · $n', name: 'mgAgendaN', desc: '', args: [n]);
+  }
+
+  /// `Agenda · {n}`
+  String mgAgendaFullN(Object n) {
+    return Intl.message(
+      'Agenda · $n',
+      name: 'mgAgendaFullN',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `People · {n}`
+  String mgPeopleN(Object n) {
+    return Intl.message('People · $n', name: 'mgPeopleN', desc: '', args: [n]);
+  }
+
+  /// `Files · {n}`
+  String mgFilesN(Object n) {
+    return Intl.message('Files · $n', name: 'mgFilesN', desc: '', args: [n]);
+  }
+
+  /// `No agenda yet`
+  String get mgNoAgenda {
+    return Intl.message(
+      'No agenda yet',
+      name: 'mgNoAgenda',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The secretary will add the items.`
+  String get mgNoAgendaSub {
+    return Intl.message(
+      'The secretary will add the items.',
+      name: 'mgNoAgendaSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No one is invited yet`
+  String get mgNoPeople {
+    return Intl.message(
+      'No one is invited yet',
+      name: 'mgNoPeople',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No files yet`
+  String get mgNoFiles {
+    return Intl.message('No files yet', name: 'mgNoFiles', desc: '', args: []);
+  }
+
+  /// `The meeting's files will show here.`
+  String get mgNoFilesSub {
+    return Intl.message(
+      'The meeting\'s files will show here.',
+      name: 'mgNoFilesSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Invited`
+  String get mgInvited {
+    return Intl.message('Invited', name: 'mgInvited', desc: '', args: []);
+  }
+
+  /// `you`
+  String get mgYou {
+    return Intl.message('you', name: 'mgYou', desc: '', args: []);
+  }
+
+  /// `Checked in`
+  String get mgCheckedIn {
+    return Intl.message('Checked in', name: 'mgCheckedIn', desc: '', args: []);
+  }
+
+  /// `Online`
+  String get mgOnline {
+    return Intl.message('Online', name: 'mgOnline', desc: '', args: []);
+  }
+
+  /// `Excused`
+  String get mgExcused {
+    return Intl.message('Excused', name: 'mgExcused', desc: '', args: []);
+  }
+
+  /// `Asked to be excused`
+  String get mgAskedExcuse {
+    return Intl.message(
+      'Asked to be excused',
+      name: 'mgAskedExcuse',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Attended`
+  String get mgAttended {
+    return Intl.message('Attended', name: 'mgAttended', desc: '', args: []);
+  }
+
+  /// `Attended online`
+  String get mgAttendedOnline {
+    return Intl.message(
+      'Attended online',
+      name: 'mgAttendedOnline',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Absent`
+  String get mgAbsent {
+    return Intl.message('Absent', name: 'mgAbsent', desc: '', args: []);
+  }
+
+  /// `Guest`
+  String get mgGuest {
+    return Intl.message('Guest', name: 'mgGuest', desc: '', args: []);
+  }
+
+  /// `Suggested guest`
+  String get mgSuggestedGuest {
+    return Intl.message(
+      'Suggested guest',
+      name: 'mgSuggestedGuest',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Not published yet`
+  String get mgNotPublished {
+    return Intl.message(
+      'Not published yet',
+      name: 'mgNotPublished',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Discussions`
+  String get mgDiscussions {
+    return Intl.message(
+      'Discussions',
+      name: 'mgDiscussions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Votes`
+  String get mgVotes {
+    return Intl.message('Votes', name: 'mgVotes', desc: '', args: []);
+  }
+
+  /// `Minutes and decisions`
+  String get mgRecords {
+    return Intl.message(
+      'Minutes and decisions',
+      name: 'mgRecords',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Meeting tools`
+  String get mgTools {
+    return Intl.message('Meeting tools', name: 'mgTools', desc: '', args: []);
+  }
+
+  /// `Agenda proposals`
+  String get mgRequests {
+    return Intl.message(
+      'Agenda proposals',
+      name: 'mgRequests',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Quorum`
+  String get mgQuorum {
+    return Intl.message('Quorum', name: 'mgQuorum', desc: '', args: []);
+  }
+
+  /// `Join online`
+  String get mgJoin {
+    return Intl.message('Join online', name: 'mgJoin', desc: '', args: []);
+  }
+
+  /// `Host online`
+  String get mgJoinHost {
+    return Intl.message('Host online', name: 'mgJoinHost', desc: '', args: []);
+  }
+
+  /// `Check in`
+  String get mgCheckIn {
+    return Intl.message('Check in', name: 'mgCheckIn', desc: '', args: []);
+  }
+
+  /// `Checked in · {time}`
+  String mgCheckedInAt(Object time) {
+    return Intl.message(
+      'Checked in · $time',
+      name: 'mgCheckedInAt',
+      desc: '',
+      args: [time],
+    );
+  }
+
+  /// `Show QR`
+  String get mgShowQr {
+    return Intl.message('Show QR', name: 'mgShowQr', desc: '', args: []);
+  }
+
+  /// `More options`
+  String get mgMore {
+    return Intl.message('More options', name: 'mgMore', desc: '', args: []);
+  }
+
+  /// `I can’t attend`
+  String get mgCantAttend {
+    return Intl.message(
+      'I can’t attend',
+      name: 'mgCantAttend',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Download the minutes`
+  String get mgDownloadMinutes {
+    return Intl.message(
+      'Download the minutes',
+      name: 'mgDownloadMinutes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cancel`
+  String get mgCancel {
+    return Intl.message('Cancel', name: 'mgCancel', desc: '', args: []);
+  }
+
+  /// `Can’t attend?`
+  String get mgAbsTitle {
+    return Intl.message(
+      'Can’t attend?',
+      name: 'mgAbsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{name}, the chair, will get your apology.`
+  String mgAbsSub(Object name) {
+    return Intl.message(
+      '$name, the chair, will get your apology.',
+      name: 'mgAbsSub',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `The chair will get your apology.`
+  String get mgAbsSubNoName {
+    return Intl.message(
+      'The chair will get your apology.',
+      name: 'mgAbsSubNoName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reason`
+  String get mgReason {
+    return Intl.message('Reason', name: 'mgReason', desc: '', args: []);
+  }
+
+  /// `For example: travelling for work`
+  String get mgReasonHint {
+    return Intl.message(
+      'For example: travelling for work',
+      name: 'mgReasonHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Send apology`
+  String get mgSendAbs {
+    return Intl.message('Send apology', name: 'mgSendAbs', desc: '', args: []);
+  }
+
+  /// `Your apology was sent`
+  String get mgAbsSent {
+    return Intl.message(
+      'Your apology was sent',
+      name: 'mgAbsSent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your apology: {status}`
+  String mgAbsState(Object status) {
+    return Intl.message(
+      'Your apology: $status',
+      name: 'mgAbsState',
+      desc: '',
+      args: [status],
+    );
+  }
+
+  /// `Item {n}`
+  String mgItemN(Object n) {
+    return Intl.message('Item $n', name: 'mgItemN', desc: '', args: [n]);
+  }
+
+  /// `Sub-items`
+  String get mgSubItems {
+    return Intl.message('Sub-items', name: 'mgSubItems', desc: '', args: []);
+  }
+
+  /// `{n, plural, =1{1 sub-item} other{{n} sub-items}}`
+  String mgSubItemsN(num n) {
+    return Intl.plural(
+      n,
+      one: '1 sub-item',
+      other: '$n sub-items',
+      name: 'mgSubItemsN',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `{n, plural, =1{1 comment} other{{n} comments}}`
+  String mgCommentsN(num n) {
+    return Intl.plural(
+      n,
+      one: '1 comment',
+      other: '$n comments',
+      name: 'mgCommentsN',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `{n} min`
+  String mgMin(Object n) {
+    return Intl.message('$n min', name: 'mgMin', desc: '', args: [n]);
+  }
+
+  /// `Nothing needs you now`
+  String get mgNoTools {
+    return Intl.message(
+      'Nothing needs you now',
+      name: 'mgNoTools',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No minutes or decisions yet`
+  String get mgNoRecords {
+    return Intl.message(
+      'No minutes or decisions yet',
+      name: 'mgNoRecords',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Scan the room code`
+  String get ciScanTitle {
+    return Intl.message(
+      'Scan the room code',
+      name: 'ciScanTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Point your camera at the QR code on the screen in the room.`
+  String get ciScanSub {
+    return Intl.message(
+      'Point your camera at the QR code on the screen in the room.',
+      name: 'ciScanSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Camera view`
+  String get ciCamera {
+    return Intl.message('Camera view', name: 'ciCamera', desc: '', args: []);
+  }
+
+  /// `Enter the code instead`
+  String get ciUseCode {
+    return Intl.message(
+      'Enter the code instead',
+      name: 'ciUseCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter the room code`
+  String get ciCodeTitle {
+    return Intl.message(
+      'Enter the room code',
+      name: 'ciCodeTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The secretary shows a 6-digit code on the screen.`
+  String get ciCodeSub {
+    return Intl.message(
+      'The secretary shows a 6-digit code on the screen.',
+      name: 'ciCodeSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Scan the QR code instead`
+  String get ciUseScan {
+    return Intl.message(
+      'Scan the QR code instead',
+      name: 'ciUseScan',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You’re checked in`
+  String get ciDoneTitle {
+    return Intl.message(
+      'You’re checked in',
+      name: 'ciDoneTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You were already checked in`
+  String get ciAlreadyTitle {
+    return Intl.message(
+      'You were already checked in',
+      name: 'ciAlreadyTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open the meeting`
+  String get ciOpen {
+    return Intl.message('Open the meeting', name: 'ciOpen', desc: '', args: []);
+  }
+
+  /// `Room code`
+  String get ciCodeTitleQr {
+    return Intl.message('Room code', name: 'ciCodeTitleQr', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
