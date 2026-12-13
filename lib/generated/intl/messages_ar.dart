@@ -2484,6 +2484,72 @@ class MessageLookup extends MessageLookupByLibrary {
     "showMore": MessageLookupByLibrary.simpleMessage("عرض المزيد"),
     "showPassword": MessageLookupByLibrary.simpleMessage("إظهار"),
     "showSubItems": m148,
+    "siCodeSub": MessageLookupByLibrary.simpleMessage(
+      "أرسلنا رمزاً من 6 أرقام برسالة نصية إلى",
+    ),
+    "siCodeTitle": MessageLookupByLibrary.simpleMessage("أدخل الرمز"),
+    "siDoneSub": MessageLookupByLibrary.simpleMessage(
+      "سجّل الدخول بكلمة المرور الجديدة.",
+    ),
+    "siDoneTitle": MessageLookupByLibrary.simpleMessage("تم تغيير كلمة المرور"),
+    "siEmail": MessageLookupByLibrary.simpleMessage("بريد العمل"),
+    "siEmailHint": MessageLookupByLibrary.simpleMessage("name@company.com"),
+    "siFailed": MessageLookupByLibrary.simpleMessage(
+      "البريد أو كلمة المرور غير صحيحة.",
+    ),
+    "siForgot": MessageLookupByLibrary.simpleMessage("نسيت كلمة المرور؟"),
+    "siHelp": MessageLookupByLibrary.simpleMessage(
+      "مشكلة في الدخول؟ تواصل مع أمين سر اللجنة.",
+    ),
+    "siHero": MessageLookupByLibrary.simpleMessage(
+      "كل اجتماع وتصويت وقرار في مكان واحد.",
+    ),
+    "siHidePassword": MessageLookupByLibrary.simpleMessage("إخفاء كلمة المرور"),
+    "siNewAgain": MessageLookupByLibrary.simpleMessage("أعد كتابتها"),
+    "siNewLabel": MessageLookupByLibrary.simpleMessage("كلمة المرور الجديدة"),
+    "siNewSub": MessageLookupByLibrary.simpleMessage(
+      "اختر كلمة مرور لم تستخدمها هنا من قبل.",
+    ),
+    "siNewTitle": MessageLookupByLibrary.simpleMessage("تعيين كلمة مرور جديدة"),
+    "siPassword": MessageLookupByLibrary.simpleMessage("كلمة المرور"),
+    "siPasswordHint": MessageLookupByLibrary.simpleMessage("كلمة المرور"),
+    "siPhone": MessageLookupByLibrary.simpleMessage("رقم الهاتف"),
+    "siPointMeeting": MessageLookupByLibrary.simpleMessage(
+      "اطّلع على اجتماعك القادم وسجّل حضورك",
+    ),
+    "siPointMinutes": MessageLookupByLibrary.simpleMessage(
+      "اعتمد المحاضر من أي مكان",
+    ),
+    "siPointVote": MessageLookupByLibrary.simpleMessage(
+      "صوّت في القاعة أو بالتمرير",
+    ),
+    "siProduct": MessageLookupByLibrary.simpleMessage("نظام إدارة الاجتماعات"),
+    "siResend": MessageLookupByLibrary.simpleMessage("إعادة إرسال الرمز"),
+    "siResendIn": MessageLookupByLibrary.simpleMessage("إعادة الإرسال بعد"),
+    "siResetSub": MessageLookupByLibrary.simpleMessage(
+      "أدخل رقم هاتفك وسنرسل لك رمزاً من 6 أرقام برسالة نصية.",
+    ),
+    "siResetTitle": MessageLookupByLibrary.simpleMessage(
+      "إعادة تعيين كلمة المرور",
+    ),
+    "siRuleLength": MessageLookupByLibrary.simpleMessage("8 أحرف على الأقل"),
+    "siRuleLower": MessageLookupByLibrary.simpleMessage(
+      "حرف صغير واحد على الأقل",
+    ),
+    "siRuleNumber": MessageLookupByLibrary.simpleMessage("رقم واحد على الأقل"),
+    "siRuleSymbol": MessageLookupByLibrary.simpleMessage("رمز مثل ! أو #"),
+    "siRuleUpper": MessageLookupByLibrary.simpleMessage(
+      "حرف كبير واحد على الأقل",
+    ),
+    "siSave": MessageLookupByLibrary.simpleMessage("حفظ كلمة المرور"),
+    "siSendCode": MessageLookupByLibrary.simpleMessage("إرسال الرمز"),
+    "siShowPassword": MessageLookupByLibrary.simpleMessage("إظهار كلمة المرور"),
+    "siSub": MessageLookupByLibrary.simpleMessage(
+      "استخدم بريد العمل وكلمة المرور.",
+    ),
+    "siTitle": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
+    "siToSignIn": MessageLookupByLibrary.simpleMessage("الذهاب لتسجيل الدخول"),
+    "siVerify": MessageLookupByLibrary.simpleMessage("تحقّق"),
     "signInToContinue": MessageLookupByLibrary.simpleMessage(
       "يجب عليك إضافة بياناتك الخاصة لتسهيل التواصل معك",
     ),

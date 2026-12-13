@@ -12757,6 +12757,336 @@ class S {
       args: [],
     );
   }
+
+  /// `Meeting Management System`
+  String get siProduct {
+    return Intl.message(
+      'Meeting Management System',
+      name: 'siProduct',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sign in`
+  String get siTitle {
+    return Intl.message('Sign in', name: 'siTitle', desc: '', args: []);
+  }
+
+  /// `Use your work email and password.`
+  String get siSub {
+    return Intl.message(
+      'Use your work email and password.',
+      name: 'siSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Work email`
+  String get siEmail {
+    return Intl.message('Work email', name: 'siEmail', desc: '', args: []);
+  }
+
+  /// `Password`
+  String get siPassword {
+    return Intl.message('Password', name: 'siPassword', desc: '', args: []);
+  }
+
+  /// `Your password`
+  String get siPasswordHint {
+    return Intl.message(
+      'Your password',
+      name: 'siPasswordHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Show password`
+  String get siShowPassword {
+    return Intl.message(
+      'Show password',
+      name: 'siShowPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hide password`
+  String get siHidePassword {
+    return Intl.message(
+      'Hide password',
+      name: 'siHidePassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Forgot password?`
+  String get siForgot {
+    return Intl.message(
+      'Forgot password?',
+      name: 'siForgot',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Trouble signing in? Ask your committee secretary.`
+  String get siHelp {
+    return Intl.message(
+      'Trouble signing in? Ask your committee secretary.',
+      name: 'siHelp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Wrong email or password.`
+  String get siFailed {
+    return Intl.message(
+      'Wrong email or password.',
+      name: 'siFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Every meeting, vote and decision in one place.`
+  String get siHero {
+    return Intl.message(
+      'Every meeting, vote and decision in one place.',
+      name: 'siHero',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `See your next meeting and check in`
+  String get siPointMeeting {
+    return Intl.message(
+      'See your next meeting and check in',
+      name: 'siPointMeeting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Vote in the room or by circulation`
+  String get siPointVote {
+    return Intl.message(
+      'Vote in the room or by circulation',
+      name: 'siPointVote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Approve minutes from anywhere`
+  String get siPointMinutes {
+    return Intl.message(
+      'Approve minutes from anywhere',
+      name: 'siPointMinutes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reset your password`
+  String get siResetTitle {
+    return Intl.message(
+      'Reset your password',
+      name: 'siResetTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter your phone number. We’ll send you a 6-digit code by SMS.`
+  String get siResetSub {
+    return Intl.message(
+      'Enter your phone number. We’ll send you a 6-digit code by SMS.',
+      name: 'siResetSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Phone number`
+  String get siPhone {
+    return Intl.message('Phone number', name: 'siPhone', desc: '', args: []);
+  }
+
+  /// `Send code`
+  String get siSendCode {
+    return Intl.message('Send code', name: 'siSendCode', desc: '', args: []);
+  }
+
+  /// `Enter the code`
+  String get siCodeTitle {
+    return Intl.message(
+      'Enter the code',
+      name: 'siCodeTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We sent a 6-digit code by SMS to`
+  String get siCodeSub {
+    return Intl.message(
+      'We sent a 6-digit code by SMS to',
+      name: 'siCodeSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Resend code in`
+  String get siResendIn {
+    return Intl.message(
+      'Resend code in',
+      name: 'siResendIn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Resend code`
+  String get siResend {
+    return Intl.message('Resend code', name: 'siResend', desc: '', args: []);
+  }
+
+  /// `Verify`
+  String get siVerify {
+    return Intl.message('Verify', name: 'siVerify', desc: '', args: []);
+  }
+
+  /// `Set a new password`
+  String get siNewTitle {
+    return Intl.message(
+      'Set a new password',
+      name: 'siNewTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pick a password you haven’t used here before.`
+  String get siNewSub {
+    return Intl.message(
+      'Pick a password you haven’t used here before.',
+      name: 'siNewSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New password`
+  String get siNewLabel {
+    return Intl.message('New password', name: 'siNewLabel', desc: '', args: []);
+  }
+
+  /// `Type it again`
+  String get siNewAgain {
+    return Intl.message(
+      'Type it again',
+      name: 'siNewAgain',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save password`
+  String get siSave {
+    return Intl.message('Save password', name: 'siSave', desc: '', args: []);
+  }
+
+  /// `At least 8 characters`
+  String get siRuleLength {
+    return Intl.message(
+      'At least 8 characters',
+      name: 'siRuleLength',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `A capital letter`
+  String get siRuleUpper {
+    return Intl.message(
+      'A capital letter',
+      name: 'siRuleUpper',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `A small letter`
+  String get siRuleLower {
+    return Intl.message(
+      'A small letter',
+      name: 'siRuleLower',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `A number`
+  String get siRuleNumber {
+    return Intl.message('A number', name: 'siRuleNumber', desc: '', args: []);
+  }
+
+  /// `A symbol, like ! or #`
+  String get siRuleSymbol {
+    return Intl.message(
+      'A symbol, like ! or #',
+      name: 'siRuleSymbol',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Password changed`
+  String get siDoneTitle {
+    return Intl.message(
+      'Password changed',
+      name: 'siDoneTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sign in with your new password.`
+  String get siDoneSub {
+    return Intl.message(
+      'Sign in with your new password.',
+      name: 'siDoneSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Go to sign in`
+  String get siToSignIn {
+    return Intl.message(
+      'Go to sign in',
+      name: 'siToSignIn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `name@company.com`
+  String get siEmailHint {
+    return Intl.message(
+      'name@company.com',
+      name: 'siEmailHint',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

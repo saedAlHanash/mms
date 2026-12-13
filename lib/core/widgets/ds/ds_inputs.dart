@@ -27,12 +27,17 @@ class DsTextField extends StatelessWidget {
     this.focusNode,
     this.initialValue,
     this.inputFormatters,
+    this.hasError = false,
   });
 
   final String? label;
   final String? hint;
   final TextEditingController? controller;
   final IconData? icon;
+
+  /// Paints the error border without a message under the field (the message
+  /// sits elsewhere, like the note under the sign-in form).
+  final bool hasError;
 
   /// Usually a [DsIconButton] (show password, clear…).
   final Widget? suffix;
@@ -76,6 +81,8 @@ class DsTextField extends StatelessWidget {
         suffixIcon: suffix == null ? null : Padding(padding: const EdgeInsetsDirectional.only(end: 4), child: suffix),
         suffixIconConstraints: const BoxConstraints(minWidth: 44, minHeight: 50),
         contentPadding: EdgeInsetsDirectional.only(start: icon == null ? 16 : 0, end: 12, top: 15, bottom: 15),
+        enabledBorder: hasError ? Theme.of(context).inputDecorationTheme.errorBorder : null,
+        focusedBorder: hasError ? Theme.of(context).inputDecorationTheme.focusedErrorBorder : null,
       ),
     );
     if (label == null) return field;

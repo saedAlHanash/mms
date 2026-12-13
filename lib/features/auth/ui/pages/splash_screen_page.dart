@@ -1,15 +1,15 @@
-import 'package:drawable_text/drawable_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mms/core/app/app_provider.dart';
 import 'package:mms/core/strings/enum_manager.dart';
-import 'package:mms/core/widgets/mc/mc.dart';
+import 'package:mms/core/widgets/ds/ds.dart';
+import 'package:mms/core/widgets/mc/mc_logo.dart';
+import 'package:mms/features/auth/ui/widgets/auth_widgets.dart';
 import 'package:mms/generated/l10n.dart';
 import 'package:mms/router/go_router.dart';
-import 'package:mms/services/app_info_service.dart';
 
-/// The band gradient with the logo, the tagline and the version.
+/// Splash (N28): the mark, MeetCore, what it is and a loading bar.
 class SplashScreenPage extends StatefulWidget {
   const SplashScreenPage({super.key});
 
@@ -37,62 +37,57 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.mc;
+    final c = context.ds;
     final s = S.of(context);
-    String version = '';
-    try {
-      version = AppInfoService.appInfo.version;
-    } catch (_) {}
+    final still = MediaQuery.disableAnimationsOf(context);
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light.copyWith(statusBarColor: Colors.transparent),
+      value: (c.isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark).copyWith(
+        statusBarColor: Colors.transparent,
+      ),
       child: Scaffold(
-        body: Container(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: const Alignment(-.5, -1),
-              end: const Alignment(.5, 1),
-              colors: c.heroGrad,
-              stops: const [0, .55, 1],
-            ),
-          ),
-          padding: EdgeInsets.fromLTRB(32, 0, 32, 40 + MediaQuery.paddingOf(context).bottom),
-          child: Column(
-            children: [
-              Expanded(
+        backgroundColor: c.surface,
+        body: Stack(
+          children: [
+            Center(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 32),
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    const McRise(pop: true, child: McLogo(width: 168, on: McLogoOn.hero)),
-                    const SizedBox(height: 22),
-                    McRise(
-                      step: 3,
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 260),
-                        child: DrawableText(
-                          text: s.authTagline,
-                          size: 15,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.white.withValues(alpha: .86),
-                          textAlign: TextAlign.center,
-                          maxLines: 3,
-                        ),
-                      ),
+                    const McLogoMark(size: 96),
+                    const SizedBox(height: 16),
+                    const AuthWordmark(size: 28),
+                    const SizedBox(height: 4),
+                    Text(
+                      s.siProduct,
+                      textAlign: TextAlign.center,
+                      style: DsText.body.copyWith(color: c.muted),
                     ),
-                    const SizedBox(height: 28),
-                    const McLogoLoader(size: 28, on: McLogoOn.hero),
                   ],
                 ),
               ),
-              McRise(
-                step: 4,
-                child: DrawableText(
-                  text: [if (version.isNotEmpty) s.authVersion(version), 'CoreTech-MENA'].join(' · '),
-                  size: 12,
-                  color: Colors.white.withValues(alpha: .72),
+            ),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 72 + MediaQuery.paddingOf(context).bottom,
+              child: Center(
+                child: SizedBox(
+                  width: 120,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(999),
+                    child: LinearProgressIndicator(
+                      value: still ? .45 : null,
+                      minHeight: 6,
+                      color: c.primary,
+                      backgroundColor: c.line,
+                      semanticsLabel: s.loading,
+                    ),
+                  ),
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

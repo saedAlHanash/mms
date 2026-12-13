@@ -3,16 +3,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:m_cubit/m_cubit.dart';
 import 'package:mms/core/app/app_provider.dart';
-import 'package:mms/core/util/shared_preferences.dart';
 import 'package:mms/core/extensions/extensions.dart';
-import 'package:mms/core/widgets/mc/mc.dart';
+import 'package:mms/core/util/shared_preferences.dart';
+import 'package:mms/core/widgets/ds/ds.dart';
 import 'package:mms/features/auth/bloc/otp_password_cubit/otp_password_cubit.dart';
 import 'package:mms/features/auth/bloc/resend_code_cubit/resend_code_cubit.dart';
-import 'package:mms/features/auth/ui/widgets/auth_kit.dart';
+import 'package:mms/features/auth/ui/widgets/auth_widgets.dart';
 import 'package:mms/generated/l10n.dart';
 import 'package:mms/router/go_router.dart';
 
-/// Recovery step 2: the six-digit code sent by SMS.
+/// Password recovery, step 2 (N15): the six-digit code sent by SMS. Back
+/// returns to the phone number.
 class OtpPasswordPage extends StatefulWidget {
   const OtpPasswordPage({super.key});
 
@@ -23,7 +24,7 @@ class OtpPasswordPage extends StatefulWidget {
 class _OtpPasswordPageState extends State<OtpPasswordPage> {
   late final OtpPasswordCubit otpCubit = context.read<OtpPasswordCubit>();
   late final ResendCodeCubit resendCodeCubit = context.read<ResendCodeCubit>();
-  final _view = GlobalKey<AuthCodeViewState>();
+  final _form = GlobalKey<AuthCodeFormState>();
 
   @override
   void initState() {
@@ -49,25 +50,20 @@ class _OtpPasswordPageState extends State<OtpPasswordPage> {
         BlocListener<ResendCodeCubit, ResendCodeInitial>(
           listenWhen: (p, c) => c.statuses == CubitStatuses.done,
           listener: (context, state) {
-            _view.currentState?.resent();
-            McToast.show(context, title: s.authCodeResent);
+            _form.currentState?.restart();
+            DsToast.show(context, s.authCodeResent, icon: Symbols.check_circle_rounded);
           },
         ),
       ],
       child: BlocBuilder<ResendCodeCubit, ResendCodeInitial>(
         builder: (context, resend) => BlocBuilder<OtpPasswordCubit, OtpPasswordInitial>(
-          builder: (context, state) => AuthCodeView(
-            key: _view,
-            title: s.authForgotBar,
-            step: 1,
+          builder: (context, state) => AuthCodeForm(
+            key: _form,
             phone: phone,
             verifying: state.statuses.loading,
             resending: resend.statuses.loading,
             onCodeChanged: (v) => otpCubit.setCode = v,
-            onChangePhone: () => context.goNamed(
-              RouteName.forgetPassword,
-              queryParameters: {RouteParam.phone: phone},
-            ),
+            onBack: () => context.goNamed(RouteName.forgetPassword, queryParameters: {RouteParam.phone: phone}),
             onResend: () {
               if (phone.isEmpty) return _backToSignIn();
               resendCodeCubit.resendCode();
@@ -76,7 +72,6 @@ class _OtpPasswordPageState extends State<OtpPasswordPage> {
               if (phone.isEmpty) return _backToSignIn();
               otpCubit.confirmCode();
             },
-            onBackToSignIn: _backToSignIn,
           ),
         ),
       ),

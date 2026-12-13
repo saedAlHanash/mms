@@ -4,15 +4,15 @@ import 'package:go_router/go_router.dart';
 import 'package:m_cubit/m_cubit.dart';
 import 'package:mms/core/extensions/extensions.dart';
 import 'package:mms/core/util/shared_preferences.dart';
-import 'package:mms/core/widgets/mc/mc.dart';
+import 'package:mms/core/widgets/ds/ds.dart';
 import 'package:mms/features/auth/bloc/confirm_code_cubit/confirm_code_cubit.dart';
 import 'package:mms/features/auth/bloc/resend_code_cubit/resend_code_cubit.dart';
-import 'package:mms/features/auth/ui/widgets/auth_kit.dart';
+import 'package:mms/features/auth/ui/widgets/auth_widgets.dart';
 import 'package:mms/generated/l10n.dart';
 import 'package:mms/router/go_router.dart';
 
-/// Confirms a new account with the code sent by SMS (no stepper: it is not
-/// part of password recovery).
+/// Confirms a new account with the code sent by SMS (the N15 layout). Back
+/// returns to sign in.
 class ConfirmCodePage extends StatefulWidget {
   const ConfirmCodePage({super.key});
 
@@ -23,7 +23,7 @@ class ConfirmCodePage extends StatefulWidget {
 class _ConfirmCodePageState extends State<ConfirmCodePage> {
   late final ConfirmCodeCubit confirmCodeCubit = context.read<ConfirmCodeCubit>();
   late final ResendCodeCubit resendCodeCubit = context.read<ResendCodeCubit>();
-  final _view = GlobalKey<AuthCodeViewState>();
+  final _form = GlobalKey<AuthCodeFormState>();
 
   @override
   void initState() {
@@ -50,20 +50,20 @@ class _ConfirmCodePageState extends State<ConfirmCodePage> {
         BlocListener<ResendCodeCubit, ResendCodeInitial>(
           listenWhen: (p, c) => c.done,
           listener: (context, state) {
-            _view.currentState?.resent();
-            McToast.show(context, title: s.authCodeResent);
+            _form.currentState?.restart();
+            DsToast.show(context, s.authCodeResent, icon: Symbols.check_circle_rounded);
           },
         ),
       ],
       child: BlocBuilder<ResendCodeCubit, ResendCodeInitial>(
         builder: (context, resend) => BlocBuilder<ConfirmCodeCubit, ConfirmCodeInitial>(
-          builder: (context, state) => AuthCodeView(
-            key: _view,
-            title: s.authConfirmBar,
+          builder: (context, state) => AuthCodeForm(
+            key: _form,
             phone: phone,
             verifying: state.statuses.loading,
             resending: resend.statuses.loading,
             onCodeChanged: (v) => confirmCodeCubit.setCode = v,
+            onBack: _backToSignIn,
             onResend: () {
               if (phone.isEmpty) return _backToSignIn();
               resendCodeCubit.resendCode();
@@ -72,7 +72,6 @@ class _ConfirmCodePageState extends State<ConfirmCodePage> {
               if (phone.isEmpty) return _backToSignIn();
               confirmCodeCubit.confirmCode();
             },
-            onBackToSignIn: _backToSignIn,
           ),
         ),
       ),

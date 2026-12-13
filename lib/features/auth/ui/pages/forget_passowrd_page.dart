@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mms/core/widgets/mc/mc.dart';
+import 'package:mms/core/widgets/ds/ds.dart';
 import 'package:mms/features/auth/bloc/forget_password_cubit/forget_password_cubit.dart';
-import 'package:mms/features/auth/ui/widgets/auth_kit.dart';
+import 'package:mms/features/auth/ui/widgets/auth_widgets.dart';
 import 'package:mms/generated/l10n.dart';
 import 'package:mms/router/go_router.dart';
 
-/// Recovery step 1: the phone number, then a code by SMS.
+/// Password recovery, step 1 (N14): the phone number, then a code by SMS.
 class ForgetPasswordPage extends StatefulWidget {
   const ForgetPasswordPage({super.key, this.phone});
 
@@ -40,45 +40,39 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
     return BlocListener<ForgetPasswordCubit, ForgetPasswordInitial>(
       listenWhen: (p, c) => c.done,
       listener: (context, state) => context.goNamed(RouteName.otpPassword),
-      child: AuthStepScaffold(
-        title: s.authForgotBar,
-        step: 0,
-        onBackToSignIn: () => context.goNamed(RouteName.login),
-        cta: ListenableBuilder(
-          listenable: phoneC,
-          builder: (context, _) => BlocBuilder<ForgetPasswordCubit, ForgetPasswordInitial>(
-            builder: (_, state) => McCtaButton(
-              text: s.authSendCode,
-              icon: Symbols.sms_rounded,
-              loading: state.loading,
-              enabled: phoneC.text.trim().isNotEmpty,
-              onTap: _send,
-            ),
-          ),
-        ),
-        children: [
-          const McRise(pop: true, child: AuthIllustration(icon: Symbols.lock_reset_rounded)),
-          McRise(step: 1, child: AuthStepTitle(title: s.authRecoverTitle, body: s.authRecoverBody)),
-          McRise(
-            step: 2,
-            child: Form(
-              key: _formKey,
-              child: McInput(
-                label: s.phoneNumber,
-                icon: Symbols.call_rounded,
+      child: AuthLayout(
+        onBack: () => context.goNamed(RouteName.login),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              AuthHeading(title: s.siResetTitle, sub: s.siResetSub),
+              const SizedBox(height: 32),
+              DsTextField(
+                label: s.siPhone,
                 controller: phoneC,
-                ltr: true,
+                textDirection: TextDirection.ltr,
                 keyboardType: TextInputType.phone,
                 textInputAction: TextInputAction.send,
                 autofillHints: const [AutofillHints.telephoneNumber],
-                hint: s.authPhoneHint,
                 validator: (v) => (v ?? '').trim().isEmpty ? '${s.phoneNumber} ${s.is_required}' : null,
                 onSubmitted: (_) => _send(),
               ),
-            ),
+              const SizedBox(height: 32),
+              ListenableBuilder(
+                listenable: phoneC,
+                builder: (context, _) => BlocBuilder<ForgetPasswordCubit, ForgetPasswordInitial>(
+                  builder: (_, state) => DsButton(
+                    label: s.siSendCode,
+                    loading: state.loading,
+                    onPressed: phoneC.text.trim().isEmpty ? null : _send,
+                  ),
+                ),
+              ),
+            ],
           ),
-          const McRise(step: 3, child: AuthHowCard()),
-        ],
+        ),
       ),
     );
   }

@@ -42,7 +42,7 @@ import 'package:mms/features/auth/ui/pages/login_page.dart';
 import 'package:mms/features/auth/ui/pages/otp_password_page.dart';
 import 'package:mms/features/auth/ui/pages/reset_password_page.dart';
 import 'package:mms/features/auth/ui/pages/splash_screen_page.dart';
-import 'package:mms/features/auth/ui/widgets/auth_kit.dart';
+import 'package:mms/features/auth/ui/widgets/auth_widgets.dart';
 import 'package:mms/core/widgets/mc/mc_transitions.dart';
 import 'package:mms/features/check_in/bloc/check_in_cubit/check_in_cubit.dart';
 import 'package:mms/features/check_in/ui/pages/check_in_page.dart';

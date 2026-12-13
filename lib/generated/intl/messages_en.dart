@@ -2610,6 +2610,72 @@ class MessageLookup extends MessageLookupByLibrary {
     "showMore": MessageLookupByLibrary.simpleMessage("Show more"),
     "showPassword": MessageLookupByLibrary.simpleMessage("Show"),
     "showSubItems": m148,
+    "siCodeSub": MessageLookupByLibrary.simpleMessage(
+      "We sent a 6-digit code by SMS to",
+    ),
+    "siCodeTitle": MessageLookupByLibrary.simpleMessage("Enter the code"),
+    "siDoneSub": MessageLookupByLibrary.simpleMessage(
+      "Sign in with your new password.",
+    ),
+    "siDoneTitle": MessageLookupByLibrary.simpleMessage("Password changed"),
+    "siEmail": MessageLookupByLibrary.simpleMessage("Work email"),
+    "siEmailHint": MessageLookupByLibrary.simpleMessage("name@company.com"),
+    "siFailed": MessageLookupByLibrary.simpleMessage(
+      "Wrong email or password.",
+    ),
+    "siForgot": MessageLookupByLibrary.simpleMessage("Forgot password?"),
+    "siHelp": MessageLookupByLibrary.simpleMessage(
+      "Trouble signing in? Ask your committee secretary.",
+    ),
+    "siHero": MessageLookupByLibrary.simpleMessage(
+      "Every meeting, vote and decision in one place.",
+    ),
+    "siHidePassword": MessageLookupByLibrary.simpleMessage("Hide password"),
+    "siNewAgain": MessageLookupByLibrary.simpleMessage("Type it again"),
+    "siNewLabel": MessageLookupByLibrary.simpleMessage("New password"),
+    "siNewSub": MessageLookupByLibrary.simpleMessage(
+      "Pick a password you haven’t used here before.",
+    ),
+    "siNewTitle": MessageLookupByLibrary.simpleMessage("Set a new password"),
+    "siPassword": MessageLookupByLibrary.simpleMessage("Password"),
+    "siPasswordHint": MessageLookupByLibrary.simpleMessage("Your password"),
+    "siPhone": MessageLookupByLibrary.simpleMessage("Phone number"),
+    "siPointMeeting": MessageLookupByLibrary.simpleMessage(
+      "See your next meeting and check in",
+    ),
+    "siPointMinutes": MessageLookupByLibrary.simpleMessage(
+      "Approve minutes from anywhere",
+    ),
+    "siPointVote": MessageLookupByLibrary.simpleMessage(
+      "Vote in the room or by circulation",
+    ),
+    "siProduct": MessageLookupByLibrary.simpleMessage(
+      "Meeting Management System",
+    ),
+    "siResend": MessageLookupByLibrary.simpleMessage("Resend code"),
+    "siResendIn": MessageLookupByLibrary.simpleMessage("Resend code in"),
+    "siResetSub": MessageLookupByLibrary.simpleMessage(
+      "Enter your phone number. We’ll send you a 6-digit code by SMS.",
+    ),
+    "siResetTitle": MessageLookupByLibrary.simpleMessage("Reset your password"),
+    "siRuleLength": MessageLookupByLibrary.simpleMessage(
+      "At least 8 characters",
+    ),
+    "siRuleLower": MessageLookupByLibrary.simpleMessage("A small letter"),
+    "siRuleNumber": MessageLookupByLibrary.simpleMessage("A number"),
+    "siRuleSymbol": MessageLookupByLibrary.simpleMessage(
+      "A symbol, like ! or #",
+    ),
+    "siRuleUpper": MessageLookupByLibrary.simpleMessage("A capital letter"),
+    "siSave": MessageLookupByLibrary.simpleMessage("Save password"),
+    "siSendCode": MessageLookupByLibrary.simpleMessage("Send code"),
+    "siShowPassword": MessageLookupByLibrary.simpleMessage("Show password"),
+    "siSub": MessageLookupByLibrary.simpleMessage(
+      "Use your work email and password.",
+    ),
+    "siTitle": MessageLookupByLibrary.simpleMessage("Sign in"),
+    "siToSignIn": MessageLookupByLibrary.simpleMessage("Go to sign in"),
+    "siVerify": MessageLookupByLibrary.simpleMessage("Verify"),
     "signInToContinue": MessageLookupByLibrary.simpleMessage(
       "يجب عليك إضافة بياناتك الخاصة لتسهيل التواصل معك",
     ),

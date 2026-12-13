@@ -210,8 +210,8 @@ ThemeData buildDsTheme(Brightness brightness, {required bool arabic}) {
       border: inputBorder(c.line2, 1),
       enabledBorder: inputBorder(c.line2, 1),
       focusedBorder: inputBorder(c.primary, 1.5),
-      errorBorder: inputBorder(c.live, 1),
-      focusedErrorBorder: inputBorder(c.live, 1.5),
+      errorBorder: inputBorder(c.live, 2),
+      focusedErrorBorder: inputBorder(c.live, 2),
       disabledBorder: inputBorder(c.line, 1),
     ),
     textSelectionTheme: TextSelectionThemeData(
