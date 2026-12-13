@@ -140,7 +140,7 @@ class DsButton extends StatelessWidget {
               constraints: BoxConstraints(minHeight: small ? 40 : 52, minWidth: expand ? double.infinity : 0),
               child: Padding(
                 padding: EdgeInsetsDirectional.symmetric(horizontal: small ? 14 : 18),
-                child: Center(widthFactor: 1, child: content),
+                child: Center(widthFactor: 1, heightFactor: 1, child: content),
               ),
             ),
           ),

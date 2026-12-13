@@ -13399,6 +13399,626 @@ class S {
       args: [count],
     );
   }
+
+  /// `Committees`
+  String get cmTitle {
+    return Intl.message('Committees', name: 'cmTitle', desc: '', args: []);
+  }
+
+  /// `{count, plural, =1{You are on 1 committee} other{You are on {count} committees}}`
+  String cmOnN(num count) {
+    return Intl.plural(
+      count,
+      one: 'You are on 1 committee',
+      other: 'You are on $count committees',
+      name: 'cmOnN',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{count, plural, =0{No members} =1{1 member} other{{count} members}}`
+  String cmMembers(num count) {
+    return Intl.plural(
+      count,
+      zero: 'No members',
+      one: '1 member',
+      other: '$count members',
+      name: 'cmMembers',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Next: {when}`
+  String cmNext(Object when) {
+    return Intl.message('Next: $when', name: 'cmNext', desc: '', args: [when]);
+  }
+
+  /// `Today, {time}`
+  String cmToday(Object time) {
+    return Intl.message(
+      'Today, $time',
+      name: 'cmToday',
+      desc: '',
+      args: [time],
+    );
+  }
+
+  /// `Today`
+  String get cmTodayWord {
+    return Intl.message('Today', name: 'cmTodayWord', desc: '', args: []);
+  }
+
+  /// `{date}, {time}`
+  String cmDateTime(Object date, Object time) {
+    return Intl.message(
+      '$date, $time',
+      name: 'cmDateTime',
+      desc: '',
+      args: [date, time],
+    );
+  }
+
+  /// `No meeting planned`
+  String get cmNoNext {
+    return Intl.message(
+      'No meeting planned',
+      name: 'cmNoNext',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Not planned yet`
+  String get cmNoneTitle {
+    return Intl.message(
+      'Not planned yet',
+      name: 'cmNoneTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The secretary will send a date`
+  String get cmNoneSub {
+    return Intl.message(
+      'The secretary will send a date',
+      name: 'cmNoneSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You are a member`
+  String get cmYouMember {
+    return Intl.message(
+      'You are a member',
+      name: 'cmYouMember',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You chair this committee`
+  String get cmYouChair {
+    return Intl.message(
+      'You chair this committee',
+      name: 'cmYouChair',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You are the secretary`
+  String get cmYouSecretary {
+    return Intl.message(
+      'You are the secretary',
+      name: 'cmYouSecretary',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You are a guest`
+  String get cmYouGuest {
+    return Intl.message(
+      'You are a guest',
+      name: 'cmYouGuest',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `chaired by {name}`
+  String cmChairedBy(Object name) {
+    return Intl.message(
+      'chaired by $name',
+      name: 'cmChairedBy',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `More options`
+  String get cmMore {
+    return Intl.message('More options', name: 'cmMore', desc: '', args: []);
+  }
+
+  /// `Next meeting`
+  String get cmNextMeeting {
+    return Intl.message(
+      'Next meeting',
+      name: 'cmNextMeeting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Lead tools`
+  String get cmLeadTools {
+    return Intl.message('Lead tools', name: 'cmLeadTools', desc: '', args: []);
+  }
+
+  /// `Committee`
+  String get cmCommittee {
+    return Intl.message('Committee', name: 'cmCommittee', desc: '', args: []);
+  }
+
+  /// `Attendance and compliance`
+  String get cmCompliance {
+    return Intl.message(
+      'Attendance and compliance',
+      name: 'cmCompliance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Who attends and who misses meetings`
+  String get cmComplianceSub {
+    return Intl.message(
+      'Who attends and who misses meetings',
+      name: 'cmComplianceSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Workload`
+  String get cmWorkload {
+    return Intl.message('Workload', name: 'cmWorkload', desc: '', args: []);
+  }
+
+  /// `{count, plural, =0{No open tasks} =1{1 open task} other{{count} open tasks}}`
+  String cmOpenTasks(num count) {
+    return Intl.plural(
+      count,
+      zero: 'No open tasks',
+      one: '1 open task',
+      other: '$count open tasks',
+      name: 'cmOpenTasks',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Annual report`
+  String get cmAnnual {
+    return Intl.message('Annual report', name: 'cmAnnual', desc: '', args: []);
+  }
+
+  /// `Meetings, decisions and tasks`
+  String get cmAnnualSub {
+    return Intl.message(
+      'Meetings, decisions and tasks',
+      name: 'cmAnnualSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delegations`
+  String get cmDelegations {
+    return Intl.message(
+      'Delegations',
+      name: 'cmDelegations',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Let someone act for you`
+  String get cmDelegationsSub {
+    return Intl.message(
+      'Let someone act for you',
+      name: 'cmDelegationsSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count, plural, =1{1 active} other{{count} active}}`
+  String cmDelegationsActive(num count) {
+    return Intl.plural(
+      count,
+      one: '1 active',
+      other: '$count active',
+      name: 'cmDelegationsActive',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Meetings`
+  String get cmMeetings {
+    return Intl.message('Meetings', name: 'cmMeetings', desc: '', args: []);
+  }
+
+  /// `Decisions and minutes`
+  String get cmRecords {
+    return Intl.message(
+      'Decisions and minutes',
+      name: 'cmRecords',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Decisions by circulation`
+  String get cmCirculation {
+    return Intl.message(
+      'Decisions by circulation',
+      name: 'cmCirculation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Recommendations`
+  String get cmRecs {
+    return Intl.message('Recommendations', name: 'cmRecs', desc: '', args: []);
+  }
+
+  /// `Members`
+  String get cmMembersRow {
+    return Intl.message('Members', name: 'cmMembersRow', desc: '', args: []);
+  }
+
+  /// `Goals and documents`
+  String get cmGoalsDocs {
+    return Intl.message(
+      'Goals and documents',
+      name: 'cmGoalsDocs',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `My reports`
+  String get cmMyReports {
+    return Intl.message('My reports', name: 'cmMyReports', desc: '', args: []);
+  }
+
+  /// `Reports`
+  String get cmReports {
+    return Intl.message('Reports', name: 'cmReports', desc: '', args: []);
+  }
+
+  /// `My attendance`
+  String get cmMyAttendanceTitle {
+    return Intl.message(
+      'My attendance',
+      name: 'cmMyAttendanceTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your record against the attendance rules`
+  String get cmMyAttendanceSub {
+    return Intl.message(
+      'Your record against the attendance rules',
+      name: 'cmMyAttendanceSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open tasks for each member`
+  String get cmWorkloadSub {
+    return Intl.message(
+      'Open tasks for each member',
+      name: 'cmWorkloadSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your attendance this year: {came} of {count} meetings`
+  String cmYearAttendance(Object came, Object count) {
+    return Intl.message(
+      'Your attendance this year: $came of $count meetings',
+      name: 'cmYearAttendance',
+      desc: '',
+      args: [came, count],
+    );
+  }
+
+  /// `No meetings held this year yet`
+  String get cmYearNone {
+    return Intl.message(
+      'No meetings held this year yet',
+      name: 'cmYearNone',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `See all members`
+  String get cmAllMembers {
+    return Intl.message(
+      'See all members',
+      name: 'cmAllMembers',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This year`
+  String get cmThisYear {
+    return Intl.message('This year', name: 'cmThisYear', desc: '', args: []);
+  }
+
+  /// `meetings`
+  String get cmStatMeetings {
+    return Intl.message('meetings', name: 'cmStatMeetings', desc: '', args: []);
+  }
+
+  /// `decisions`
+  String get cmStatDecisions {
+    return Intl.message(
+      'decisions',
+      name: 'cmStatDecisions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `open tasks`
+  String get cmStatTasks {
+    return Intl.message('open tasks', name: 'cmStatTasks', desc: '', args: []);
+  }
+
+  /// `About the committee`
+  String get cmAbout {
+    return Intl.message(
+      'About the committee',
+      name: 'cmAbout',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Formed {date}`
+  String cmFormed(Object date) {
+    return Intl.message(
+      'Formed $date',
+      name: 'cmFormed',
+      desc: '',
+      args: [date],
+    );
+  }
+
+  /// `Goals · {count}`
+  String cmGoalsN(Object count) {
+    return Intl.message(
+      'Goals · $count',
+      name: 'cmGoalsN',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Documents · {count}`
+  String cmDocsN(Object count) {
+    return Intl.message(
+      'Documents · $count',
+      name: 'cmDocsN',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{from} → {to}`
+  String cmGoalDates(Object from, Object to) {
+    return Intl.message(
+      '$from → $to',
+      name: 'cmGoalDates',
+      desc: '',
+      args: [from, to],
+    );
+  }
+
+  /// `Search members`
+  String get cmSearchMembers {
+    return Intl.message(
+      'Search members',
+      name: 'cmSearchMembers',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Name or job`
+  String get cmSearchHint {
+    return Intl.message(
+      'Name or job',
+      name: 'cmSearchHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `you`
+  String get cmYou {
+    return Intl.message('you', name: 'cmYou', desc: '', args: []);
+  }
+
+  /// `No phone number or email is recorded for this member.`
+  String get cmNoContact {
+    return Intl.message(
+      'No phone number or email is recorded for this member.',
+      name: 'cmNoContact',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add a delegation`
+  String get cmDlgHead {
+    return Intl.message(
+      'Add a delegation',
+      name: 'cmDlgHead',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Someone acts for you as {role} while you are away.`
+  String cmDlgSub(Object role) {
+    return Intl.message(
+      'Someone acts for you as $role while you are away.',
+      name: 'cmDlgSub',
+      desc: '',
+      args: [role],
+    );
+  }
+
+  /// `Who acts for you`
+  String get cmDlgWho {
+    return Intl.message(
+      'Who acts for you',
+      name: 'cmDlgWho',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose a member`
+  String get cmDlgWhoHint {
+    return Intl.message(
+      'Choose a member',
+      name: 'cmDlgWhoHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `From`
+  String get cmDlgFrom {
+    return Intl.message('From', name: 'cmDlgFrom', desc: '', args: []);
+  }
+
+  /// `To`
+  String get cmDlgTo {
+    return Intl.message('To', name: 'cmDlgTo', desc: '', args: []);
+  }
+
+  /// `What they can do`
+  String get cmDlgAreas {
+    return Intl.message(
+      'What they can do',
+      name: 'cmDlgAreas',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reason`
+  String get cmDlgWhy {
+    return Intl.message('Reason', name: 'cmDlgWhy', desc: '', args: []);
+  }
+
+  /// `Travelling for a conference`
+  String get cmDlgWhyHint {
+    return Intl.message(
+      'Travelling for a conference',
+      name: 'cmDlgWhyHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{name} can act for you in these areas between these dates.`
+  String cmDlgInfo(Object name) {
+    return Intl.message(
+      '$name can act for you in these areas between these dates.',
+      name: 'cmDlgInfo',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `The person you choose acts for you only between these dates.`
+  String get cmDlgInfoNone {
+    return Intl.message(
+      'The person you choose acts for you only between these dates.',
+      name: 'cmDlgInfoNone',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add delegation`
+  String get cmDlgAdd {
+    return Intl.message('Add delegation', name: 'cmDlgAdd', desc: '', args: []);
+  }
+
+  /// `{name} will act as {role}`
+  String cmDlgDone(Object name, Object role) {
+    return Intl.message(
+      '$name will act as $role',
+      name: 'cmDlgDone',
+      desc: '',
+      args: [name, role],
+    );
+  }
+
+  /// `Back to committee`
+  String get cmDlgBack {
+    return Intl.message(
+      'Back to committee',
+      name: 'cmDlgBack',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No delegations yet`
+  String get cmDlgNone {
+    return Intl.message(
+      'No delegations yet',
+      name: 'cmDlgNone',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hand your role to another member for a period, for example before travelling.`
+  String get cmDlgNoneSub {
+    return Intl.message(
+      'Hand your role to another member for a period, for example before travelling.',
+      name: 'cmDlgNoneSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Revoke`
+  String get cmDlgRevoke {
+    return Intl.message('Revoke', name: 'cmDlgRevoke', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
