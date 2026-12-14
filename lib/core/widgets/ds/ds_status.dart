@@ -32,7 +32,14 @@ class DsPill extends StatelessWidget {
             DsIcon.small(icon!, color: fg),
             const SizedBox(width: 6),
           ],
-          Text(label, style: DsText.label.copyWith(color: fg, height: 1.2)),
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: DsText.label.copyWith(color: fg, height: 1.2),
+            ),
+          ),
         ],
       ),
     );

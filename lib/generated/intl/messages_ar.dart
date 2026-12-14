@@ -302,213 +302,229 @@ class MessageLookup extends MessageLookupByLibrary {
       "تحدّث الآن. يرى الرئيس وقتك، والمتحدث التالي ${name}.";
 
   static String m123(count) =>
+      "${Intl.plural(count, one: 'أنت وحدك في المكالمة', two: '2 في المكالمة', few: '${count} في المكالمة', other: '${count} في المكالمة')}";
+
+  static String m124(index, total) => "البند ${index} من ${total}";
+
+  static String m125(duration) => "مباشر · ${duration}";
+
+  static String m126(place) =>
+      "${Intl.plural(place, one: 'دورك التالي', two: 'دورك الثاني', few: 'ترتيبك ${place} في الدور', other: 'ترتيبك ${place} في الدور')}";
+
+  static String m127(present, total) => "${present} حاضرون من ${total}";
+
+  static String m128(count) => "بانتظار الكلمة · ${count}";
+
+  static String m129(topic) => "فُتح تصويت الآن: ${topic}";
+
+  static String m130(count) =>
       "${Intl.plural(count, zero: 'لا اجتماعات', one: 'اجتماع واحد', two: 'اجتماعان', few: '${count} اجتماعات', many: '${count} اجتماعاً', other: '${count} اجتماع')}";
 
-  static String m124(count) => "يلزم ${count} اجتماعات أخرى لبلوغ الحد الأدنى";
+  static String m131(count) => "يلزم ${count} اجتماعات أخرى لبلوغ الحد الأدنى";
 
-  static String m125(count) => "${count} أعضاء تجاوزوا حد الغياب";
+  static String m132(count) => "${count} أعضاء تجاوزوا حد الغياب";
 
-  static String m126(count) =>
+  static String m133(count) =>
       "${Intl.plural(count, zero: 'لا أعضاء', one: 'عضو واحد', two: 'عضوان', few: '${count} أعضاء', many: '${count} عضواً', other: '${count} عضو')}";
 
-  static String m127(status) => "اعتذارك: ${status}";
+  static String m134(status) => "اعتذارك: ${status}";
 
-  static String m128(name) => "سيصل اعتذارك إلى ${name}، رئيس اللجنة.";
+  static String m135(name) => "سيصل اعتذارك إلى ${name}، رئيس اللجنة.";
 
-  static String m129(n) => "جدول الأعمال · ${n}";
+  static String m136(n) => "جدول الأعمال · ${n}";
 
-  static String m130(n) => "الأعمال · ${n}";
+  static String m137(n) => "الأعمال · ${n}";
 
-  static String m131(n, total) => "حضر ${n} من ${total}";
+  static String m138(n, total) => "حضر ${n} من ${total}";
 
-  static String m132(time) => "سُجّل حضورك · ${time}";
+  static String m139(time) => "سُجّل حضورك · ${time}";
 
-  static String m133(n) =>
+  static String m140(n) =>
       "${Intl.plural(n, one: 'تعليق واحد', two: 'تعليقان', few: '${n} تعليقات', other: '${n} تعليقاً')}";
 
-  static String m134(h) =>
+  static String m141(h) =>
       "${Intl.plural(h, one: 'ساعة', two: 'ساعتان', few: '${h} ساعات', other: '${h} ساعة')}";
 
-  static String m135(h, m) => "${h} س و${m} دقيقة";
+  static String m142(h, m) => "${h} س و${m} دقيقة";
 
-  static String m136(m) => "${m} دقيقة";
+  static String m143(m) => "${m} دقيقة";
 
-  static String m137(duration) => "انتهى · ${duration}";
+  static String m144(duration) => "انتهى · ${duration}";
 
-  static String m138(n) => "الملفات · ${n}";
+  static String m145(n) => "الملفات · ${n}";
 
-  static String m139(n) => "البند ${n}";
+  static String m146(n) => "البند ${n}";
 
-  static String m140(n) => "${n} د";
+  static String m147(n) => "${n} د";
 
-  static String m141(n) => "الأعضاء · ${n}";
+  static String m148(n) => "الأعضاء · ${n}";
 
-  static String m142(n) =>
+  static String m149(n) =>
       "${Intl.plural(n, one: 'يبدأ غداً', two: 'يبدأ بعد يومين', few: 'يبدأ بعد ${n} أيام', other: 'يبدأ بعد ${n} يوماً')}";
 
-  static String m143(n) =>
+  static String m150(n) =>
       "${Intl.plural(n, one: 'يبدأ بعد ساعة', two: 'يبدأ بعد ساعتين', few: 'يبدأ بعد ${n} ساعات', other: 'يبدأ بعد ${n} ساعة')}";
 
-  static String m144(n) =>
+  static String m151(n) =>
       "${Intl.plural(n, one: 'يبدأ بعد دقيقة', two: 'يبدأ بعد دقيقتين', few: 'يبدأ بعد ${n} دقائق', other: 'يبدأ بعد ${n} دقيقة')}";
 
-  static String m145(n) =>
+  static String m152(n) =>
       "${Intl.plural(n, one: 'بند فرعي', two: 'بندان فرعيان', few: '${n} بنود فرعية', other: '${n} بنداً فرعياً')}";
 
-  static String m146(date) => "الرد قبل ${date}";
+  static String m153(date) => "الرد قبل ${date}";
 
-  static String m147(approved, total) => "اعتمده ${approved} من ${total}";
+  static String m154(approved, total) => "اعتمده ${approved} من ${total}";
 
-  static String m148(count) => "${count} رفض";
+  static String m155(count) => "${count} رفض";
 
-  static String m149(time) => "سُجّل حضورك ${time}";
-
-  static String m150(n) =>
-      "${Intl.plural(n, one: 'تعليق واحد', two: 'تعليقان', few: '${n} تعليقات', other: '${n} تعليقًا')}";
-
-  static String m151(n) =>
-      "${Intl.plural(n, one: 'قرار واحد', two: 'قراران', few: '${n} قرارات', other: '${n} قرارًا')}";
-
-  static String m152(h, m) => "${h} س ${m} د";
-
-  static String m153(n) =>
-      "${Intl.plural(n, one: 'ساعة', two: 'ساعتان', few: '${n} ساعات', other: '${n} ساعة')}";
-
-  static String m154(n) => "${n} مدعوًّا";
-
-  static String m155(n) =>
-      "${Intl.plural(n, one: 'بند واحد', two: 'بندان', few: '${n} بنود', other: '${n} بندًا')}";
-
-  static String m156(n) => "${n} د";
+  static String m156(time) => "سُجّل حضورك ${time}";
 
   static String m157(n) =>
-      "${Intl.plural(n, zero: 'لا طلبات', one: 'طلب واحد', two: 'طلبان', few: '${n} طلبات', other: '${n} طلبًا')}";
+      "${Intl.plural(n, one: 'تعليق واحد', two: 'تعليقان', few: '${n} تعليقات', other: '${n} تعليقًا')}";
 
   static String m158(n) =>
+      "${Intl.plural(n, one: 'قرار واحد', two: 'قراران', few: '${n} قرارات', other: '${n} قرارًا')}";
+
+  static String m159(h, m) => "${h} س ${m} د";
+
+  static String m160(n) =>
+      "${Intl.plural(n, one: 'ساعة', two: 'ساعتان', few: '${n} ساعات', other: '${n} ساعة')}";
+
+  static String m161(n) => "${n} مدعوًّا";
+
+  static String m162(n) =>
+      "${Intl.plural(n, one: 'بند واحد', two: 'بندان', few: '${n} بنود', other: '${n} بندًا')}";
+
+  static String m163(n) => "${n} د";
+
+  static String m164(n) =>
+      "${Intl.plural(n, zero: 'لا طلبات', one: 'طلب واحد', two: 'طلبان', few: '${n} طلبات', other: '${n} طلبًا')}";
+
+  static String m165(n) =>
       "${Intl.plural(n, one: 'يوم', two: 'يوم', few: 'أيام', other: 'يومًا')}";
 
-  static String m159(n) =>
+  static String m166(n) =>
       "${Intl.plural(n, one: 'ساعة', two: 'ساعة', few: 'ساعات', other: 'ساعة')}";
 
-  static String m160(n) => "${Intl.plural(n, few: 'دقائق', other: 'دقيقة')}";
+  static String m167(n) => "${Intl.plural(n, few: 'دقائق', other: 'دقيقة')}";
 
-  static String m161(option) => "صوّتَّ: ${option}";
+  static String m168(option) => "صوّتَّ: ${option}";
 
-  static String m162(count) => "اقتراحاتي (${count})";
+  static String m169(count) => "اقتراحاتي (${count})";
 
-  static String m163(count) => "لم يصوّتوا بعد (${count})";
+  static String m170(count) => "لم يصوّتوا بعد (${count})";
 
-  static String m164(n) => "تحديثات جديدة: ${n}";
+  static String m171(n) => "تحديثات جديدة: ${n}";
 
-  static String m165(n) => "${n} هذا الأسبوع";
+  static String m172(n) => "${n} هذا الأسبوع";
 
-  static String m166(count) => "${count} بانتظار الرد";
+  static String m173(count) => "${count} بانتظار الرد";
 
-  static String m167(present, required) =>
+  static String m174(present, required) =>
       "النصاب مكتمل: ${present} من ${required}";
 
-  static String m168(present, required) =>
+  static String m175(present, required) =>
       "النصاب غير مكتمل: ${present} من ${required}";
 
-  static String m169(present, required) =>
+  static String m176(present, required) =>
       "${present} حاضر من ${required} مطلوب";
 
-  static String m170(count) => "منهم ${count} بالإنابة";
+  static String m177(count) => "منهم ${count} بالإنابة";
 
-  static String m171(time) => "سُجّل عند بدء الاجتماع الساعة ${time}";
+  static String m178(time) => "سُجّل عند بدء الاجتماع الساعة ${time}";
 
-  static String m172(value) => "يتطلّب ${value} أعضاء";
+  static String m179(value) => "يتطلّب ${value} أعضاء";
 
-  static String m173(value, base) => "يتطلّب ${value}% من ${base} أعضاء";
+  static String m180(value, base) => "يتطلّب ${value}% من ${base} أعضاء";
 
-  static String m174(hall, remote) => "${hall} في القاعة · ${remote} عن بُعد";
+  static String m181(hall, remote) => "${hall} في القاعة · ${remote} عن بُعد";
 
-  static String m175(name) => "رفعها ${name}";
+  static String m182(name) => "رفعها ${name}";
 
-  static String m176(date) => "الرد قبل ${date}";
+  static String m183(date) => "الرد قبل ${date}";
 
-  static String m177(name) => "ردّ عليها ${name}";
+  static String m184(name) => "ردّ عليها ${name}";
 
-  static String m178(a, n) => "اعتمده ${a} من ${n}";
+  static String m185(a, n) => "اعتمده ${a} من ${n}";
 
-  static String m179(name) => "من ${name}";
+  static String m186(name) => "من ${name}";
 
-  static String m180(n) => "${n} بانتظار الرد";
+  static String m187(n) => "${n} بانتظار الرد";
 
-  static String m181(name) => "رفعها ${name}";
+  static String m188(name) => "رفعها ${name}";
 
-  static String m182(n) => "${n} رفض";
+  static String m189(n) => "${n} رفض";
 
-  static String m183(n) => "${n} تحفظات";
+  static String m190(n) => "${n} تحفظات";
 
-  static String m184(n) => "اللجان الفرعية (${n})";
+  static String m191(n) => "اللجان الفرعية (${n})";
 
-  static String m185(n) => "${n} بانتظار ردك";
+  static String m192(n) => "${n} بانتظار ردك";
 
-  static String m186(name) => "إلى ${name}";
+  static String m193(name) => "إلى ${name}";
 
-  static String m187(n) => "${n} توصيات";
+  static String m194(n) => "${n} توصيات";
 
-  static String m188(reason) => "سببك: ${reason}";
+  static String m195(reason) => "سببك: ${reason}";
 
-  static String m189(date) => "أُعدّ في ${date}";
+  static String m196(date) => "أُعدّ في ${date}";
 
-  static String m190(count) => "${count} تحفظات";
+  static String m197(count) => "${count} تحفظات";
 
-  static String m191(name) => "ردّ عليها ${name}";
+  static String m198(name) => "ردّ عليها ${name}";
 
-  static String m192(name) => "سيتوقف ${name} عن التصرّف عنك فوراً.";
+  static String m199(name) => "سيتوقف ${name} عن التصرّف عنك فوراً.";
 
-  static String m193(n) => "معرّضون للتجاوز: ${n}";
+  static String m200(n) => "معرّضون للتجاوز: ${n}";
 
-  static String m194(n) => "اجتماعات منعقدة: ${n}";
+  static String m201(n) => "اجتماعات منعقدة: ${n}";
 
-  static String m195(n) => "مهام مفتوحة: ${n}";
+  static String m202(n) => "مهام مفتوحة: ${n}";
 
-  static String m196(date) => "متأخرة · كانت تستحق في ${date}";
+  static String m203(date) => "متأخرة · كانت تستحق في ${date}";
 
-  static String m197(done, total, overdue) =>
+  static String m204(done, total, overdue) =>
       "أُنجزت ${done} من ${total} مهام · ${overdue} متأخرة";
 
-  static String m198(open, overdue, soon) =>
+  static String m205(open, overdue, soon) =>
       "${open} مفتوحة · ${overdue} متأخرة · ${soon} تستحق هذا الأسبوع";
 
-  static String m199(held, min) => "${held} من ${min}";
+  static String m206(held, min) => "${held} من ${min}";
 
-  static String m200(count) => "عرض البنود الفرعية (${count})";
+  static String m207(count) => "عرض البنود الفرعية (${count})";
 
-  static String m201(version) => "الإصدار ${version}";
+  static String m208(version) => "الإصدار ${version}";
 
-  static String m202(count) => "اللجان الفرعية (${count})";
+  static String m209(count) => "اللجان الفرعية (${count})";
 
-  static String m203(count) =>
+  static String m210(count) =>
       "${Intl.plural(count, zero: 'لا مهام', one: 'مهمة واحدة', two: 'مهمتان', few: '${count} مهام', many: '${count} مهمة', other: '${count} مهمة')}";
 
-  static String m204(done, total) => "أُنجزت ${done} من ${total} مهام";
+  static String m211(done, total) => "أُنجزت ${done} من ${total} مهام";
 
-  static String m205(name) => "مهام ${name}";
+  static String m212(name) => "مهام ${name}";
 
-  static String m206(name) => "إلى ${name}";
+  static String m213(name) => "إلى ${name}";
 
-  static String m207(voted, total) => "صوّت ${voted} من ${total}";
+  static String m214(voted, total) => "صوّت ${voted} من ${total}";
 
-  static String m208(count) => "${count} بانتظار تصويتك";
+  static String m215(count) => "${count} بانتظار تصويتك";
 
-  static String m209(time) => "فُتح الساعة ${time}";
+  static String m216(time) => "فُتح الساعة ${time}";
 
-  static String m210(n) => "صوّت ${n}";
+  static String m217(n) => "صوّت ${n}";
 
-  static String m211(count) => "${count} منجزة هذا العام";
+  static String m218(count) => "${count} منجزة هذا العام";
 
-  static String m212(count) => "${count} تستحق هذا الأسبوع";
+  static String m219(count) => "${count} تستحق هذا الأسبوع";
 
-  static String m213(count) => "${count} مفتوحة";
+  static String m220(count) => "${count} مفتوحة";
 
-  static String m214(count) => "${count} متأخرة";
+  static String m221(count) => "${count} متأخرة";
 
-  static String m215(choice) => "صوّتَّ «${choice}». يمكنك تغييره حتى الإغلاق.";
+  static String m222(choice) => "صوّتَّ «${choice}». يمكنك تغييره حتى الإغلاق.";
 
-  static String m216(choice) => "صوتك: ${choice}";
+  static String m223(choice) => "صوتك: ${choice}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -2070,6 +2086,76 @@ class MessageLookup extends MessageLookupByLibrary {
     "lvYourTurnSub": MessageLookupByLibrary.simpleMessage(
       "تحدّث الآن. يرى الرئيس وقتك.",
     ),
+    "lxAddMinute": MessageLookupByLibrary.simpleMessage("إضافة دقيقة"),
+    "lxAgenda": MessageLookupByLibrary.simpleMessage("جدول الأعمال"),
+    "lxAsk": MessageLookupByLibrary.simpleMessage("طلب الكلمة"),
+    "lxBackToLive": MessageLookupByLibrary.simpleMessage("الاجتماع مباشر الآن"),
+    "lxBackToLiveSub": MessageLookupByLibrary.simpleMessage(
+      "العودة إلى البث المباشر",
+    ),
+    "lxBackToMeeting": MessageLookupByLibrary.simpleMessage("العودة للاجتماع"),
+    "lxCamera": MessageLookupByLibrary.simpleMessage("الكاميرا"),
+    "lxCheckIn": MessageLookupByLibrary.simpleMessage(
+      "لم تسجّل حضورك في القاعة بعد",
+    ),
+    "lxClearItem": MessageLookupByLibrary.simpleMessage(
+      "إزالة البند من الشاشة",
+    ),
+    "lxControls": MessageLookupByLibrary.simpleMessage("أدوات الرئاسة"),
+    "lxEndSpeaker": MessageLookupByLibrary.simpleMessage("إنهاء كلمة المتحدث"),
+    "lxGiveFloor": MessageLookupByLibrary.simpleMessage("منح الكلمة"),
+    "lxHallQr": MessageLookupByLibrary.simpleMessage(
+      "اعرض رمز القاعة ليسجّل الأعضاء حضورهم",
+    ),
+    "lxHand": MessageLookupByLibrary.simpleMessage("طلب الكلمة"),
+    "lxInCall": m123,
+    "lxItemOf": m124,
+    "lxLeave": MessageLookupByLibrary.simpleMessage("مغادرة المكالمة"),
+    "lxLiveFor": m125,
+    "lxMic": MessageLookupByLibrary.simpleMessage("الميكروفون"),
+    "lxMore": MessageLookupByLibrary.simpleMessage("المزيد"),
+    "lxNext": MessageLookupByLibrary.simpleMessage("التالي"),
+    "lxNextItem": MessageLookupByLibrary.simpleMessage("البند التالي"),
+    "lxNextSpeaker": MessageLookupByLibrary.simpleMessage("المتحدث التالي"),
+    "lxNoLimit": MessageLookupByLibrary.simpleMessage("بلا حد"),
+    "lxNotJoined": MessageLookupByLibrary.simpleMessage("لم تنضم بعد"),
+    "lxOffline": MessageLookupByLibrary.simpleMessage(
+      "توقفت التحديثات المباشرة",
+    ),
+    "lxOnScreen": MessageLookupByLibrary.simpleMessage("المعروض الآن"),
+    "lxPause": MessageLookupByLibrary.simpleMessage("إيقاف مؤقت"),
+    "lxPickItem": MessageLookupByLibrary.simpleMessage("اختيار البند المعروض"),
+    "lxPlace": m126,
+    "lxPlaceSub": MessageLookupByLibrary.simpleMessage(
+      "سننبهك عندما يحين دورك",
+    ),
+    "lxPointOfOrder": MessageLookupByLibrary.simpleMessage("نقطة نظام"),
+    "lxPresent": m127,
+    "lxQueue": m128,
+    "lxRemove": MessageLookupByLibrary.simpleMessage("إزالة من القائمة"),
+    "lxRequestSent": MessageLookupByLibrary.simpleMessage("أُرسل طلبك"),
+    "lxResetTimer": MessageLookupByLibrary.simpleMessage("إعادة ضبط وقت البند"),
+    "lxResume": MessageLookupByLibrary.simpleMessage("استئناف"),
+    "lxRetry": MessageLookupByLibrary.simpleMessage("إعادة المحاولة"),
+    "lxRoomOnly": MessageLookupByLibrary.simpleMessage(
+      "هذا الاجتماع في القاعة فقط",
+    ),
+    "lxShare": MessageLookupByLibrary.simpleMessage("مشاركة الشاشة"),
+    "lxSkip": MessageLookupByLibrary.simpleMessage("تخطي الآن"),
+    "lxSpeakerLimit": MessageLookupByLibrary.simpleMessage("وقت كل متحدث"),
+    "lxSpeakingNow": MessageLookupByLibrary.simpleMessage("يتحدث الآن"),
+    "lxTakeMinute": MessageLookupByLibrary.simpleMessage("إنقاص دقيقة"),
+    "lxVideo": MessageLookupByLibrary.simpleMessage("مكالمة الفيديو"),
+    "lxVoteNow": MessageLookupByLibrary.simpleMessage("صوّت الآن"),
+    "lxVoteOpen": MessageLookupByLibrary.simpleMessage("تصويت مفتوح"),
+    "lxVoteOpened": m129,
+    "lxWaiting": MessageLookupByLibrary.simpleMessage("بانتظار الكلمة"),
+    "lxYou": MessageLookupByLibrary.simpleMessage("أنت"),
+    "lxYourTurn": MessageLookupByLibrary.simpleMessage("الكلمة لك الآن"),
+    "lxYourTurnNoLimit": MessageLookupByLibrary.simpleMessage(
+      "سينهي الرئيس دورك",
+    ),
+    "lxYourTurnSub": MessageLookupByLibrary.simpleMessage("الوقت المتبقي لك"),
     "mail": MessageLookupByLibrary.simpleMessage("ذكر"),
     "max": MessageLookupByLibrary.simpleMessage("الأقصى"),
     "meeting": MessageLookupByLibrary.simpleMessage("الاجتماع"),
@@ -2083,12 +2169,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "meetings": MessageLookupByLibrary.simpleMessage("الاجتماعات"),
     "meetingsBehind": MessageLookupByLibrary.simpleMessage("متأخر"),
-    "meetingsCount": m123,
+    "meetingsCount": m130,
     "meetingsHeld": MessageLookupByLibrary.simpleMessage("منعقدة"),
     "meetingsMinimum": MessageLookupByLibrary.simpleMessage(
       "الحد الأدنى السنوي",
     ),
-    "meetingsMissing": m124,
+    "meetingsMissing": m131,
     "meetingsOnTrack": MessageLookupByLibrary.simpleMessage("على المسار"),
     "meetingsScheduledLabel": MessageLookupByLibrary.simpleMessage("مجدولة"),
     "meetingsShort": MessageLookupByLibrary.simpleMessage("دون الحد"),
@@ -2097,47 +2183,47 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "member": MessageLookupByLibrary.simpleMessage("عضو"),
     "members": MessageLookupByLibrary.simpleMessage("الأعضاء"),
-    "membersAtLimit": m125,
+    "membersAtLimit": m132,
     "membersAtRisk": MessageLookupByLibrary.simpleMessage(
       "أعضاء معرّضون للتجاوز",
     ),
-    "membersCount": m126,
+    "membersCount": m133,
     "mgAbsSent": MessageLookupByLibrary.simpleMessage("تم إرسال اعتذارك"),
-    "mgAbsState": m127,
-    "mgAbsSub": m128,
+    "mgAbsState": m134,
+    "mgAbsSub": m135,
     "mgAbsSubNoName": MessageLookupByLibrary.simpleMessage(
       "سيصل اعتذارك إلى رئيس اللجنة.",
     ),
     "mgAbsTitle": MessageLookupByLibrary.simpleMessage("لن تتمكن من الحضور؟"),
     "mgAbsent": MessageLookupByLibrary.simpleMessage("غائب"),
-    "mgAgendaFullN": m129,
-    "mgAgendaN": m130,
+    "mgAgendaFullN": m136,
+    "mgAgendaN": m137,
     "mgAskedExcuse": MessageLookupByLibrary.simpleMessage("طلب الاعتذار"),
     "mgAttended": MessageLookupByLibrary.simpleMessage("حضر"),
-    "mgAttendedOf": m131,
+    "mgAttendedOf": m138,
     "mgAttendedOnline": MessageLookupByLibrary.simpleMessage("حضر عن بعد"),
     "mgCancel": MessageLookupByLibrary.simpleMessage("إلغاء"),
     "mgCantAttend": MessageLookupByLibrary.simpleMessage("لن أتمكن من الحضور"),
     "mgCheckIn": MessageLookupByLibrary.simpleMessage("تسجيل الحضور"),
     "mgCheckedIn": MessageLookupByLibrary.simpleMessage("سجّل حضوره"),
-    "mgCheckedInAt": m132,
-    "mgCommentsN": m133,
+    "mgCheckedInAt": m139,
+    "mgCommentsN": m140,
     "mgDiscussions": MessageLookupByLibrary.simpleMessage("النقاشات"),
     "mgDownloadMinutes": MessageLookupByLibrary.simpleMessage("تنزيل المحضر"),
-    "mgDurH": m134,
-    "mgDurHM": m135,
-    "mgDurM": m136,
+    "mgDurH": m141,
+    "mgDurHM": m142,
+    "mgDurM": m143,
     "mgEnded": MessageLookupByLibrary.simpleMessage("انتهى"),
-    "mgEndedFor": m137,
+    "mgEndedFor": m144,
     "mgExcused": MessageLookupByLibrary.simpleMessage("معتذر"),
-    "mgFilesN": m138,
+    "mgFilesN": m145,
     "mgGuest": MessageLookupByLibrary.simpleMessage("ضيف"),
     "mgInvited": MessageLookupByLibrary.simpleMessage("مدعو"),
-    "mgItemN": m139,
+    "mgItemN": m146,
     "mgJoin": MessageLookupByLibrary.simpleMessage("انضمام عن بعد"),
     "mgJoinHost": MessageLookupByLibrary.simpleMessage("استضافة عن بعد"),
     "mgLive": MessageLookupByLibrary.simpleMessage("مباشر الآن"),
-    "mgMin": m140,
+    "mgMin": m147,
     "mgModeHybrid": MessageLookupByLibrary.simpleMessage(
       "مختلط · في القاعة وعن بعد",
     ),
@@ -2161,7 +2247,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "mgNoTools": MessageLookupByLibrary.simpleMessage("لا شيء بانتظارك الآن"),
     "mgNotPublished": MessageLookupByLibrary.simpleMessage("لم يُنشر بعد"),
     "mgOnline": MessageLookupByLibrary.simpleMessage("عن بعد"),
-    "mgPeopleN": m141,
+    "mgPeopleN": m148,
     "mgQuorum": MessageLookupByLibrary.simpleMessage("النصاب"),
     "mgQuorumMet": MessageLookupByLibrary.simpleMessage("النصاب مكتمل"),
     "mgQuorumNotMet": MessageLookupByLibrary.simpleMessage("النصاب غير مكتمل"),
@@ -2173,11 +2259,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "mgSendAbs": MessageLookupByLibrary.simpleMessage("إرسال الاعتذار"),
     "mgShowQr": MessageLookupByLibrary.simpleMessage("عرض الرمز"),
     "mgStartingNow": MessageLookupByLibrary.simpleMessage("يبدأ الآن"),
-    "mgStartsInDays": m142,
-    "mgStartsInHours": m143,
-    "mgStartsInMin": m144,
+    "mgStartsInDays": m149,
+    "mgStartsInHours": m150,
+    "mgStartsInMin": m151,
     "mgSubItems": MessageLookupByLibrary.simpleMessage("البنود الفرعية"),
-    "mgSubItemsN": m145,
+    "mgSubItemsN": m152,
     "mgSuggestedGuest": MessageLookupByLibrary.simpleMessage("ضيف مقترح"),
     "mgTools": MessageLookupByLibrary.simpleMessage("أدوات الاجتماع"),
     "mgVotes": MessageLookupByLibrary.simpleMessage("التصويتات"),
@@ -2185,7 +2271,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "middleName": MessageLookupByLibrary.simpleMessage("الاسم الأوسط"),
     "min": MessageLookupByLibrary.simpleMessage("دقيقة"),
     "minutes": MessageLookupByLibrary.simpleMessage("دقائق"),
-    "minutesAnswerBy": m146,
+    "minutesAnswerBy": m153,
     "minutesAnswersClosed": MessageLookupByLibrary.simpleMessage(
       "انتهى موعد الرد على المحضر.",
     ),
@@ -2193,7 +2279,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "minutesApprovedDone": MessageLookupByLibrary.simpleMessage(
       "تم اعتماد المحضر",
     ),
-    "minutesApprovedOf": m147,
+    "minutesApprovedOf": m154,
     "minutesChairLast": MessageLookupByLibrary.simpleMessage(
       "يعتمد الرئيس المحضر بعد بقية الأعضاء.",
     ),
@@ -2201,7 +2287,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "يمكنك الاعتماد بعد أن يرد بقية الأعضاء، ويمكنك الرفض في أي وقت.",
     ),
     "minutesConfirmed": MessageLookupByLibrary.simpleMessage("معتمد"),
-    "minutesRejectedCount": m148,
+    "minutesRejectedCount": m155,
     "minutesRejectedDone": MessageLookupByLibrary.simpleMessage(
       "تم إرسال الرفض",
     ),
@@ -2216,14 +2302,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "mtAttendees": MessageLookupByLibrary.simpleMessage("الحضور"),
     "mtCantAttend": MessageLookupByLibrary.simpleMessage("لا تستطيع الحضور؟"),
     "mtCheckIn": MessageLookupByLibrary.simpleMessage("تسجيل الحضور"),
-    "mtCheckedIn": m149,
+    "mtCheckedIn": m156,
     "mtCheckedInL": MessageLookupByLibrary.simpleMessage("سجّلوا الحضور"),
-    "mtComments": m150,
+    "mtComments": m157,
     "mtDecisions": MessageLookupByLibrary.simpleMessage("القرارات"),
-    "mtDecisionsN": m151,
+    "mtDecisionsN": m158,
     "mtDiscussions": MessageLookupByLibrary.simpleMessage("النقاشات"),
     "mtDownload": MessageLookupByLibrary.simpleMessage("تنزيل"),
-    "mtDurHm": m152,
+    "mtDurHm": m159,
     "mtEnds": MessageLookupByLibrary.simpleMessage("ينتهي"),
     "mtExcuseState": MessageLookupByLibrary.simpleMessage("طلب اعتذارك"),
     "mtExcused": MessageLookupByLibrary.simpleMessage("معتذر"),
@@ -2231,10 +2317,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "mtFirstUp": MessageLookupByLibrary.simpleMessage("البند الأول"),
     "mtGuests": MessageLookupByLibrary.simpleMessage("الضيوف"),
     "mtHallQr": MessageLookupByLibrary.simpleMessage("عرض رمز القاعة"),
-    "mtHours": m153,
+    "mtHours": m160,
     "mtInHall": MessageLookupByLibrary.simpleMessage("في القاعة"),
-    "mtInvitedN": m154,
-    "mtItems": m155,
+    "mtInvitedN": m161,
+    "mtItems": m162,
     "mtJoinHost": MessageLookupByLibrary.simpleMessage("انضمام كمضيف"),
     "mtJoinOnline": MessageLookupByLibrary.simpleMessage("انضمام عن بعد"),
     "mtLive": MessageLookupByLibrary.simpleMessage("منعقد الآن"),
@@ -2242,7 +2328,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "mtManage": MessageLookupByLibrary.simpleMessage("إدارة"),
     "mtManageTab": MessageLookupByLibrary.simpleMessage("الإدارة"),
     "mtMembers": MessageLookupByLibrary.simpleMessage("الأعضاء"),
-    "mtMins": m156,
+    "mtMins": m163,
     "mtMinutes": MessageLookupByLibrary.simpleMessage("المحضر"),
     "mtMode": MessageLookupByLibrary.simpleMessage("النوع"),
     "mtNeedsYou": MessageLookupByLibrary.simpleMessage("بانتظارك"),
@@ -2280,7 +2366,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "mtPollOpen": MessageLookupByLibrary.simpleMessage("مفتوح الآن"),
     "mtPollPending": MessageLookupByLibrary.simpleMessage("لم يُفتح بعد"),
     "mtPresent": MessageLookupByLibrary.simpleMessage("حاضرون"),
-    "mtRequestsN": m157,
+    "mtRequestsN": m164,
     "mtResults": MessageLookupByLibrary.simpleMessage("النتائج"),
     "mtReview": MessageLookupByLibrary.simpleMessage("مراجعة"),
     "mtSections": MessageLookupByLibrary.simpleMessage("أقسام الاجتماع"),
@@ -2291,9 +2377,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "mtSuggested": MessageLookupByLibrary.simpleMessage("مقترح"),
     "mtToday": MessageLookupByLibrary.simpleMessage("اليوم"),
     "mtTomorrow": MessageLookupByLibrary.simpleMessage("غدًا"),
-    "mtUnitDay": m158,
-    "mtUnitHour": m159,
-    "mtUnitMin": m160,
+    "mtUnitDay": m165,
+    "mtUnitHour": m166,
+    "mtUnitMin": m167,
     "mtView": MessageLookupByLibrary.simpleMessage("عرض"),
     "mtViewMinutes": MessageLookupByLibrary.simpleMessage("عرض المحضر"),
     "mtVoteNow": MessageLookupByLibrary.simpleMessage("صوّت الآن"),
@@ -2302,7 +2388,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "يُفتح كل تصويت عندما يصل الرئيس إلى بنده، وسيصلك إشعار.",
     ),
     "mtYou": MessageLookupByLibrary.simpleMessage("أنت"),
-    "mtYouVoted": m161,
+    "mtYouVoted": m168,
     "muteMic": MessageLookupByLibrary.simpleMessage("كتم الميكروفون"),
     "myAttendance": MessageLookupByLibrary.simpleMessage("حضوري"),
     "myComment": MessageLookupByLibrary.simpleMessage("تعليقي"),
@@ -2310,7 +2396,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "myLocation": MessageLookupByLibrary.simpleMessage("موقعي الحالي"),
     "myOrder": MessageLookupByLibrary.simpleMessage("طلباتي"),
     "myOrders": MessageLookupByLibrary.simpleMessage("طلباتي"),
-    "myProposals": m162,
+    "myProposals": m169,
     "myTasks": MessageLookupByLibrary.simpleMessage("مهامي"),
     "name": MessageLookupByLibrary.simpleMessage("الاسم"),
     "nameEmpty": MessageLookupByLibrary.simpleMessage("حقل الاسم مطلوب"),
@@ -2423,7 +2509,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "المستخدم الحالي لم يسجل الدخول",
     ),
     "notVotedYet": MessageLookupByLibrary.simpleMessage("لم يصوّت"),
-    "notVotedYetCount": m163,
+    "notVotedYetCount": m170,
     "notYet": MessageLookupByLibrary.simpleMessage("ليس بعد"),
     "noteCannotHear": MessageLookupByLibrary.simpleMessage("لا أسمع"),
     "noteCannotSee": MessageLookupByLibrary.simpleMessage("لا أرى الشاشة"),
@@ -2439,12 +2525,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "جارٍ التحقق من الإشعارات الجديدة",
     ),
     "ntNew": MessageLookupByLibrary.simpleMessage("جديد"),
-    "ntNewN": m164,
+    "ntNewN": m171,
     "ntNothingNew": MessageLookupByLibrary.simpleMessage("لا إشعارات بعد"),
     "ntNow": MessageLookupByLibrary.simpleMessage("الآن"),
     "ntPull": MessageLookupByLibrary.simpleMessage("اسحب للأسفل للتحديث"),
     "ntUpdating": MessageLookupByLibrary.simpleMessage("جارٍ التحديث…"),
-    "ntWeekN": m165,
+    "ntWeekN": m172,
     "numberOfPeople": MessageLookupByLibrary.simpleMessage("عدد الأشخاص"),
     "numberPhone": MessageLookupByLibrary.simpleMessage("رقم الهاتف"),
     "offer": MessageLookupByLibrary.simpleMessage("عرض"),
@@ -2473,7 +2559,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "paymentMethod": MessageLookupByLibrary.simpleMessage("طريقة الدفع"),
     "payment_summary": MessageLookupByLibrary.simpleMessage("ملخص الدفع"),
     "pending": MessageLookupByLibrary.simpleMessage("معلقة"),
-    "pendingCount": m166,
+    "pendingCount": m173,
     "phoneCall": MessageLookupByLibrary.simpleMessage("اتصال هاتفي"),
     "phoneNumber": MessageLookupByLibrary.simpleMessage("رقم الهاتف"),
     "phoneNumberCanNotBeChange": MessageLookupByLibrary.simpleMessage(
@@ -2539,30 +2625,30 @@ class MessageLookup extends MessageLookupByLibrary {
     "quorumChairRequiredYou": MessageLookupByLibrary.simpleMessage(
       "حضورك مطلوب لاكتمال النصاب.",
     ),
-    "quorumMet": m167,
-    "quorumNotMet": m168,
-    "quorumPresentOfRequired": m169,
-    "quorumProxies": m170,
-    "quorumRecordedAt": m171,
-    "quorumRuleCount": m172,
-    "quorumRulePercent": m173,
-    "quorumSplit": m174,
+    "quorumMet": m174,
+    "quorumNotMet": m175,
+    "quorumPresentOfRequired": m176,
+    "quorumProxies": m177,
+    "quorumRecordedAt": m178,
+    "quorumRuleCount": m179,
+    "quorumRulePercent": m180,
+    "quorumSplit": m181,
     "quorumStatusMet": MessageLookupByLibrary.simpleMessage("مكتمل"),
     "quorumStatusNotMet": MessageLookupByLibrary.simpleMessage("غير مكتمل"),
     "quorumTitle": MessageLookupByLibrary.simpleMessage("النصاب"),
     "raise": MessageLookupByLibrary.simpleMessage("رفع"),
     "raiseRecommendation": MessageLookupByLibrary.simpleMessage("رفع توصية"),
-    "raisedBy": m175,
+    "raisedBy": m182,
     "rated": MessageLookupByLibrary.simpleMessage("تم التقييم"),
-    "rdAnswerBy": m176,
+    "rdAnswerBy": m183,
     "rdAnswerSent": MessageLookupByLibrary.simpleMessage("تم إرسال ردك"),
-    "rdAnsweredBy": m177,
+    "rdAnsweredBy": m184,
     "rdAnswers": MessageLookupByLibrary.simpleMessage("ردود الأعضاء"),
     "rdApprove": MessageLookupByLibrary.simpleMessage("اعتماد"),
     "rdApproveRecQ": MessageLookupByLibrary.simpleMessage(
       "اعتماد هذه التوصية؟",
     ),
-    "rdApprovedOf": m178,
+    "rdApprovedOf": m185,
     "rdApprovedRec": MessageLookupByLibrary.simpleMessage("معتمدة"),
     "rdApprovedState": MessageLookupByLibrary.simpleMessage("معتمد"),
     "rdApprovedW": MessageLookupByLibrary.simpleMessage("اعتمدوه"),
@@ -2587,7 +2673,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "rdEmptyT": MessageLookupByLibrary.simpleMessage("لا توجد توصيات"),
     "rdFixWhat": MessageLookupByLibrary.simpleMessage("ما الذي يجب تصحيحه؟"),
-    "rdFromName": m179,
+    "rdFromName": m186,
     "rdLeadsSee": MessageLookupByLibrary.simpleMessage(
       "يرى الرئيس وأمين السر سببك.",
     ),
@@ -2615,10 +2701,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "rdOpenMin": MessageLookupByLibrary.simpleMessage("فتح المحضر"),
     "rdParentL": MessageLookupByLibrary.simpleMessage("اللجنة الأم"),
     "rdPending": MessageLookupByLibrary.simpleMessage("بانتظار الرد"),
-    "rdPendingN": m180,
+    "rdPendingN": m187,
     "rdRaise": MessageLookupByLibrary.simpleMessage("رفع توصية"),
     "rdRaiseGo": MessageLookupByLibrary.simpleMessage("رفع"),
-    "rdRaisedBy": m181,
+    "rdRaisedBy": m188,
     "rdRaisedDone": MessageLookupByLibrary.simpleMessage("تم رفع التوصية"),
     "rdRaisedTab": MessageLookupByLibrary.simpleMessage("المرفوعة منا"),
     "rdRecWithdrawn": MessageLookupByLibrary.simpleMessage("تم سحب التوصية"),
@@ -2627,22 +2713,22 @@ class MessageLookup extends MessageLookupByLibrary {
     "rdReject": MessageLookupByLibrary.simpleMessage("رفض"),
     "rdRejectMinQ": MessageLookupByLibrary.simpleMessage("رفض المحضر؟"),
     "rdRejectRecQ": MessageLookupByLibrary.simpleMessage("رفض هذه التوصية؟"),
-    "rdRejectedN": m182,
+    "rdRejectedN": m189,
     "rdRejectedRec": MessageLookupByLibrary.simpleMessage("مرفوضة"),
     "rdRejectedState": MessageLookupByLibrary.simpleMessage("مرفوض"),
-    "rdReservationsN": m183,
+    "rdReservationsN": m190,
     "rdReserve": MessageLookupByLibrary.simpleMessage("تحفّظ"),
     "rdReserveQ": MessageLookupByLibrary.simpleMessage(
       "التحفّظ على هذا القرار؟",
     ),
     "rdReserveWhy": MessageLookupByLibrary.simpleMessage("ما سبب تحفّظك؟"),
     "rdReserved": MessageLookupByLibrary.simpleMessage("تم تسجيل تحفّظك"),
-    "rdSubsL": m184,
+    "rdSubsL": m191,
     "rdThisOne": MessageLookupByLibrary.simpleMessage("هذه اللجنة"),
     "rdTitleL": MessageLookupByLibrary.simpleMessage("العنوان"),
-    "rdToAnswerN": m185,
-    "rdToName": m186,
-    "rdTotalN": m187,
+    "rdToAnswerN": m192,
+    "rdToName": m193,
+    "rdTotalN": m194,
     "rdUnderReview": MessageLookupByLibrary.simpleMessage("قيد المراجعة"),
     "rdUnpublished": MessageLookupByLibrary.simpleMessage("غير منشور"),
     "rdWaitParent": MessageLookupByLibrary.simpleMessage(
@@ -2660,7 +2746,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "rdYouApproved": MessageLookupByLibrary.simpleMessage("اعتمدته"),
     "rdYouRejected": MessageLookupByLibrary.simpleMessage("رفضته"),
     "rdYourAnswer": MessageLookupByLibrary.simpleMessage("ردّك"),
-    "rdYourReason": m188,
+    "rdYourReason": m195,
     "rdYourRes": MessageLookupByLibrary.simpleMessage("تحفّظك"),
     "rePassword": MessageLookupByLibrary.simpleMessage("تأكيد كلمة المرور"),
     "readOnly": MessageLookupByLibrary.simpleMessage("للقراءة فقط"),
@@ -2720,7 +2806,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "أتذكر كلمة المرور",
     ),
     "removeAttachment": MessageLookupByLibrary.simpleMessage("إزالة الملف"),
-    "reportGeneratedAt": m189,
+    "reportGeneratedAt": m196,
     "reportUnavailable": MessageLookupByLibrary.simpleMessage(
       "التقرير غير متاح",
     ),
@@ -2742,7 +2828,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "reservationWithdrawn": MessageLookupByLibrary.simpleMessage(
       "تم سحب تحفّظك",
     ),
-    "reservationsCount": m190,
+    "reservationsCount": m197,
     "reserveHint": MessageLookupByLibrary.simpleMessage("ما سبب تحفّظك؟"),
     "reserveOnDecision": MessageLookupByLibrary.simpleMessage("تحفّظ"),
     "reserveTitle": MessageLookupByLibrary.simpleMessage(
@@ -2751,7 +2837,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "reset_password": MessageLookupByLibrary.simpleMessage(
       "إعادة تعيين كلمة المرور",
     ),
-    "respondedBy": m191,
+    "respondedBy": m198,
     "responseNoteHint": MessageLookupByLibrary.simpleMessage(
       "ملاحظة للجنة الفرعية (اختياري)",
     ),
@@ -2765,7 +2851,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "reviews": MessageLookupByLibrary.simpleMessage("التقييمات"),
     "revokeDelegation": MessageLookupByLibrary.simpleMessage("سحب"),
-    "revokeDelegationFromMe": m192,
+    "revokeDelegationFromMe": m199,
     "revokeDelegationTitle": MessageLookupByLibrary.simpleMessage(
       "سحب هذا التفويض؟",
     ),
@@ -2774,14 +2860,14 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "rpApprovedCirc": MessageLookupByLibrary.simpleMessage("معتمدة بالتمرير"),
     "rpAtRisk": MessageLookupByLibrary.simpleMessage("معرّضون للتجاوز"),
-    "rpAtRiskN": m193,
+    "rpAtRiskN": m200,
     "rpAttendance": MessageLookupByLibrary.simpleMessage("نسبة الحضور"),
     "rpCarriedOut": MessageLookupByLibrary.simpleMessage("نسبة التنفيذ"),
     "rpCircsTab": MessageLookupByLibrary.simpleMessage("بالتمرير"),
     "rpDecisionsTab": MessageLookupByLibrary.simpleMessage("القرارات"),
     "rpDoneYear": MessageLookupByLibrary.simpleMessage("منجزة هذا العام"),
     "rpDueWeek": MessageLookupByLibrary.simpleMessage("تستحق هذا الأسبوع"),
-    "rpHeldN": m194,
+    "rpHeldN": m201,
     "rpMeetingsHeld": MessageLookupByLibrary.simpleMessage(
       "الاجتماعات المنعقدة",
     ),
@@ -2804,17 +2890,17 @@ class MessageLookup extends MessageLookupByLibrary {
       "لا أحد قريب من حد الغياب",
     ),
     "rpOpenTasks": MessageLookupByLibrary.simpleMessage("مهام مفتوحة"),
-    "rpOpenTasksN": m195,
+    "rpOpenTasksN": m202,
     "rpOverdueDecisions": MessageLookupByLibrary.simpleMessage("قرارات متأخرة"),
-    "rpOverdueDue": m196,
+    "rpOverdueDue": m203,
     "rpOverdueTasks": MessageLookupByLibrary.simpleMessage("مهام متأخرة"),
     "rpPerMember": MessageLookupByLibrary.simpleMessage("المهام لكل عضو"),
     "rpPrevYear": MessageLookupByLibrary.simpleMessage("السنة السابقة"),
     "rpSections": MessageLookupByLibrary.simpleMessage("أقسام التقرير"),
-    "rpTasksOverdueTail": m197,
-    "rpTasksSub": m198,
+    "rpTasksOverdueTail": m204,
+    "rpTasksSub": m205,
     "rpThisWeek": MessageLookupByLibrary.simpleMessage("هذا الأسبوع"),
-    "rpVsMinimum": m199,
+    "rpVsMinimum": m206,
     "rpYear": MessageLookupByLibrary.simpleMessage("السنة"),
     "rpYourAttendance": MessageLookupByLibrary.simpleMessage("حضورك هذا العام"),
     "rpYourTasks": MessageLookupByLibrary.simpleMessage("مهامك في هذه اللجنة"),
@@ -2871,7 +2957,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "showLess": MessageLookupByLibrary.simpleMessage("عرض أقل"),
     "showMore": MessageLookupByLibrary.simpleMessage("عرض المزيد"),
     "showPassword": MessageLookupByLibrary.simpleMessage("إظهار"),
-    "showSubItems": m200,
+    "showSubItems": m207,
     "siCodeSub": MessageLookupByLibrary.simpleMessage(
       "أرسلنا رمزاً من 6 أرقام برسالة نصية إلى",
     ),
@@ -2975,7 +3061,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "stSaved": MessageLookupByLibrary.simpleMessage("تم حفظ التغييرات"),
     "stSavingPhoto": MessageLookupByLibrary.simpleMessage("جارٍ حفظ صورتك…"),
-    "stVersion": m201,
+    "stVersion": m208,
     "startDate": MessageLookupByLibrary.simpleMessage("تاريخ البدء"),
     "startedAt": MessageLookupByLibrary.simpleMessage("بدأ الساعة"),
     "statement": MessageLookupByLibrary.simpleMessage("بيان"),
@@ -2984,7 +3070,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "statusPending": MessageLookupByLibrary.simpleMessage("قيد الانتظار"),
     "stopShare": MessageLookupByLibrary.simpleMessage("إيقاف المشاركة"),
     "subCategories": MessageLookupByLibrary.simpleMessage("تصنيفات فرعية"),
-    "subCommitteesCount": m202,
+    "subCommitteesCount": m209,
     "subTitleDeleteAccount": MessageLookupByLibrary.simpleMessage(
       "سوف يتم حذف الحساب بجميع البيانات والكورسات",
     ),
@@ -3017,9 +3103,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "taskInProgress": MessageLookupByLibrary.simpleMessage("قيد التنفيذ"),
     "taskOnHold": MessageLookupByLibrary.simpleMessage("معلّقة"),
     "tasks": MessageLookupByLibrary.simpleMessage("المهام"),
-    "tasksCount": m203,
-    "tasksDoneOf": m204,
-    "tasksOf": m205,
+    "tasksCount": m210,
+    "tasksDoneOf": m211,
+    "tasksOf": m212,
     "tbAccount": MessageLookupByLibrary.simpleMessage("الحساب"),
     "tbCollapse": MessageLookupByLibrary.simpleMessage("طي القائمة"),
     "tbCommittees": MessageLookupByLibrary.simpleMessage("اللجان"),
@@ -3037,7 +3123,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "themeSystemNote": MessageLookupByLibrary.simpleMessage(
       "يتبع إعداد جهازك.",
     ),
-    "toCommittee": m206,
+    "toCommittee": m213,
     "toLabel": MessageLookupByLibrary.simpleMessage("إلى"),
     "today": MessageLookupByLibrary.simpleMessage("اليوم"),
     "trackingOrder": MessageLookupByLibrary.simpleMessage("تتبع الطلب"),
@@ -3061,8 +3147,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "voteUnit": MessageLookupByLibrary.simpleMessage("صوتاً"),
     "voters": MessageLookupByLibrary.simpleMessage("الناخبون"),
     "votes": MessageLookupByLibrary.simpleMessage("الأصوات"),
-    "votesCount": m207,
-    "votesPending": m208,
+    "votesCount": m214,
+    "votesPending": m215,
     "votesTitle": MessageLookupByLibrary.simpleMessage("التصويتات"),
     "votingEnded": MessageLookupByLibrary.simpleMessage("انتهى التصويت"),
     "vtAwaiting": MessageLookupByLibrary.simpleMessage("بانتظار صوتك"),
@@ -3095,7 +3181,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "vtNoVoters": MessageLookupByLibrary.simpleMessage("لم يختره أحد"),
     "vtNotYet": MessageLookupByLibrary.simpleMessage("لم يُفتح بعد"),
     "vtOpen": MessageLookupByLibrary.simpleMessage("مفتوح"),
-    "vtOpenedAt": m209,
+    "vtOpenedAt": m216,
     "vtPassed": MessageLookupByLibrary.simpleMessage("ناجح"),
     "vtPolls": MessageLookupByLibrary.simpleMessage("الاستطلاعات"),
     "vtPublished": MessageLookupByLibrary.simpleMessage("النتائج المنشورة"),
@@ -3114,7 +3200,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "vtVote": MessageLookupByLibrary.simpleMessage("تصويت"),
     "vtVoteUnit": MessageLookupByLibrary.simpleMessage("صوتاً"),
     "vtVoted": MessageLookupByLibrary.simpleMessage("أدليت بصوتك"),
-    "vtVotedN": m210,
+    "vtVotedN": m217,
     "vtVotersLoadFail": MessageLookupByLibrary.simpleMessage(
       "تعذّر تحميل المصوّتين.",
     ),
@@ -3148,12 +3234,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "سحب اقتراح هذا الضيف؟",
     ),
     "workload": MessageLookupByLibrary.simpleMessage("الأعباء"),
-    "workloadDoneCount": m211,
-    "workloadDueSoonCount": m212,
+    "workloadDoneCount": m218,
+    "workloadDueSoonCount": m219,
     "workloadOpen": MessageLookupByLibrary.simpleMessage("مفتوحة"),
-    "workloadOpenCount": m213,
+    "workloadOpenCount": m220,
     "workloadOverdue": MessageLookupByLibrary.simpleMessage("متأخرة"),
-    "workloadOverdueCount": m214,
+    "workloadOverdueCount": m221,
     "workloadSubtitle": MessageLookupByLibrary.simpleMessage("المهام لكل عضو"),
     "workloadUnassigned": MessageLookupByLibrary.simpleMessage("غير مسندة"),
     "workloadUnavailable": MessageLookupByLibrary.simpleMessage(
@@ -3170,7 +3256,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "you": MessageLookupByLibrary.simpleMessage("أنت"),
     "youApproved": MessageLookupByLibrary.simpleMessage("اعتمدته"),
     "youRejected": MessageLookupByLibrary.simpleMessage("رفضته"),
-    "youVotedCanChange": m215,
+    "youVotedCanChange": m222,
     "yourAbsenceRequest": MessageLookupByLibrary.simpleMessage("طلب اعتذارك"),
     "yourAddress": MessageLookupByLibrary.simpleMessage("عنوانك"),
     "yourAnswer": MessageLookupByLibrary.simpleMessage("ردّك"),
@@ -3187,6 +3273,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "yourPhone": MessageLookupByLibrary.simpleMessage("رقم هاتفك"),
     "yourReservation": MessageLookupByLibrary.simpleMessage("تحفّظك"),
     "yourVote": MessageLookupByLibrary.simpleMessage("صوتك"),
-    "yourVoteIs": m216,
+    "yourVoteIs": m223,
   };
 }

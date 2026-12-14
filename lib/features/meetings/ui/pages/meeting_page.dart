@@ -1,5 +1,4 @@
 import 'package:collection/collection.dart';
-import 'package:drawable_text/drawable_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -10,7 +9,6 @@ import 'package:mms/core/strings/enum_manager.dart';
 import 'package:mms/core/util/snack_bar_message.dart';
 import 'package:mms/core/widgets/ds/ds.dart';
 import 'package:mms/core/widgets/in_app_notification.dart';
-import 'package:mms/core/widgets/mc/mc.dart';
 import 'package:mms/core/widgets/small_widgets.dart';
 import 'package:mms/features/absence/ui/widgets/absence_requests_section.dart';
 import 'package:mms/features/agenda_request/bloc/my_agenda_requests_cubit/my_agenda_requests_cubit.dart';
@@ -32,7 +30,7 @@ import 'package:mms/features/interest/ui/widgets/interest_widgets.dart';
 import 'package:mms/features/meeting_hub/bloc/meeting_hub_cubit/meeting_hub_cubit.dart';
 import 'package:mms/features/meeting_hub/ui/widgets/hub_widgets.dart';
 import 'package:mms/features/meeting_live/bloc/meeting_live_cubit/meeting_live_cubit.dart';
-import 'package:mms/features/meeting_live/ui/widgets/live_view.dart';
+import 'package:mms/features/meeting_live/ui/widgets/live_screen.dart';
 import 'package:mms/features/meetings/bloc/add_absence_cubit/add_absence_cubit.dart';
 import 'package:mms/features/meetings/bloc/meeting_cubit/meeting_cubit.dart';
 import 'package:mms/features/meetings/data/response/meetings_response.dart';
@@ -69,12 +67,14 @@ class _MeetingPageState extends State<MeetingPage> with WidgetsBindingObserver {
 
   MeetingLiveCubit get _liveCubit => context.read<MeetingLiveCubit>();
 
-  /// Whether the online call panel is open ("Join" opens it).
-  final _callOpen = ValueNotifier(false);
+  /// Phones: whether the online call covers the live screen ("Join" opens it).
+  bool _callOpen = false;
+
+  /// While the meeting runs, back on the live screen shows the meeting's details.
+  bool _details = false;
 
   /// The topic of a vote that was just opened (the toast on the live view).
   String? _voteTopic;
-  int _voteSeq = 0;
 
   /// The live state is followed only while the meeting is running.
   void _syncLive(Meeting meeting) {
@@ -119,7 +119,6 @@ class _MeetingPageState extends State<MeetingPage> with WidgetsBindingObserver {
   void dispose() {
     InAppNotification.hide();
     PipService.disarm();
-    _callOpen.dispose();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -189,7 +188,6 @@ class _MeetingPageState extends State<MeetingPage> with WidgetsBindingObserver {
                 int.tryParse('${message.data['status']}') == 1) {
               setState(() {
                 _voteTopic = '${message.data['topic'] ?? ''}';
-                _voteSeq++;
               });
               return;
             }
@@ -212,7 +210,8 @@ class _MeetingPageState extends State<MeetingPage> with WidgetsBindingObserver {
           builder: (context, state) {
             final m = state.result;
             if (state.loading && m.id.isEmpty) return const _MeetingSkeleton();
-            return _screen(context, m, state.loading);
+            if (m.status != MeetingStatus.running) return _screen(context, m, state.loading);
+            return _running(context, m, state.loading);
           },
         ),
       ),
@@ -257,26 +256,10 @@ class _MeetingPageState extends State<MeetingPage> with WidgetsBindingObserver {
       canJoin: joinable,
       canShowQr: CheckInCodeEntry.showsFor(m),
       canAbsence: AbsentWidget.showsFor(m),
-      live: running
-          ? LiveView(
-              meeting: m,
-              toast: _voteTopic == null
-                  ? null
-                  : LiveVoteToast(
-                      key: ValueKey(_voteSeq),
-                      topic: _voteTopic!,
-                      onVote: () {
-                        setState(() => _voteTopic = null);
-                        _openVotes();
-                      },
-                      onDone: () => setState(() => _voteTopic = null),
-                    ),
-            )
-          : null,
-      dock: running ? _VideoCall(open: _callOpen) : null,
+      live: running ? _BackToLive(onTap: () => setState(() => _details = false)) : null,
       actions: MeetingActions(
         onCheckIn: () => _checkIn(m),
-        onJoin: running ? () => _callOpen.value = true : null,
+        onJoin: running ? _openCall : null,
         onShowQr: () => context.pushNamed(RouteName.checkInCode, queryParameters: {RouteParam.id: m.id}),
         onVotes: _openVotes,
         onAbsence: (reason) => _sendAbsence(m, reason),
@@ -288,6 +271,82 @@ class _MeetingPageState extends State<MeetingPage> with WidgetsBindingObserver {
         },
       ),
       partBuilder: (context, part) => _part(context, m, part),
+    );
+  }
+
+  void _openCall() => setState(() {
+    _details = false;
+    _callOpen = true;
+  });
+
+  /// "Live · 38 min" for the call's header.
+  String? _liveFor(Meeting m) {
+    final from = m.fromDate?.toLocal();
+    if (from == null) return null;
+    final mins = DateTime.now().difference(from).inMinutes;
+    return mins < 0 ? null : meetingDuration(context, Duration(minutes: mins));
+  }
+
+  LiveKitPage _call(Meeting m, {required bool open, bool pane = false}) => LiveKitPage(
+    isOpen: open,
+    pane: pane,
+    link: m.onlineMeetingUrl,
+    token: m.joinToken,
+    title: m.title,
+    live: _liveFor(m),
+    onMinimize: () => setState(() => _callOpen = false),
+  );
+
+  /// The running meeting: the live screen (N5, TN6) with the call, or the
+  /// details. The call stays mounted so its permission listener keeps working.
+  Widget _running(BuildContext context, Meeting m, bool loading) {
+    final wide = DsLayout.isWide(context);
+    final joinable = m.mode != MeetingMode.inPerson && (m.mode != null || m.onlineMeetingUrl.isNotEmpty);
+    final connected = context.watch<RoomCubit>().state.result.connectionState.isConnected;
+    final hub = context.watch<MeetingHubCubit>().state.status;
+    final me = m.attendeesList.firstWhereOrNull((e) => e.partyId == AppProvider.getParty.id);
+    final paneCall = wide && !_details && joinable;
+    final Widget body = _details
+        ? _screen(context, m, loading)
+        : LiveScreen(
+            meeting: m,
+            offline: hub == HubStatus.disconnected,
+            callConnected: connected,
+            callPane: paneCall ? _call(m, open: true, pane: true) : null,
+            showQr: CheckInCodeEntry.showsFor(m) && (m.callerMembershipType?.isSecretary ?? false),
+            checkIn: CheckInCard.showsFor(m) && me?.checkedInAt == null,
+            voteTopic: _voteTopic,
+            actions: LiveActions(
+              onBack: () => setState(() => _details = true),
+              onVotes: () {
+                setState(() => _voteTopic = null);
+                _openVotes();
+              },
+              onCheckIn: () => _checkIn(m),
+              onShowQr: () => context.pushNamed(RouteName.checkInCode, queryParameters: {RouteParam.id: m.id}),
+              onOpenCall: joinable && !wide ? _openCall : null,
+              onRetry: _hubCubit.retry,
+              onDismissVote: () => setState(() => _voteTopic = null),
+            ),
+          );
+    if (paneCall) return body;
+    final open = _callOpen && !wide && !_details;
+    return PopScope(
+      canPop: !open,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && open) setState(() => _callOpen = false);
+      },
+      child: Stack(
+        children: [
+          Positioned.fill(child: body),
+          Positioned.fill(
+            child: IgnorePointer(
+              ignoring: !open,
+              child: _call(m, open: open),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -439,212 +498,26 @@ class _AgendaItemPart extends StatelessWidget {
   }
 }
 
-class _VideoCall extends StatefulWidget {
-  const _VideoCall({required this.open});
+/// While the meeting runs, on its details: back to the live screen.
+class _BackToLive extends StatelessWidget {
+  const _BackToLive({required this.onTap});
 
-  /// Shared with the page so the pass's "Join" can open the panel.
-  final ValueNotifier<bool> open;
-
-  @override
-  State<_VideoCall> createState() => _VideoCallState();
-}
-
-class _VideoCallState extends State<_VideoCall> {
-  bool get isOpen => widget.open.value;
-
-  set isOpen(bool v) => widget.open.value = v;
-
-  void _changed() {
-    if (mounted) setState(() {});
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    widget.open.addListener(_changed);
-  }
-
-  @override
-  void didUpdateWidget(covariant _VideoCall oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.open != widget.open) {
-      oldWidget.open.removeListener(_changed);
-      widget.open.addListener(_changed);
-    }
-  }
-
-  @override
-  void dispose() {
-    widget.open.removeListener(_changed);
-    super.dispose();
-  }
-
-  /// Status chip of the online panel, derived from the room state only.
-  (String, McTone) _status(BuildContext context, RoomInitial room) {
-    final s = S.of(context);
-    final local = room.result.localParticipant;
-    if (!room.result.connectionState.isConnected || local == null) return (s.lvNotConnected, McTone.muted);
-    if (local.permissions.isSuspend) return (s.lvSuspended, McTone.warn);
-    if (!local.permissions.canPublish) return (s.lvListenOnly, McTone.warn);
-    return (s.lvConnected, McTone.ok);
-  }
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final c = context.mc;
+    final c = context.ds;
     final s = S.of(context);
-    return BlocBuilder<MeetingCubit, MeetingInitial>(
-      builder: (context, state) {
-        // The chair and the secretary get the host token (mute, remove, share).
-        final isHost = state.result.callerMembershipType?.isLead ?? false;
-
-        return BlocBuilder<RoomCubit, RoomInitial>(
-          builder: (context, room) {
-            final connected = room.result.connectionState.isConnected;
-            final inCall = connected ? room.result.remoteParticipants.length + 1 : 0;
-            final (label, tone) = _status(context, room);
-
-            return Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (!isOpen)
-                  // Collapsed: the dark dock (`.dock6`).
-                  SafeArea(
-                    top: false,
-                    minimum: const EdgeInsets.only(bottom: 12),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
-                      child: Container(
-                        padding: const EdgeInsetsDirectional.fromSTEB(12, 12, 12, 12),
-                        decoration: BoxDecoration(
-                          color: c.hero,
-                          borderRadius: BorderRadius.circular(22),
-                          boxShadow: c.shadowLg,
-                        ),
-                        child: Row(
-                          children: [
-                            Container(
-                              width: 44,
-                              height: 44,
-                              decoration: BoxDecoration(color: c.heroChip, borderRadius: BorderRadius.circular(14)),
-                              alignment: Alignment.center,
-                              child: McIcon(Symbols.videocam_rounded, color: c.heroInk, fill: true),
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  DrawableText(
-                                    text: s.lvOnline,
-                                    size: 14.5,
-                                    fontWeight: FontWeight.w700,
-                                    color: c.heroInk,
-                                    maxLines: 1,
-                                  ),
-                                  DrawableText(
-                                    text: connected ? s.lvInCall(inCall) : s.lvNotJoined,
-                                    size: 12,
-                                    color: c.heroMuted,
-                                    maxLines: 1,
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            Material(
-                              color: c.heroBtn,
-                              borderRadius: BorderRadius.circular(99),
-                              child: InkWell(
-                                borderRadius: BorderRadius.circular(99),
-                                onTap: () => setState(() => isOpen = true),
-                                child: Container(
-                                  height: 44,
-                                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                                  alignment: Alignment.center,
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      McIcon(
-                                        connected ? Symbols.open_in_full_rounded : Symbols.video_call_rounded,
-                                        size: 18,
-                                        color: c.heroBtnInk,
-                                      ),
-                                      const SizedBox(width: 6),
-                                      DrawableText(
-                                        text: connected ? s.lvOpen : (isHost ? s.lvJoinHost : s.lvJoin),
-                                        size: 13.5,
-                                        fontWeight: FontWeight.w700,
-                                        color: c.heroBtnInk,
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  )
-                else
-                  // Open: collapse, title and the call's state.
-                  Container(
-                    padding: const EdgeInsetsDirectional.fromSTEB(6, 8, 16, 4),
-                    decoration: BoxDecoration(
-                      color: c.surf,
-                      borderRadius: const BorderRadius.vertical(top: Radius.circular(22)),
-                      boxShadow: c.shadowLg,
-                    ),
-                    child: Row(
-                      children: [
-                        IconButton(
-                          tooltip: s.lvCollapse,
-                          constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
-                          onPressed: () => setState(() => isOpen = false),
-                          icon: McIcon(Symbols.keyboard_arrow_down_rounded, color: c.ink2),
-                        ),
-                        Expanded(
-                          child: DrawableText(
-                            text: s.lvOnline,
-                            size: 15.5,
-                            fontWeight: FontWeight.w700,
-                            color: c.ink,
-                            maxLines: 1,
-                          ),
-                        ),
-                        Flexible(
-                          child: Wrap(
-                            spacing: 6,
-                            runSpacing: 4,
-                            alignment: WrapAlignment.end,
-                            children: [
-                              if (isHost) McChip(s.lvHost, tone: McTone.p, icon: Symbols.star_rounded),
-                              if (connected)
-                                McChip(s.lvInCall(inCall), tone: McTone.muted, icon: Symbols.group_rounded),
-                              McChip(label, tone: tone, dot: true),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                // The LiveKit panel stays mounted (same as before) and shows itself when open.
-                Container(
-                  color: c.surf,
-                  padding: isOpen ? const EdgeInsets.fromLTRB(16, 4, 16, 16) : EdgeInsets.zero,
-                  child: LiveKitPage(
-                    isOpen: isOpen,
-                    link: state.result.onlineMeetingUrl,
-                    token: state.result.joinToken,
-                  ),
-                ),
-              ],
-            );
-          },
-        );
-      },
+    return DsRowGroup(
+      children: [
+        DsListRow(
+          leading: const DsPulseDot(),
+          title: s.lxBackToLive,
+          subtitle: s.lxBackToLiveSub,
+          titleColor: c.live,
+          onTap: onTap,
+        ),
+      ],
     );
   }
 }

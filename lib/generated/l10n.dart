@@ -14816,6 +14816,446 @@ class S {
   String get ciCodeTitleQr {
     return Intl.message('Room code', name: 'ciCodeTitleQr', desc: '', args: []);
   }
+
+  /// `Video call`
+  String get lxVideo {
+    return Intl.message('Video call', name: 'lxVideo', desc: '', args: []);
+  }
+
+  /// `Chair controls`
+  String get lxControls {
+    return Intl.message(
+      'Chair controls',
+      name: 'lxControls',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Agenda`
+  String get lxAgenda {
+    return Intl.message('Agenda', name: 'lxAgenda', desc: '', args: []);
+  }
+
+  /// `This meeting is in the room only`
+  String get lxRoomOnly {
+    return Intl.message(
+      'This meeting is in the room only',
+      name: 'lxRoomOnly',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{present} of {total} present`
+  String lxPresent(Object present, Object total) {
+    return Intl.message(
+      '$present of $total present',
+      name: 'lxPresent',
+      desc: '',
+      args: [present, total],
+    );
+  }
+
+  /// `Live updates stopped`
+  String get lxOffline {
+    return Intl.message(
+      'Live updates stopped',
+      name: 'lxOffline',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Retry`
+  String get lxRetry {
+    return Intl.message('Retry', name: 'lxRetry', desc: '', args: []);
+  }
+
+  /// `A vote just opened: {topic}`
+  String lxVoteOpened(Object topic) {
+    return Intl.message(
+      'A vote just opened: $topic',
+      name: 'lxVoteOpened',
+      desc: '',
+      args: [topic],
+    );
+  }
+
+  /// `Vote now`
+  String get lxVoteNow {
+    return Intl.message('Vote now', name: 'lxVoteNow', desc: '', args: []);
+  }
+
+  /// `Vote open`
+  String get lxVoteOpen {
+    return Intl.message('Vote open', name: 'lxVoteOpen', desc: '', args: []);
+  }
+
+  /// `Show the hall QR so members can check in`
+  String get lxHallQr {
+    return Intl.message(
+      'Show the hall QR so members can check in',
+      name: 'lxHallQr',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You haven’t checked in to the hall`
+  String get lxCheckIn {
+    return Intl.message(
+      'You haven’t checked in to the hall',
+      name: 'lxCheckIn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Waiting to speak · {count}`
+  String lxQueue(Object count) {
+    return Intl.message(
+      'Waiting to speak · $count',
+      name: 'lxQueue',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Next`
+  String get lxNext {
+    return Intl.message('Next', name: 'lxNext', desc: '', args: []);
+  }
+
+  /// `Pause`
+  String get lxPause {
+    return Intl.message('Pause', name: 'lxPause', desc: '', args: []);
+  }
+
+  /// `Resume`
+  String get lxResume {
+    return Intl.message('Resume', name: 'lxResume', desc: '', args: []);
+  }
+
+  /// `Next item`
+  String get lxNextItem {
+    return Intl.message('Next item', name: 'lxNextItem', desc: '', args: []);
+  }
+
+  /// `You have the floor`
+  String get lxYourTurn {
+    return Intl.message(
+      'You have the floor',
+      name: 'lxYourTurn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Time left for you`
+  String get lxYourTurnSub {
+    return Intl.message(
+      'Time left for you',
+      name: 'lxYourTurnSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The chair will end your turn`
+  String get lxYourTurnNoLimit {
+    return Intl.message(
+      'The chair will end your turn',
+      name: 'lxYourTurnNoLimit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{place, plural, =1{You’re next} =2{You’re 2nd in line} other{You’re number {place} in line}}`
+  String lxPlace(num place) {
+    return Intl.plural(
+      place,
+      one: 'You’re next',
+      two: 'You’re 2nd in line',
+      other: 'You’re number $place in line',
+      name: 'lxPlace',
+      desc: '',
+      args: [place],
+    );
+  }
+
+  /// `Your request was sent`
+  String get lxRequestSent {
+    return Intl.message(
+      'Your request was sent',
+      name: 'lxRequestSent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We’ll let you know when it’s your turn`
+  String get lxPlaceSub {
+    return Intl.message(
+      'We’ll let you know when it’s your turn',
+      name: 'lxPlaceSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Point of order`
+  String get lxPointOfOrder {
+    return Intl.message(
+      'Point of order',
+      name: 'lxPointOfOrder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Ask to speak`
+  String get lxAsk {
+    return Intl.message('Ask to speak', name: 'lxAsk', desc: '', args: []);
+  }
+
+  /// `Choose the item on screen`
+  String get lxPickItem {
+    return Intl.message(
+      'Choose the item on screen',
+      name: 'lxPickItem',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add 1 minute`
+  String get lxAddMinute {
+    return Intl.message(
+      'Add 1 minute',
+      name: 'lxAddMinute',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Take off 1 minute`
+  String get lxTakeMinute {
+    return Intl.message(
+      'Take off 1 minute',
+      name: 'lxTakeMinute',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reset the item's time`
+  String get lxResetTimer {
+    return Intl.message(
+      'Reset the item\'s time',
+      name: 'lxResetTimer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Take the item off screen`
+  String get lxClearItem {
+    return Intl.message(
+      'Take the item off screen',
+      name: 'lxClearItem',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Next speaker`
+  String get lxNextSpeaker {
+    return Intl.message(
+      'Next speaker',
+      name: 'lxNextSpeaker',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `End this speaker's turn`
+  String get lxEndSpeaker {
+    return Intl.message(
+      'End this speaker\'s turn',
+      name: 'lxEndSpeaker',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Time for each speaker`
+  String get lxSpeakerLimit {
+    return Intl.message(
+      'Time for each speaker',
+      name: 'lxSpeakerLimit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No limit`
+  String get lxNoLimit {
+    return Intl.message('No limit', name: 'lxNoLimit', desc: '', args: []);
+  }
+
+  /// `Live · {duration}`
+  String lxLiveFor(Object duration) {
+    return Intl.message(
+      'Live · $duration',
+      name: 'lxLiveFor',
+      desc: '',
+      args: [duration],
+    );
+  }
+
+  /// `Item {index} of {total}`
+  String lxItemOf(Object index, Object total) {
+    return Intl.message(
+      'Item $index of $total',
+      name: 'lxItemOf',
+      desc: '',
+      args: [index, total],
+    );
+  }
+
+  /// `On screen`
+  String get lxOnScreen {
+    return Intl.message('On screen', name: 'lxOnScreen', desc: '', args: []);
+  }
+
+  /// `You`
+  String get lxYou {
+    return Intl.message('You', name: 'lxYou', desc: '', args: []);
+  }
+
+  /// `Speaking now`
+  String get lxSpeakingNow {
+    return Intl.message(
+      'Speaking now',
+      name: 'lxSpeakingNow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Waiting to speak`
+  String get lxWaiting {
+    return Intl.message(
+      'Waiting to speak',
+      name: 'lxWaiting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Give floor`
+  String get lxGiveFloor {
+    return Intl.message('Give floor', name: 'lxGiveFloor', desc: '', args: []);
+  }
+
+  /// `Skip for now`
+  String get lxSkip {
+    return Intl.message('Skip for now', name: 'lxSkip', desc: '', args: []);
+  }
+
+  /// `Remove from the line`
+  String get lxRemove {
+    return Intl.message(
+      'Remove from the line',
+      name: 'lxRemove',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Back to meeting`
+  String get lxBackToMeeting {
+    return Intl.message(
+      'Back to meeting',
+      name: 'lxBackToMeeting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count, plural, =1{Only you in the call} other{{count} in the call}}`
+  String lxInCall(num count) {
+    return Intl.plural(
+      count,
+      one: 'Only you in the call',
+      other: '$count in the call',
+      name: 'lxInCall',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Not joined yet`
+  String get lxNotJoined {
+    return Intl.message(
+      'Not joined yet',
+      name: 'lxNotJoined',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Microphone`
+  String get lxMic {
+    return Intl.message('Microphone', name: 'lxMic', desc: '', args: []);
+  }
+
+  /// `Camera`
+  String get lxCamera {
+    return Intl.message('Camera', name: 'lxCamera', desc: '', args: []);
+  }
+
+  /// `Share screen`
+  String get lxShare {
+    return Intl.message('Share screen', name: 'lxShare', desc: '', args: []);
+  }
+
+  /// `Ask to speak`
+  String get lxHand {
+    return Intl.message('Ask to speak', name: 'lxHand', desc: '', args: []);
+  }
+
+  /// `More`
+  String get lxMore {
+    return Intl.message('More', name: 'lxMore', desc: '', args: []);
+  }
+
+  /// `Leave call`
+  String get lxLeave {
+    return Intl.message('Leave call', name: 'lxLeave', desc: '', args: []);
+  }
+
+  /// `The meeting is live`
+  String get lxBackToLive {
+    return Intl.message(
+      'The meeting is live',
+      name: 'lxBackToLive',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Back to the live view`
+  String get lxBackToLiveSub {
+    return Intl.message(
+      'Back to the live view',
+      name: 'lxBackToLiveSub',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

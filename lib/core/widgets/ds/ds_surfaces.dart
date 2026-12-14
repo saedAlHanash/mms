@@ -165,9 +165,13 @@ class DsTopBar extends StatelessWidget implements PreferredSizeWidget {
     this.showBack = true,
     this.onBack,
     this.background,
+    this.middle,
   });
 
   final String? title;
+
+  /// In place of [title] (the live pill).
+  final Widget? middle;
 
   /// The page colour by default; screens on the surface pass it here.
   final Color? background;
@@ -196,7 +200,7 @@ class DsTopBar extends StatelessWidget implements PreferredSizeWidget {
             child: NavigationToolbar(
               leading: start,
               middle: title == null
-                  ? null
+                  ? middle
                   : Semantics(
                       header: true,
                       child: Text(

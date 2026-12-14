@@ -1,38 +1,51 @@
 import 'dart:async';
-import 'package:mms/core/theme/mc_colors.dart';
 
-import 'package:drawable_text/drawable_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:image_multi_type/image_multi_type.dart';
 import 'package:livekit_client/livekit_client.dart';
 import 'package:mms/core/api_manager/api_service.dart';
 import 'package:mms/core/extensions/extensions.dart';
+import 'package:mms/core/widgets/ds/ds.dart';
+import 'package:mms/features/room/ui/widgets/call_view.dart';
 import 'package:mms/core/strings/enum_manager.dart';
-import 'package:mms/core/util/my_style.dart';
 import 'package:mms/core/util/shared_preferences.dart';
-import 'package:mms/core/widgets/my_button.dart';
-import 'package:mms/core/widgets/my_text_form_widget.dart';
 import 'package:mms/features/check_in/bloc/check_in_cubit/check_in_cubit.dart';
 import 'package:mms/features/meetings/data/response/meetings_response.dart';
 import 'package:mms/features/room/bloc/user_control_cubit/user_control_cubit.dart';
 
 import 'package:mms/generated/l10n.dart';
-import 'package:mms/services/app_info_service.dart';
 import 'package:mms/features/meetings/bloc/meeting_cubit/meeting_cubit.dart';
 import 'package:mms/features/room/bloc/room_cubit/room_cubit.dart';
 import 'package:mms/features/room/bloc/my_status_cubit/my_status_cubit.dart';
 import 'package:mms/features/room/ui/widgets/controls.dart';
 import 'package:mms/features/room/ui/widgets/users/dynamic_user.dart';
-import 'package:mms/features/room/ui/widgets/video_widget.dart';
 
 class LiveKitPage extends StatefulWidget {
-  const LiveKitPage({super.key, required this.isOpen, required this.link, required this.token});
+  const LiveKitPage({
+    super.key,
+    required this.isOpen,
+    required this.link,
+    required this.token,
+    this.title = '',
+    this.live,
+    this.onMinimize,
+    this.pane = false,
+  });
 
   final bool isOpen;
   final String link;
   final String token;
+
+  /// The meeting's title and how long it has run, for the call's header.
+  final String title;
+  final String? live;
+
+  /// Back to the meeting (phones); the call keeps running.
+  final VoidCallback? onMinimize;
+
+  /// Tablets: the call fills the live screen's end pane (no header).
+  final bool pane;
 
   @override
   State<LiveKitPage> createState() => _LiveKitPageState();
@@ -144,71 +157,84 @@ onlineMeetingUrl: ${result.onlineMeetingUrl}
                     break;
                 }
               },
-              child: SafeArea(
-                child: AnimatedSize(
-                  duration: const Duration(milliseconds: 300),
-                  child: !widget.isOpen
-                      ? 0.0.verticalSpace
-                      : Container(
-                          alignment: Alignment.center,
-                          constraints: BoxConstraints(minHeight: 0.2.sh, maxHeight: 0.4.sh, minWidth: 1.0.sw),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: .stretch,
-                            children: [
-                              if (state.result.connectionState.isDisconnected) ...[
-                                DrawableText(
-                                  text: S.of(context).joinOnlineHint,
-                                  size: 14.0.sp,
-                                  color: context.mc.ink2,
-                                  matchParent: true,
-                                ),
-                                // MyTextFormOutLineWidget(
-                                //   label: 'Token',
-                                //   controller: controller,
-                                //   icon: IconButton(
-                                //     onPressed: () {
-                                //       getToken();
-                                //     },
-                                //     icon: ImageMultiType(url: Icons.generating_tokens),
-                                //   ),
-                                // ),
-                                12.0.verticalSpace,
-                                MyButton(
-                                  width: double.infinity,
-                                  onTap: () async {
-                                    _connect(mState.result);
-                                  },
-                                  loading: state.loading,
-                                  startIcon: ImageMultiType(
-                                    url: Icons.videocam_outlined,
-                                    width: 20.0.r,
-                                    height: 20.0.r,
-                                    color: Colors.white,
-                                  ),
-                                  text: S.of(context).connect,
-                                ),
-                              ] else
-                                Expanded(child: VideoCallWidget()),
-                              if (state.result.localParticipant != null && state.result.connectionState.isConnected) ...[
-                                12.0.verticalSpace,
-                                ControlsWidget(
-                                  state.result,
-                                  state.result.localParticipant!,
-                                  onFullScreen: () {
-                                    showFullScreenDialog();
-                                  },
-                                ),
-                              ],
-                            ],
-                          ),
-                        ),
-                ),
-              ),
+              child: !widget.isOpen ? const SizedBox.shrink() : _call(context, mState.result, state),
             );
           },
         );
       },
+    );
+  }
+
+  /// The call (N20, TN6): the header (phones), the people in it, the
+  /// controls; before joining, a prompt to join.
+  Widget _call(BuildContext context, Meeting meeting, RoomInitial state) {
+    final s = S.of(context);
+    final connected = !state.result.connectionState.isDisconnected;
+    final local = state.result.localParticipant;
+    final Widget stage = connected
+        ? CallStage(columns: widget.pane ? 3 : 2)
+        : Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 360),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 72,
+                      height: 72,
+                      decoration: const BoxDecoration(color: CallColors.tile, shape: BoxShape.circle),
+                      alignment: Alignment.center,
+                      child: const DsIcon(Symbols.videocam_rounded, size: 32, color: CallColors.accent),
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      s.joinOnlineHint,
+                      textAlign: TextAlign.center,
+                      style: DsText.sub.copyWith(color: CallColors.muted),
+                    ),
+                    const SizedBox(height: 20),
+                    DsButton(
+                      label: s.connect,
+                      icon: Symbols.videocam_rounded,
+                      loading: state.loading,
+                      onPressed: state.loading ? null : () => _connect(meeting),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+    return ColoredBox(
+      color: CallColors.bg,
+      child: SafeArea(
+        top: !widget.pane,
+        bottom: true,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (!widget.pane && widget.onMinimize != null)
+              CallHeader(title: widget.title, live: widget.live, onMinimize: widget.onMinimize!),
+            Expanded(
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(widget.pane ? 20 : 12, widget.pane ? 20 : 4, widget.pane ? 20 : 12, 12),
+                child: stage,
+              ),
+            ),
+            if (local != null && state.result.connectionState.isConnected)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+                child: ControlsWidget(
+                  state.result,
+                  local,
+                  wide: widget.pane,
+                  onFullScreen: state.selectedParticipant == null ? null : showFullScreenDialog,
+                ),
+              ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -221,7 +247,7 @@ class _Temp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: context.mc.ink,
+      backgroundColor: CallColors.bg,
       body: SafeArea(
         child: SizedBox(
           height: 1.0.sh,
