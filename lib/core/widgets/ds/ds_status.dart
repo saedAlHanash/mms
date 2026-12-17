@@ -112,6 +112,8 @@ class DsTag extends StatelessWidget {
         widthFactor: 1,
         child: Text(
           label,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
           style: DsText.small.copyWith(color: fg, fontWeight: FontWeight.w600, height: 1.2),
         ),
       ),

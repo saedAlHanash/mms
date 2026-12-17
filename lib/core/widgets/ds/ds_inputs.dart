@@ -413,10 +413,10 @@ class DsOption extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
-          child: SizedBox(
-            height: 60,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 60),
             child: Padding(
-              padding: EdgeInsetsDirectional.symmetric(horizontal: selected ? 17 : 18),
+              padding: EdgeInsetsDirectional.symmetric(horizontal: selected ? 17 : 18, vertical: 8),
               child: Row(
                 children: [
                   DsRadio(selected: selected),

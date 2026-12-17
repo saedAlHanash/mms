@@ -15256,6 +15256,189 @@ class S {
       args: [],
     );
   }
+
+  /// `Open now`
+  String get voOpenNow {
+    return Intl.message('Open now', name: 'voOpenNow', desc: '', args: []);
+  }
+
+  /// `Closed`
+  String get voClosed {
+    return Intl.message('Closed', name: 'voClosed', desc: '', args: []);
+  }
+
+  /// `Drafts`
+  String get voDrafts {
+    return Intl.message('Drafts', name: 'voDrafts', desc: '', args: []);
+  }
+
+  /// `Vote`
+  String get voVote {
+    return Intl.message('Vote', name: 'voVote', desc: '', args: []);
+  }
+
+  /// `Voted`
+  String get voVoted {
+    return Intl.message('Voted', name: 'voVoted', desc: '', args: []);
+  }
+
+  /// `No votes yet`
+  String get voEmptyT {
+    return Intl.message('No votes yet', name: 'voEmptyT', desc: '', args: []);
+  }
+
+  /// `When a vote opens in this meeting, it shows up here.`
+  String get voEmptyS {
+    return Intl.message(
+      'When a vote opens in this meeting, it shows up here.',
+      name: 'voEmptyS',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Vote`
+  String get voHead {
+    return Intl.message('Vote', name: 'voHead', desc: '', args: []);
+  }
+
+  /// `Submit vote`
+  String get voSubmit {
+    return Intl.message('Submit vote', name: 'voSubmit', desc: '', args: []);
+  }
+
+  /// `Change vote`
+  String get voChange {
+    return Intl.message('Change vote', name: 'voChange', desc: '', args: []);
+  }
+
+  /// `Done`
+  String get voDone {
+    return Intl.message('Done', name: 'voDone', desc: '', args: []);
+  }
+
+  /// `Passed`
+  String get voPassed {
+    return Intl.message('Passed', name: 'voPassed', desc: '', args: []);
+  }
+
+  /// `Not passed`
+  String get voRejected {
+    return Intl.message('Not passed', name: 'voRejected', desc: '', args: []);
+  }
+
+  /// `Tied`
+  String get voTied {
+    return Intl.message('Tied', name: 'voTied', desc: '', args: []);
+  }
+
+  /// `Result`
+  String get voResult {
+    return Intl.message('Result', name: 'voResult', desc: '', args: []);
+  }
+
+  /// `You voted {option}`
+  String voYouVoted(Object option) {
+    return Intl.message(
+      'You voted $option',
+      name: 'voYouVoted',
+      desc: '',
+      args: [option],
+    );
+  }
+
+  /// `Result not published yet`
+  String get voNotPublished {
+    return Intl.message(
+      'Result not published yet',
+      name: 'voNotPublished',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Voting has ended. The result shows here once it is published.`
+  String get voNotPublishedSub {
+    return Intl.message(
+      'Voting has ended. The result shows here once it is published.',
+      name: 'voNotPublishedSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count, plural, =0{No one has voted yet} =1{1 person voted} other{{count} people voted}}`
+  String voVotedN(num count) {
+    return Intl.plural(
+      count,
+      zero: 'No one has voted yet',
+      one: '1 person voted',
+      other: '$count people voted',
+      name: 'voVotedN',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Members can see how you voted once the result is published`
+  String get voVisible {
+    return Intl.message(
+      'Members can see how you voted once the result is published',
+      name: 'voVisible',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Who voted`
+  String get voWho {
+    return Intl.message('Who voted', name: 'voWho', desc: '', args: []);
+  }
+
+  /// `The result is published · members can see this`
+  String get voWhoAll {
+    return Intl.message(
+      'The result is published · members can see this',
+      name: 'voWhoAll',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Only the chair and the secretary can see this for now`
+  String get voWhoLead {
+    return Intl.message(
+      'Only the chair and the secretary can see this for now',
+      name: 'voWhoLead',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No one voted`
+  String get voWhoNone {
+    return Intl.message('No one voted', name: 'voWhoNone', desc: '', args: []);
+  }
+
+  /// `Back to result`
+  String get voBackResult {
+    return Intl.message(
+      'Back to result',
+      name: 'voBackResult',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{name} (you)`
+  String voNameYou(Object name) {
+    return Intl.message(
+      '$name (you)',
+      name: 'voNameYou',
+      desc: '',
+      args: [name],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

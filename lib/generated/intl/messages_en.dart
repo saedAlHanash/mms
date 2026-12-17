@@ -503,26 +503,33 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m213(name) => "To ${name}";
 
-  static String m214(voted, total) => "${voted} of ${total} voted";
+  static String m214(name) => "${name} (you)";
 
-  static String m215(count) => "${count} awaiting your vote";
+  static String m215(count) =>
+      "${Intl.plural(count, zero: 'No one has voted yet', one: '1 person voted', other: '${count} people voted')}";
 
-  static String m216(time) => "Opened at ${time}";
+  static String m216(option) => "You voted ${option}";
 
-  static String m217(n) => "${n} voted";
+  static String m217(voted, total) => "${voted} of ${total} voted";
 
-  static String m218(count) => "${count} done this year";
+  static String m218(count) => "${count} awaiting your vote";
 
-  static String m219(count) => "${count} due this week";
+  static String m219(time) => "Opened at ${time}";
 
-  static String m220(count) => "${count} open";
+  static String m220(n) => "${n} voted";
 
-  static String m221(count) => "${count} overdue";
+  static String m221(count) => "${count} done this year";
 
-  static String m222(choice) =>
+  static String m222(count) => "${count} due this week";
+
+  static String m223(count) => "${count} open";
+
+  static String m224(count) => "${count} overdue";
+
+  static String m225(choice) =>
       "You voted ${choice}. You can change it until it closes.";
 
-  static String m223(choice) => "Your vote: ${choice}";
+  static String m226(choice) => "Your vote: ${choice}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -3294,6 +3301,44 @@ class MessageLookup extends MessageLookupByLibrary {
     "verify": MessageLookupByLibrary.simpleMessage("verify"),
     "version": MessageLookupByLibrary.simpleMessage("Version"),
     "viewProfile": MessageLookupByLibrary.simpleMessage("View profile"),
+    "voBackResult": MessageLookupByLibrary.simpleMessage("Back to result"),
+    "voChange": MessageLookupByLibrary.simpleMessage("Change vote"),
+    "voClosed": MessageLookupByLibrary.simpleMessage("Closed"),
+    "voDone": MessageLookupByLibrary.simpleMessage("Done"),
+    "voDrafts": MessageLookupByLibrary.simpleMessage("Drafts"),
+    "voEmptyS": MessageLookupByLibrary.simpleMessage(
+      "When a vote opens in this meeting, it shows up here.",
+    ),
+    "voEmptyT": MessageLookupByLibrary.simpleMessage("No votes yet"),
+    "voHead": MessageLookupByLibrary.simpleMessage("Vote"),
+    "voNameYou": m214,
+    "voNotPublished": MessageLookupByLibrary.simpleMessage(
+      "Result not published yet",
+    ),
+    "voNotPublishedSub": MessageLookupByLibrary.simpleMessage(
+      "Voting has ended. The result shows here once it is published.",
+    ),
+    "voOpenNow": MessageLookupByLibrary.simpleMessage("Open now"),
+    "voPassed": MessageLookupByLibrary.simpleMessage("Passed"),
+    "voRejected": MessageLookupByLibrary.simpleMessage("Not passed"),
+    "voResult": MessageLookupByLibrary.simpleMessage("Result"),
+    "voSubmit": MessageLookupByLibrary.simpleMessage("Submit vote"),
+    "voTied": MessageLookupByLibrary.simpleMessage("Tied"),
+    "voVisible": MessageLookupByLibrary.simpleMessage(
+      "Members can see how you voted once the result is published",
+    ),
+    "voVote": MessageLookupByLibrary.simpleMessage("Vote"),
+    "voVoted": MessageLookupByLibrary.simpleMessage("Voted"),
+    "voVotedN": m215,
+    "voWho": MessageLookupByLibrary.simpleMessage("Who voted"),
+    "voWhoAll": MessageLookupByLibrary.simpleMessage(
+      "The result is published · members can see this",
+    ),
+    "voWhoLead": MessageLookupByLibrary.simpleMessage(
+      "Only the chair and the secretary can see this for now",
+    ),
+    "voWhoNone": MessageLookupByLibrary.simpleMessage("No one voted"),
+    "voYouVoted": m216,
     "vote": MessageLookupByLibrary.simpleMessage("Vote"),
     "voteReason": MessageLookupByLibrary.simpleMessage("Reason"),
     "voteReasonHint": MessageLookupByLibrary.simpleMessage(
@@ -3305,8 +3350,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "voteUnit": MessageLookupByLibrary.simpleMessage("votes"),
     "voters": MessageLookupByLibrary.simpleMessage("Voters"),
     "votes": MessageLookupByLibrary.simpleMessage("Votes"),
-    "votesCount": m214,
-    "votesPending": m215,
+    "votesCount": m217,
+    "votesPending": m218,
     "votesTitle": MessageLookupByLibrary.simpleMessage("Votes"),
     "votingEnded": MessageLookupByLibrary.simpleMessage("Voting ended"),
     "vtAwaiting": MessageLookupByLibrary.simpleMessage("Awaiting You"),
@@ -3339,7 +3384,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "vtNoVoters": MessageLookupByLibrary.simpleMessage("No one chose this"),
     "vtNotYet": MessageLookupByLibrary.simpleMessage("Not open yet"),
     "vtOpen": MessageLookupByLibrary.simpleMessage("Open"),
-    "vtOpenedAt": m216,
+    "vtOpenedAt": m219,
     "vtPassed": MessageLookupByLibrary.simpleMessage("Passed"),
     "vtPolls": MessageLookupByLibrary.simpleMessage("Polls"),
     "vtPublished": MessageLookupByLibrary.simpleMessage("Published Results"),
@@ -3358,7 +3403,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "vtVote": MessageLookupByLibrary.simpleMessage("Vote"),
     "vtVoteUnit": MessageLookupByLibrary.simpleMessage("votes"),
     "vtVoted": MessageLookupByLibrary.simpleMessage("You Voted"),
-    "vtVotedN": m217,
+    "vtVotedN": m220,
     "vtVotersLoadFail": MessageLookupByLibrary.simpleMessage(
       "Couldn\'t load the voters.",
     ),
@@ -3394,12 +3439,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "Withdraw this guest suggestion?",
     ),
     "workload": MessageLookupByLibrary.simpleMessage("Workload"),
-    "workloadDoneCount": m218,
-    "workloadDueSoonCount": m219,
+    "workloadDoneCount": m221,
+    "workloadDueSoonCount": m222,
     "workloadOpen": MessageLookupByLibrary.simpleMessage("Open"),
-    "workloadOpenCount": m220,
+    "workloadOpenCount": m223,
     "workloadOverdue": MessageLookupByLibrary.simpleMessage("Overdue"),
-    "workloadOverdueCount": m221,
+    "workloadOverdueCount": m224,
     "workloadSubtitle": MessageLookupByLibrary.simpleMessage(
       "Tasks per member",
     ),
@@ -3416,7 +3461,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "you": MessageLookupByLibrary.simpleMessage("You"),
     "youApproved": MessageLookupByLibrary.simpleMessage("You approved"),
     "youRejected": MessageLookupByLibrary.simpleMessage("You rejected"),
-    "youVotedCanChange": m222,
+    "youVotedCanChange": m225,
     "yourAbsenceRequest": MessageLookupByLibrary.simpleMessage(
       "Your absence request",
     ),
@@ -3435,6 +3480,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "yourPhone": MessageLookupByLibrary.simpleMessage("Your Phone"),
     "yourReservation": MessageLookupByLibrary.simpleMessage("Your reservation"),
     "yourVote": MessageLookupByLibrary.simpleMessage("Your vote"),
-    "yourVoteIs": m223,
+    "yourVoteIs": m226,
   };
 }

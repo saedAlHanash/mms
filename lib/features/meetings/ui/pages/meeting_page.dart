@@ -138,7 +138,12 @@ class _MeetingPageState extends State<MeetingPage> with WidgetsBindingObserver {
     }
   }
 
-  void _openVotes() => context.pushNamed(RouteName.votes, extra: _meetingCubit);
+  /// The meeting's votes, or one of them straight away.
+  void _openVotes([String? pollId]) => context.pushNamed(
+    RouteName.votes,
+    queryParameters: {RouteParam.id: ?pollId},
+    extra: _meetingCubit,
+  );
 
   Future<void> _checkIn(Meeting m) async {
     final cubit = _meetingCubit;
@@ -320,7 +325,9 @@ class _MeetingPageState extends State<MeetingPage> with WidgetsBindingObserver {
               onBack: () => setState(() => _details = true),
               onVotes: () {
                 setState(() => _voteTopic = null);
-                _openVotes();
+                // Straight to the vote when only one is waiting.
+                final waiting = meetingPolls(m).where((p) => p.status == PollStatus.open && p.meOptionVote == null);
+                _openVotes(waiting.length == 1 ? waiting.first.id : null);
               },
               onCheckIn: () => _checkIn(m),
               onShowQr: () => context.pushNamed(RouteName.checkInCode, queryParameters: {RouteParam.id: m.id}),

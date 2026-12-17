@@ -393,7 +393,7 @@ final goRouter = GoRouter(
           BlocProvider(create: (_) => sl<CreateVoteCubit>()),
           BlocProvider.value(value: state.extra as MeetingCubit),
         ],
-        child: const VotesPage(),
+        child: VotesPage(pollId: state.uri.queryParameters[RouteParam.id]),
       ),
     ),
     //endregion
