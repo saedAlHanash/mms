@@ -1988,5 +1988,22 @@
   "rtCarriedN": "نُفّذ {n}",
   "rtHeldApproved": "اعتُمد {n}",
   "rtWorkload": "العبء",
-  "rtAbsences": "{n, plural, =1{غياب واحد} =2{غيابان} few{{n} غيابات} many{{n} غياباً} other{{n} غياب}}"
+  "rtAbsences": "{n, plural, =1{غياب واحد} =2{غيابان} few{{n} غيابات} many{{n} غياباً} other{{n} غياب}}",
+  "nfMarkAll": "تعليم الكل كمقروء",
+  "nfUnread": "غير مقروء",
+  "nfEmptyT": "لا جديد لديك",
+  "nfEmptyS": "ستظهر هنا التصويتات والإشارات والمحاضر والمهام الجديدة.",
+  "nfLoading": "جارٍ تحميل الإشعارات",
+  "nfErrT": "تعذّر تحميل الإشعارات",
+  "nfAll": "الكل",
+  "nfVotes": "التصويت",
+  "nfMinutes": "المحاضر",
+  "nfTasks": "المهام",
+  "nfOlder": "سابقاً",
+  "nfOpen": "فتح",
+  "nfOpenMeeting": "فتح الاجتماع",
+  "nfOpenDecision": "فتح القرار",
+  "nfOpenCommittee": "فتح اللجنة",
+  "nfOpenRecs": "فتح التوصيات",
+  "nfTitle": "الإشعارات"
 }

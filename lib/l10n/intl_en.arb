@@ -1988,5 +1988,22 @@
   "rtCarriedN": "{n} carried out",
   "rtHeldApproved": "{n} approved",
   "rtWorkload": "Workload",
-  "rtAbsences": "{n, plural, =1{1 absence} other{{n} absences}}"
+  "rtAbsences": "{n, plural, =1{1 absence} other{{n} absences}}",
+  "nfMarkAll": "Mark all as seen",
+  "nfUnread": "Unread",
+  "nfEmptyT": "You’re all caught up",
+  "nfEmptyS": "Votes, mentions, minutes and new tasks will show up here.",
+  "nfLoading": "Loading the notifications",
+  "nfErrT": "Couldn’t load the notifications",
+  "nfAll": "All",
+  "nfVotes": "Votes",
+  "nfMinutes": "Minutes",
+  "nfTasks": "Tasks",
+  "nfOlder": "Earlier",
+  "nfOpen": "Open",
+  "nfOpenMeeting": "Open the meeting",
+  "nfOpenDecision": "Open the decision",
+  "nfOpenCommittee": "Open the committee",
+  "nfOpenRecs": "Open the recommendations",
+  "nfTitle": "Notifications"
 }

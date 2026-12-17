@@ -3,8 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:mms/core/widgets/ds/ds.dart' show DsPushBanner;
-import 'package:mms/core/widgets/mc/mc.dart';
+import 'package:mms/core/widgets/ds/ds.dart';
 import 'package:mms/features/notification/data/response/notification_response.dart';
 import 'package:mms/generated/l10n.dart';
 import 'package:mms/services/firebase_service.dart';
@@ -31,21 +30,39 @@ Set<String> _keys(Map<String, dynamic> data) {
   };
 }
 
-/// The icon and colour of a notification, from the ids it carries (the
-/// push has no kind of its own).
-(IconData, McTone) notificationKind(Map<String, dynamic> data) {
+/// What a notification is about, with its icon.
+enum NotificationKind {
+  vote(Symbols.how_to_vote_rounded),
+  recommendation(Symbols.tips_and_updates_rounded),
+  mention(Symbols.alternate_email_rounded),
+  minutes(Symbols.description_rounded),
+  task(Symbols.task_alt_rounded),
+  decision(Symbols.gavel_rounded),
+  delegation(Symbols.supervisor_account_rounded),
+  reminder(Symbols.alarm_rounded),
+  meeting(Symbols.event_rounded),
+  other(Symbols.notifications_rounded);
+
+  const NotificationKind(this.icon);
+
+  final IconData icon;
+}
+
+/// The kind of a notification, from the ids it carries (the push has no kind
+/// of its own).
+NotificationKind notificationKind(Map<String, dynamic> data) {
   final k = _keys(data);
   bool has(String key) => k.contains(key.toLowerCase());
-  if (has('circulationId') || has('pollId')) return (Symbols.how_to_vote_rounded, McTone.a);
-  if (has('recommendationId')) return (Symbols.tips_and_updates_rounded, McTone.a);
-  if (has('mentionId') || has('commentId')) return (Symbols.alternate_email_rounded, McTone.a);
-  if (has('minuteId') || has('minutesId')) return (Symbols.contract_rounded, McTone.s);
-  if (has('meetingTaskId') || has('taskId')) return (Symbols.assignment_rounded, McTone.warn);
-  if (has('decisionId')) return (Symbols.approval_rounded, McTone.ok);
-  if (has('delegationId')) return (Symbols.swap_horiz_rounded, McTone.s);
-  if (has('itemId')) return (Symbols.alarm_rounded, McTone.warn);
-  if (has('meetingId')) return (Symbols.event_rounded, McTone.p);
-  return (Symbols.notifications_rounded, McTone.p);
+  if (has('circulationId') || has('pollId')) return NotificationKind.vote;
+  if (has('recommendationId')) return NotificationKind.recommendation;
+  if (has('mentionId') || has('commentId')) return NotificationKind.mention;
+  if (has('minuteId') || has('minutesId')) return NotificationKind.minutes;
+  if (has('meetingTaskId') || has('taskId')) return NotificationKind.task;
+  if (has('decisionId')) return NotificationKind.decision;
+  if (has('delegationId')) return NotificationKind.delegation;
+  if (has('itemId')) return NotificationKind.reminder;
+  if (has('meetingId')) return NotificationKind.meeting;
+  return NotificationKind.other;
 }
 
 /// What tapping a listed notification opens ('' when nothing).
@@ -76,7 +93,7 @@ class NotificationBanner {
         key: key,
         title: title,
         body: body,
-        icon: notificationKind(data).$1,
+        icon: notificationKind(data).icon,
         onTap: target.isEmpty
             ? null
             : () {

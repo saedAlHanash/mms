@@ -2621,6 +2621,33 @@ class MessageLookup extends MessageLookupByLibrary {
       "New Check Your Email For\nConfirmation Link",
     ),
     "next": MessageLookupByLibrary.simpleMessage("Next"),
+    "nfAll": MessageLookupByLibrary.simpleMessage("All"),
+    "nfEmptyS": MessageLookupByLibrary.simpleMessage(
+      "Votes, mentions, minutes and new tasks will show up here.",
+    ),
+    "nfEmptyT": MessageLookupByLibrary.simpleMessage("You’re all caught up"),
+    "nfErrT": MessageLookupByLibrary.simpleMessage(
+      "Couldn’t load the notifications",
+    ),
+    "nfLoading": MessageLookupByLibrary.simpleMessage(
+      "Loading the notifications",
+    ),
+    "nfMarkAll": MessageLookupByLibrary.simpleMessage("Mark all as seen"),
+    "nfMinutes": MessageLookupByLibrary.simpleMessage("Minutes"),
+    "nfOlder": MessageLookupByLibrary.simpleMessage("Earlier"),
+    "nfOpen": MessageLookupByLibrary.simpleMessage("Open"),
+    "nfOpenCommittee": MessageLookupByLibrary.simpleMessage(
+      "Open the committee",
+    ),
+    "nfOpenDecision": MessageLookupByLibrary.simpleMessage("Open the decision"),
+    "nfOpenMeeting": MessageLookupByLibrary.simpleMessage("Open the meeting"),
+    "nfOpenRecs": MessageLookupByLibrary.simpleMessage(
+      "Open the recommendations",
+    ),
+    "nfTasks": MessageLookupByLibrary.simpleMessage("Tasks"),
+    "nfTitle": MessageLookupByLibrary.simpleMessage("Notifications"),
+    "nfUnread": MessageLookupByLibrary.simpleMessage("Unread"),
+    "nfVotes": MessageLookupByLibrary.simpleMessage("Votes"),
     "noAgendaYet": MessageLookupByLibrary.simpleMessage(
       "The agenda hasn\'t been added yet",
     ),

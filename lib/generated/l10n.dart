@@ -16464,6 +16464,136 @@ class S {
       args: [n],
     );
   }
+
+  /// `Mark all as seen`
+  String get nfMarkAll {
+    return Intl.message(
+      'Mark all as seen',
+      name: 'nfMarkAll',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unread`
+  String get nfUnread {
+    return Intl.message('Unread', name: 'nfUnread', desc: '', args: []);
+  }
+
+  /// `You’re all caught up`
+  String get nfEmptyT {
+    return Intl.message(
+      'You’re all caught up',
+      name: 'nfEmptyT',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Votes, mentions, minutes and new tasks will show up here.`
+  String get nfEmptyS {
+    return Intl.message(
+      'Votes, mentions, minutes and new tasks will show up here.',
+      name: 'nfEmptyS',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Loading the notifications`
+  String get nfLoading {
+    return Intl.message(
+      'Loading the notifications',
+      name: 'nfLoading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Couldn’t load the notifications`
+  String get nfErrT {
+    return Intl.message(
+      'Couldn’t load the notifications',
+      name: 'nfErrT',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All`
+  String get nfAll {
+    return Intl.message('All', name: 'nfAll', desc: '', args: []);
+  }
+
+  /// `Votes`
+  String get nfVotes {
+    return Intl.message('Votes', name: 'nfVotes', desc: '', args: []);
+  }
+
+  /// `Minutes`
+  String get nfMinutes {
+    return Intl.message('Minutes', name: 'nfMinutes', desc: '', args: []);
+  }
+
+  /// `Tasks`
+  String get nfTasks {
+    return Intl.message('Tasks', name: 'nfTasks', desc: '', args: []);
+  }
+
+  /// `Earlier`
+  String get nfOlder {
+    return Intl.message('Earlier', name: 'nfOlder', desc: '', args: []);
+  }
+
+  /// `Open`
+  String get nfOpen {
+    return Intl.message('Open', name: 'nfOpen', desc: '', args: []);
+  }
+
+  /// `Open the meeting`
+  String get nfOpenMeeting {
+    return Intl.message(
+      'Open the meeting',
+      name: 'nfOpenMeeting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open the decision`
+  String get nfOpenDecision {
+    return Intl.message(
+      'Open the decision',
+      name: 'nfOpenDecision',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open the committee`
+  String get nfOpenCommittee {
+    return Intl.message(
+      'Open the committee',
+      name: 'nfOpenCommittee',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open the recommendations`
+  String get nfOpenRecs {
+    return Intl.message(
+      'Open the recommendations',
+      name: 'nfOpenRecs',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Notifications`
+  String get nfTitle {
+    return Intl.message('Notifications', name: 'nfTitle', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
