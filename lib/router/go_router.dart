@@ -286,7 +286,10 @@ final goRouter = GoRouter(
       RouteName.circulation,
       (_, state) => BlocProvider(
         create: (_) => sl<CirculationCubit>()..getData(id: state.uri.queryParameters[RouteParam.id] ?? ''),
-        child: const CirculationPage(),
+        child: CirculationPage(
+          committeeName: state.uri.queryParameters[RouteParam.name] ?? '',
+          fromList: state.uri.queryParameters['list'] == '1',
+        ),
       ),
     ),
     //endregion

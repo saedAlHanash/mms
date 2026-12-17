@@ -15865,6 +15865,206 @@ class S {
   String get rrSub {
     return Intl.message('Sub-committee', name: 'rrSub', desc: '', args: []);
   }
+
+  /// `voted outside meetings`
+  String get cnOutside {
+    return Intl.message(
+      'voted outside meetings',
+      name: 'cnOutside',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open`
+  String get cnOpen {
+    return Intl.message('Open', name: 'cnOpen', desc: '', args: []);
+  }
+
+  /// `Your vote is needed`
+  String get cnNeeds {
+    return Intl.message(
+      'Your vote is needed',
+      name: 'cnNeeds',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Closes {date}`
+  String cnCloses(Object date) {
+    return Intl.message(
+      'Closes $date',
+      name: 'cnCloses',
+      desc: '',
+      args: [date],
+    );
+  }
+
+  /// `Closes in {left}`
+  String cnClosesIn(Object left) {
+    return Intl.message(
+      'Closes in $left',
+      name: 'cnClosesIn',
+      desc: '',
+      args: [left],
+    );
+  }
+
+  /// `Closed {date}`
+  String cnClosed(Object date) {
+    return Intl.message(
+      'Closed $date',
+      name: 'cnClosed',
+      desc: '',
+      args: [date],
+    );
+  }
+
+  /// `Deadline passed {date}`
+  String cnPassedOn(Object date) {
+    return Intl.message(
+      'Deadline passed $date',
+      name: 'cnPassedOn',
+      desc: '',
+      args: [date],
+    );
+  }
+
+  /// `{date}, {time}`
+  String cnDateTime(Object date, Object time) {
+    return Intl.message(
+      '$date, $time',
+      name: 'cnDateTime',
+      desc: '',
+      args: [date, time],
+    );
+  }
+
+  /// `{left} left`
+  String cnLeft(Object left) {
+    return Intl.message('$left left', name: 'cnLeft', desc: '', args: [left]);
+  }
+
+  /// `{d}d {h}h`
+  String cnDH(Object d, Object h) {
+    return Intl.message('${d}d ${h}h', name: 'cnDH', desc: '', args: [d, h]);
+  }
+
+  /// `{h}h {m}m`
+  String cnHM(Object h, Object m) {
+    return Intl.message('${h}h ${m}m', name: 'cnHM', desc: '', args: [h, m]);
+  }
+
+  /// `{m}m`
+  String cnM(Object m) {
+    return Intl.message('${m}m', name: 'cnM', desc: '', args: [m]);
+  }
+
+  /// `When the secretary sends a decision for a vote outside a meeting, it shows here.`
+  String get cnEmptyS {
+    return Intl.message(
+      'When the secretary sends a decision for a vote outside a meeting, it shows here.',
+      name: 'cnEmptyS',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Couldn’t load decisions`
+  String get cnErrT {
+    return Intl.message(
+      'Couldn’t load decisions',
+      name: 'cnErrT',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your vote was saved`
+  String get cnSaved {
+    return Intl.message(
+      'Your vote was saved',
+      name: 'cnSaved',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You voted {choice}. You can change it until it closes.`
+  String cnYouVoted(Object choice) {
+    return Intl.message(
+      'You voted $choice. You can change it until it closes.',
+      name: 'cnYouVoted',
+      desc: '',
+      args: [choice],
+    );
+  }
+
+  /// `Back to home`
+  String get cnHome {
+    return Intl.message('Back to home', name: 'cnHome', desc: '', args: []);
+  }
+
+  /// `Change my vote`
+  String get cnChange {
+    return Intl.message('Change my vote', name: 'cnChange', desc: '', args: []);
+  }
+
+  /// `All decisions`
+  String get cnAll {
+    return Intl.message('All decisions', name: 'cnAll', desc: '', args: []);
+  }
+
+  /// `You can follow this decision, but only voting members can vote on it.`
+  String get cnNoVoter {
+    return Intl.message(
+      'You can follow this decision, but only voting members can vote on it.',
+      name: 'cnNoVoter',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Comment (optional)`
+  String get cnComment {
+    return Intl.message(
+      'Comment (optional)',
+      name: 'cnComment',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Voting hasn’t opened yet.`
+  String get cnDraft {
+    return Intl.message(
+      'Voting hasn’t opened yet.',
+      name: 'cnDraft',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This decision was withdrawn. It can’t be voted on.`
+  String get cnWithdrawn {
+    return Intl.message(
+      'This decision was withdrawn. It can’t be voted on.',
+      name: 'cnWithdrawn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Approvals hold {pct} of the voting weight`
+  String cnWeight(Object pct) {
+    return Intl.message(
+      'Approvals hold $pct of the voting weight',
+      name: 'cnWeight',
+      desc: '',
+      args: [pct],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
