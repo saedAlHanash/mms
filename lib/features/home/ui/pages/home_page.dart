@@ -4,6 +4,7 @@ import 'package:mms/features/committees/ui/pages/my_committees_page.dart';
 import 'package:mms/features/home/ui/pages/home_tab.dart';
 import 'package:mms/features/home/ui/widgets/app_shell.dart';
 import 'package:mms/features/home/ui/widgets/menu_screen.dart';
+import 'package:mms/features/home/ui/widgets/settings_screen.dart';
 import 'package:mms/features/meetings/ui/pages/calender_screen.dart';
 import 'package:mms/generated/l10n.dart';
 import 'package:mms/services/notification_open_service.dart';
@@ -17,6 +18,9 @@ abstract final class HomeTabs {
   static const count = 4;
 
   static final index = ValueNotifier<int>(home);
+
+  /// The part of the settings a tablet shows.
+  static final settingsSection = ValueNotifier(SettingsSection.profile);
 }
 
 /// The four main tabs: Home, Committees, Calendar and Settings. On a phone it
@@ -74,12 +78,15 @@ class _HomePageState extends State<HomePage> {
           children: [
             HomeTab(
               onCalendar: () => _go(HomeTabs.calendar),
-              onSettings: () => _go(HomeTabs.settings),
+              // Home sends a new member here to turn the notifications on.
+              onSettings: () {
+                HomeTabs.settingsSection.value = SettingsSection.notifications;
+                _go(HomeTabs.settings);
+              },
             ),
             const MyCommitteesPage(),
-            // Home and Calendar run their bands under the status bar; Settings keeps clear of it.
             const CalenderScreen(),
-            const SafeArea(bottom: false, child: MenuScreen()),
+            const MenuScreen(),
           ],
         ),
       ),

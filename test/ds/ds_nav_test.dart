@@ -127,7 +127,7 @@ void main() {
     );
     await tester.tap(find.text('Open'));
     await tester.pumpAndSettle();
-    expect(find.text('System'), findsOneWidget);
+    expect(find.text('Automatic'), findsOneWidget);
     await tester.tap(find.text('Dark'));
     await tester.pumpAndSettle();
     expect(AppSharedPreference.getThemeMode, ThemeMode.dark);

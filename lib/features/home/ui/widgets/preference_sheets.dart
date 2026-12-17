@@ -8,7 +8,7 @@ import 'package:mms/generated/l10n.dart';
 String themeModeLabel(S s, ThemeMode mode) => switch (mode) {
   ThemeMode.light => s.themeLight,
   ThemeMode.dark => s.themeDark,
-  ThemeMode.system => s.themeSystem,
+  ThemeMode.system => s.pfAuto,
 };
 
 /// The name of the app language, in that language.

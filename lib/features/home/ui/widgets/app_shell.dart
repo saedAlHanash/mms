@@ -6,6 +6,7 @@ import 'package:mms/core/widgets/ds/ds.dart';
 import 'package:mms/core/widgets/mc/mc_logo.dart';
 import 'package:mms/features/auth/bloc/get_me_cubit/get_me_cubit.dart';
 import 'package:mms/features/home/ui/pages/home_page.dart';
+import 'package:mms/features/home/ui/widgets/settings_screen.dart';
 import 'package:mms/features/notification/bloc/notifications_cubit/notifications_cubit.dart';
 import 'package:mms/generated/l10n.dart';
 import 'package:mms/router/go_router.dart';
@@ -174,7 +175,11 @@ class _AppShellState extends State<AppShell> {
                 label: s.navMyProfile,
                 excludeSemantics: true,
                 child: InkResponse(
-                  onTap: () => _push(RouteName.profile),
+                  // The rail's tablet shows the profile beside the settings.
+                  onTap: () {
+                    HomeTabs.settingsSection.value = SettingsSection.profile;
+                    _goTab(HomeTabs.settings);
+                  },
                   radius: 26,
                   child: Padding(
                     padding: const EdgeInsets.all(2),

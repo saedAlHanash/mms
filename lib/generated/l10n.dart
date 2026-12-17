@@ -16594,6 +16594,131 @@ class S {
   String get nfTitle {
     return Intl.message('Notifications', name: 'nfTitle', desc: '', args: []);
   }
+
+  /// `Push notifications`
+  String get pfPush {
+    return Intl.message(
+      'Push notifications',
+      name: 'pfPush',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Votes, mentions and reminders`
+  String get pfPushS {
+    return Intl.message(
+      'Votes, mentions and reminders',
+      name: 'pfPushS',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Notifications`
+  String get pfNotif {
+    return Intl.message('Notifications', name: 'pfNotif', desc: '', args: []);
+  }
+
+  /// `Terms of use and privacy`
+  String get pfTerms {
+    return Intl.message(
+      'Terms of use and privacy',
+      name: 'pfTerms',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Log out`
+  String get pfLogout {
+    return Intl.message('Log out', name: 'pfLogout', desc: '', args: []);
+  }
+
+  /// `Log out of MeetCore?`
+  String get pfOutT {
+    return Intl.message(
+      'Log out of MeetCore?',
+      name: 'pfOutT',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Automatic`
+  String get pfAuto {
+    return Intl.message('Automatic', name: 'pfAuto', desc: '', args: []);
+  }
+
+  /// `Full name`
+  String get pfName {
+    return Intl.message('Full name', name: 'pfName', desc: '', args: []);
+  }
+
+  /// `Mobile`
+  String get pfMobile {
+    return Intl.message('Mobile', name: 'pfMobile', desc: '', args: []);
+  }
+
+  /// `Work email`
+  String get pfEmail {
+    return Intl.message('Work email', name: 'pfEmail', desc: '', args: []);
+  }
+
+  /// `Date of birth`
+  String get pfBirthday {
+    return Intl.message(
+      'Date of birth',
+      name: 'pfBirthday',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Address`
+  String get pfAddress {
+    return Intl.message('Address', name: 'pfAddress', desc: '', args: []);
+  }
+
+  /// `Your organisation manages these details.`
+  String get pfLocked {
+    return Intl.message(
+      'Your organisation manages these details.',
+      name: 'pfLocked',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Change photo`
+  String get pfPhoto {
+    return Intl.message('Change photo', name: 'pfPhoto', desc: '', args: []);
+  }
+
+  /// `Save changes`
+  String get pfSave {
+    return Intl.message('Save changes', name: 'pfSave', desc: '', args: []);
+  }
+
+  /// `Profile saved`
+  String get pfSaved {
+    return Intl.message('Profile saved', name: 'pfSaved', desc: '', args: []);
+  }
+
+  /// `MeetCore · Version {v}`
+  String pfVersion(Object v) {
+    return Intl.message(
+      'MeetCore · Version $v',
+      name: 'pfVersion',
+      desc: '',
+      args: [v],
+    );
+  }
+
+  /// `Male`
+  String get pfMale {
+    return Intl.message('Male', name: 'pfMale', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
