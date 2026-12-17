@@ -205,17 +205,33 @@ class DsNumberCircle extends StatelessWidget {
 
 /// An icon-and-text line (meeting time, place…).
 class DsInfoLine extends StatelessWidget {
-  const DsInfoLine({super.key, required this.icon, required this.text, this.textDirection});
+  const DsInfoLine({super.key, required this.icon, required this.text, this.textDirection}) : small = false;
+
+  /// The muted one (`.info`), for a hint under a form or a result.
+  const DsInfoLine.small({super.key, required this.icon, required this.text}) : small = true, textDirection = null;
 
   final IconData icon;
   final String text;
 
   /// Force LTR for times and numbers if needed.
   final TextDirection? textDirection;
+  final bool small;
 
   @override
   Widget build(BuildContext context) {
     final c = context.ds;
+    if (small) {
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          DsIcon.small(icon, color: c.muted),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(text, style: DsText.sub.copyWith(color: c.muted)),
+          ),
+        ],
+      );
+    }
     return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 28),
       child: Row(

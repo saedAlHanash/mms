@@ -1,7 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-
 import 'intl/messages_all.dart';
 
 // **************************************************************************
@@ -15438,6 +15437,433 @@ class S {
       desc: '',
       args: [name],
     );
+  }
+
+  /// `held {date}`
+  String rcHeld(Object date) {
+    return Intl.message('held $date', name: 'rcHeld', desc: '', args: [date]);
+  }
+
+  /// `{type} · tap to read`
+  String rcTapToRead(Object type) {
+    return Intl.message(
+      '$type · tap to read',
+      name: 'rcTapToRead',
+      desc: '',
+      args: [type],
+    );
+  }
+
+  /// `The file isn’t ready yet`
+  String get rcNoFile {
+    return Intl.message(
+      'The file isn’t ready yet',
+      name: 'rcNoFile',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Decisions`
+  String get rcDecisions {
+    return Intl.message('Decisions', name: 'rcDecisions', desc: '', args: []);
+  }
+
+  /// `{a} of {n} approved`
+  String rcApprovedOf(Object a, Object n) {
+    return Intl.message(
+      '$a of $n approved',
+      name: 'rcApprovedOf',
+      desc: '',
+      args: [a, n],
+    );
+  }
+
+  /// `{a} of {n}`
+  String rcOfN(Object a, Object n) {
+    return Intl.message('$a of $n', name: 'rcOfN', desc: '', args: [a, n]);
+  }
+
+  /// `Approvals`
+  String get rcApprovals {
+    return Intl.message('Approvals', name: 'rcApprovals', desc: '', args: []);
+  }
+
+  /// `You approved the minutes`
+  String get rcYouApproved {
+    return Intl.message(
+      'You approved the minutes',
+      name: 'rcYouApproved',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You rejected the minutes`
+  String get rcYouRejected {
+    return Intl.message(
+      'You rejected the minutes',
+      name: 'rcYouRejected',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Minutes confirmed`
+  String get rcConfirmed {
+    return Intl.message(
+      'Minutes confirmed',
+      name: 'rcConfirmed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Approve`
+  String get rcApprove {
+    return Intl.message('Approve', name: 'rcApprove', desc: '', args: []);
+  }
+
+  /// `Change my answer`
+  String get rcChange {
+    return Intl.message(
+      'Change my answer',
+      name: 'rcChange',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reject the minutes`
+  String get rcRejectT {
+    return Intl.message(
+      'Reject the minutes',
+      name: 'rcRejectT',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The chair and the secretary will see your comment.`
+  String get rcRejectS {
+    return Intl.message(
+      'The chair and the secretary will see your comment.',
+      name: 'rcRejectS',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `What should change?`
+  String get rcRejectL {
+    return Intl.message(
+      'What should change?',
+      name: 'rcRejectL',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `For example: item 3 is missing the fee`
+  String get rcRejectH {
+    return Intl.message(
+      'For example: item 3 is missing the fee',
+      name: 'rcRejectH',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Send rejection`
+  String get rcRejectGo {
+    return Intl.message(
+      'Send rejection',
+      name: 'rcRejectGo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Approved`
+  String get rcTagApproved {
+    return Intl.message('Approved', name: 'rcTagApproved', desc: '', args: []);
+  }
+
+  /// `Rejected`
+  String get rcTagRejected {
+    return Intl.message('Rejected', name: 'rcTagRejected', desc: '', args: []);
+  }
+
+  /// `Waiting`
+  String get rcTagWaiting {
+    return Intl.message('Waiting', name: 'rcTagWaiting', desc: '', args: []);
+  }
+
+  /// `Couldn’t load the approvals`
+  String get rcLoadFail {
+    return Intl.message(
+      'Couldn’t load the approvals',
+      name: 'rcLoadFail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No minutes yet`
+  String get rcNoMinutes {
+    return Intl.message(
+      'No minutes yet',
+      name: 'rcNoMinutes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The minutes show here once the secretary shares them.`
+  String get rcNoMinutesSub {
+    return Intl.message(
+      'The minutes show here once the secretary shares them.',
+      name: 'rcNoMinutesSub',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{n, plural, =1{1 reservation} other{{n} reservations}}`
+  String rcResN(num n) {
+    return Intl.plural(
+      n,
+      one: '1 reservation',
+      other: '$n reservations',
+      name: 'rcResN',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `Reserve on this decision`
+  String get rcReserve {
+    return Intl.message(
+      'Reserve on this decision',
+      name: 'rcReserve',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Send reservation`
+  String get rcReserveGo {
+    return Intl.message(
+      'Send reservation',
+      name: 'rcReserveGo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Write your reservation`
+  String get rcReserveH {
+    return Intl.message(
+      'Write your reservation',
+      name: 'rcReserveH',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Withdraw reservation`
+  String get rcWithdraw {
+    return Intl.message(
+      'Withdraw reservation',
+      name: 'rcWithdraw',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Raise a recommendation`
+  String get rrRaise {
+    return Intl.message(
+      'Raise a recommendation',
+      name: 'rrRaise',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Received`
+  String get rrReceived {
+    return Intl.message('Received', name: 'rrReceived', desc: '', args: []);
+  }
+
+  /// `Raised`
+  String get rrRaised {
+    return Intl.message('Raised', name: 'rrRaised', desc: '', args: []);
+  }
+
+  /// `Waiting for answer`
+  String get rrWaiting {
+    return Intl.message(
+      'Waiting for answer',
+      name: 'rrWaiting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Accepted`
+  String get rrAccepted {
+    return Intl.message('Accepted', name: 'rrAccepted', desc: '', args: []);
+  }
+
+  /// `Declined`
+  String get rrDeclined {
+    return Intl.message('Declined', name: 'rrDeclined', desc: '', args: []);
+  }
+
+  /// `Nothing here yet`
+  String get rrEmptyT {
+    return Intl.message(
+      'Nothing here yet',
+      name: 'rrEmptyT',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Recommendations sent to this committee, or raised by it, will show here.`
+  String get rrEmptyS {
+    return Intl.message(
+      'Recommendations sent to this committee, or raised by it, will show here.',
+      name: 'rrEmptyS',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Couldn’t load the recommendations`
+  String get rrLoadFail {
+    return Intl.message(
+      'Couldn’t load the recommendations',
+      name: 'rrLoadFail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Recommendation`
+  String get rrOne {
+    return Intl.message('Recommendation', name: 'rrOne', desc: '', args: []);
+  }
+
+  /// `Answer recommendation`
+  String get rrAnswerHead {
+    return Intl.message(
+      'Answer recommendation',
+      name: 'rrAnswerHead',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Committee answer`
+  String get rrAnswer {
+    return Intl.message(
+      'Committee answer',
+      name: 'rrAnswer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Accept`
+  String get rrAccept {
+    return Intl.message('Accept', name: 'rrAccept', desc: '', args: []);
+  }
+
+  /// `Decline`
+  String get rrDecline {
+    return Intl.message('Decline', name: 'rrDecline', desc: '', args: []);
+  }
+
+  /// `Note to {name} (optional)`
+  String rrNote(Object name) {
+    return Intl.message(
+      'Note to $name (optional)',
+      name: 'rrNote',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Add a short note`
+  String get rrNoteHint {
+    return Intl.message(
+      'Add a short note',
+      name: 'rrNoteHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Send answer`
+  String get rrSendAnswer {
+    return Intl.message(
+      'Send answer',
+      name: 'rrSendAnswer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Send to`
+  String get rrTo {
+    return Intl.message('Send to', name: 'rrTo', desc: '', args: []);
+  }
+
+  /// `Recommendation text (optional)`
+  String get rrText {
+    return Intl.message(
+      'Recommendation text (optional)',
+      name: 'rrText',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Send recommendation`
+  String get rrSend {
+    return Intl.message(
+      'Send recommendation',
+      name: 'rrSend',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Withdraw recommendation`
+  String get rrWithdraw {
+    return Intl.message(
+      'Withdraw recommendation',
+      name: 'rrWithdraw',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Related committees`
+  String get rrRelated {
+    return Intl.message(
+      'Related committees',
+      name: 'rrRelated',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sub-committee`
+  String get rrSub {
+    return Intl.message('Sub-committee', name: 'rrSub', desc: '', args: []);
   }
 }
 

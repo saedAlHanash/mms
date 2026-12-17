@@ -438,7 +438,7 @@ class _VotesScreenState extends State<VotesScreen> {
       else
         DsCard(padding: const EdgeInsets.all(20), child: _bars(context, e)),
       const SizedBox(height: 24),
-      _InfoLine(icon: Symbols.groups_rounded, text: s.voVotedN(e.votes)),
+      DsInfoLine.small(icon: Symbols.groups_rounded, text: s.voVotedN(e.votes)),
     ];
   }
 
@@ -642,7 +642,7 @@ class _VotesScreenState extends State<VotesScreen> {
           const SizedBox(height: 18),
           _bars(context, e),
           const SizedBox(height: 18),
-          _InfoLine(icon: Symbols.groups_rounded, text: s.voVotedN(e.votes)),
+          DsInfoLine.small(icon: Symbols.groups_rounded, text: s.voVotedN(e.votes)),
         ],
       ),
     );
@@ -788,10 +788,10 @@ class _BallotState extends State<_Ballot> {
           DsTextArea(label: s.vtReason, hint: s.vtReasonHint, controller: _reason, maxLength: 500),
         ],
         const SizedBox(height: 24),
-        _InfoLine(icon: Symbols.visibility_rounded, text: s.voVisible),
+        DsInfoLine.small(icon: Symbols.visibility_rounded, text: s.voVisible),
         if (recorded) ...[
           const SizedBox(height: 10),
-          _InfoLine(icon: Symbols.edit_rounded, text: s.vtEditHint),
+          DsInfoLine.small(icon: Symbols.edit_rounded, text: s.vtEditHint),
         ],
       ],
     );
@@ -803,29 +803,6 @@ class _BallotState extends State<_Ballot> {
     return DefaultTextStyle.merge(
       style: TextStyle(color: c.ink),
       child: widget.builder(context, fields, submit, recorded),
-    );
-  }
-}
-
-/// A muted line with a small icon (`.info`).
-class _InfoLine extends StatelessWidget {
-  const _InfoLine({required this.icon, required this.text});
-
-  final IconData icon;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.ds;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        DsIcon.small(icon, color: c.muted),
-        const SizedBox(width: 10),
-        Expanded(
-          child: Text(text, style: DsText.sub.copyWith(color: c.muted)),
-        ),
-      ],
     );
   }
 }

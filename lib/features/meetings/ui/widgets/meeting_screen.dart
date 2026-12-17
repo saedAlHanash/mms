@@ -11,9 +11,8 @@ import 'package:mms/features/meetings/ui/widgets/meeting_view.dart';
 import 'package:mms/generated/l10n.dart';
 
 /// The parts of a meeting that open in place of its sections: an agenda
-/// item, the minutes and decisions, the lead's tools, agenda proposals, the
-/// discussions and the quorum.
-enum MeetingPartKind { item, records, tools, requests, discussions, quorum }
+/// item, the lead's tools, agenda proposals, the discussions and the quorum.
+enum MeetingPartKind { item, tools, requests, discussions, quorum }
 
 class MeetingPart {
   const MeetingPart(this.kind, {this.agenda, this.number = ''});
@@ -76,7 +75,7 @@ class MeetingScreen extends StatefulWidget {
     this.showTools = false,
     this.showQuorum = false,
     this.showRequests = false,
-    this.showRecords = false,
+    this.recordsBuilder,
     this.checkedInAt,
     this.canCheckIn = false,
     this.canJoin = false,
@@ -111,7 +110,10 @@ class MeetingScreen extends StatefulWidget {
   final bool showTools;
   final bool showQuorum;
   final bool showRequests;
-  final bool showRecords;
+
+  /// The minutes and decisions, a screen of its own over the meeting (null
+  /// when there are none yet); [onBack] returns to the meeting.
+  final Widget Function(BuildContext context, VoidCallback onBack)? recordsBuilder;
   final DateTime? checkedInAt;
   final bool canCheckIn;
   final bool canJoin;
@@ -126,6 +128,9 @@ class _MeetingScreenState extends State<MeetingScreen> {
   _Tab _tab = _Tab.agenda;
   MeetingPart? _part;
 
+  /// The minutes and decisions are open.
+  bool _records = false;
+
   Meeting get m => widget.meeting;
 
   DateTime get _now => widget.now ?? DateTime.now();
@@ -134,7 +139,12 @@ class _MeetingScreenState extends State<MeetingScreen> {
 
   void _close() => setState(() => _part = null);
 
+  void _openRecords() => setState(() => _records = true);
+
+  void _closeRecords() => setState(() => _records = false);
+
   Future<void> _back() async {
+    if (_records) return _closeRecords();
     if (_part != null) return _close();
     if (await widget.actions.onLeave?.call() ?? false) return;
     if (mounted) Navigator.of(context).pop();
@@ -144,7 +154,6 @@ class _MeetingScreenState extends State<MeetingScreen> {
     final s = S.of(context);
     return switch (part.kind) {
       MeetingPartKind.item => s.mgItemN(part.number),
-      MeetingPartKind.records => s.mgRecords,
       MeetingPartKind.tools => s.mgTools,
       MeetingPartKind.requests => s.mgRequests,
       MeetingPartKind.discussions => s.mgDiscussions,
@@ -155,17 +164,20 @@ class _MeetingScreenState extends State<MeetingScreen> {
   @override
   Widget build(BuildContext context) {
     final wide = DsLayout.isWide(context);
+    final records = _records ? widget.recordsBuilder : null;
     return PopScope(
-      canPop: _part == null && !widget.leaveBlocked,
+      canPop: records == null && _part == null && !widget.leaveBlocked,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _back();
       },
-      child: Scaffold(
-        backgroundColor: context.ds.bg,
-        appBar: wide ? null : _phoneTop(context),
-        body: wide ? _tablet(context) : _phone(context),
-        bottomNavigationBar: wide || _part != null ? null : _bar(context, wide: false),
-      ),
+      child: records != null
+          ? records(context, _closeRecords)
+          : Scaffold(
+              backgroundColor: context.ds.bg,
+              appBar: wide ? null : _phoneTop(context),
+              body: wide ? _tablet(context) : _phone(context),
+              bottomNavigationBar: wide || _part != null ? null : _bar(context, wide: false),
+            ),
     );
   }
 
@@ -499,11 +511,11 @@ class _MeetingScreenState extends State<MeetingScreen> {
           badge: waiting,
           onTap: widget.actions.onVotes!,
         ),
-      if (widget.showRecords && !meetingIsDone(m))
+      if (widget.recordsBuilder != null && !meetingIsDone(m))
         CommitteeRow(
           icon: Symbols.gavel_rounded,
           label: s.mgRecords,
-          onTap: () => _open(const MeetingPart(MeetingPartKind.records)),
+          onTap: _openRecords,
         ),
       if (widget.showRequests)
         CommitteeRow(
@@ -539,11 +551,11 @@ class _MeetingScreenState extends State<MeetingScreen> {
     if (widget.dock != null) return null;
     final Widget? body;
     if (meetingIsDone(m)) {
-      body = widget.showRecords
+      body = widget.recordsBuilder != null
           ? DsButton(
               label: s.mgRecords,
               icon: Symbols.gavel_rounded,
-              onPressed: () => _open(const MeetingPart(MeetingPartKind.records)),
+              onPressed: _openRecords,
             )
           : null;
     } else if (m.status == MeetingStatus.canceled || m.status == MeetingStatus.postponed) {

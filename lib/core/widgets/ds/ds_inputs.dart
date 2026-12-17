@@ -146,7 +146,8 @@ class DsTextArea extends StatelessWidget {
   }
 }
 
-/// A 52-high select box: icon, value, chevron. Opens a picker on tap.
+/// A 52-high select box: icon, value, chevron. Opens a picker on tap; without
+/// [onTap] it only shows the value.
 class DsSelectBox extends StatelessWidget {
   const DsSelectBox({super.key, required this.value, this.label, this.icon, this.onTap, this.placeholder = false});
 
@@ -185,21 +186,21 @@ class DsSelectBox extends StatelessWidget {
                     style: DsText.body.copyWith(color: placeholder ? c.faint : c.ink),
                   ),
                 ),
-                DsIcon(Symbols.expand_more_rounded, color: c.muted),
+                if (onTap != null) DsIcon(Symbols.expand_more_rounded, color: c.muted),
               ],
             ),
           ),
         ),
       ),
     );
-    if (label == null) return Semantics(button: true, child: box);
+    if (label == null) return Semantics(button: onTap != null, child: box);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
         DsLabel(label!),
         const SizedBox(height: 8),
-        Semantics(button: true, label: label, child: box),
+        Semantics(button: onTap != null, label: label, child: box),
       ],
     );
   }

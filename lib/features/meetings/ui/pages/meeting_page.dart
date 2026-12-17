@@ -21,7 +21,7 @@ import 'package:mms/features/agendas/ui/widgets/comment_btn.dart';
 import 'package:mms/features/check_in/ui/widgets/check_in_card.dart';
 import 'package:mms/features/check_in/ui/widgets/check_in_code_entry.dart';
 import 'package:mms/features/committees/bloc/my_committees_cubit/my_committees_cubit.dart';
-import 'package:mms/features/decision/ui/widgets/decisions_section.dart';
+import 'package:mms/features/decision/bloc/decision_reservation_cubit/decision_reservation_cubit.dart';
 import 'package:mms/features/hall_service/bloc/hall_services_cubit/hall_services_cubit.dart';
 import 'package:mms/features/hall_service/ui/widgets/hall_services_section.dart';
 import 'package:mms/features/home/ui/widgets/home_data.dart';
@@ -39,7 +39,7 @@ import 'package:mms/features/meetings/ui/widgets/discussions_tree.dart';
 import 'package:mms/features/meetings/ui/widgets/meeting_screen.dart';
 import 'package:mms/features/meetings/ui/widgets/meeting_view.dart';
 import 'package:mms/features/minutes/bloc/minutes_cubit/minutes_cubit.dart';
-import 'package:mms/features/minutes/ui/widgets/minutes_section.dart';
+import 'package:mms/features/minutes/ui/widgets/records_screen.dart';
 import 'package:mms/features/quorum/bloc/quorum_cubit/quorum_cubit.dart';
 import 'package:mms/features/quorum/ui/widgets/quorum_card.dart';
 import 'package:mms/features/room/bloc/room_cubit/room_cubit.dart';
@@ -88,7 +88,7 @@ class _MeetingPageState extends State<MeetingPage> with WidgetsBindingObserver {
     if (HallServicesSection.showsFor(meeting)) {
       context.read<HallServicesCubit>().getData(meetingId: meeting.id, hallId: meeting.hallId);
     }
-    if (MinutesSection.showsFor(meeting)) {
+    if (RecordsScreen.hasMinutes(meeting)) {
       context.read<MinutesCubit>().getData(
         minuteId: meeting.minutes.effectiveId,
         isLead: meeting.callerMembershipType?.isLead ?? false,
@@ -255,7 +255,7 @@ class _MeetingPageState extends State<MeetingPage> with WidgetsBindingObserver {
       showTools: tools,
       toolsBadge: tools ? toolsBadge : 0,
       showQuorum: QuorumCard.showsFor(m) && !done,
-      showRecords: DecisionsSection.showsFor(m) || MinutesSection.showsFor(m),
+      recordsBuilder: RecordsScreen.showsFor(m) ? (context, onBack) => _records(context, m, onBack) : null,
       checkedInAt: me?.checkedInAt,
       canCheckIn: CheckInCard.showsFor(m),
       canJoin: joinable,
@@ -357,6 +357,37 @@ class _MeetingPageState extends State<MeetingPage> with WidgetsBindingObserver {
     );
   }
 
+  /// The minutes (approve, reject) and the decisions (reserve, withdraw).
+  Widget _records(BuildContext context, Meeting m, VoidCallback onBack) {
+    final minutes = context.read<MinutesCubit>();
+    final decisions = context.read<DecisionReservationCubit>();
+
+    Future<bool> reload(Future<bool> saved) async {
+      if (!await saved) return false;
+      if (mounted) _meetingCubit.getData(newData: true);
+      return true;
+    }
+
+    return BlocBuilder<MinutesCubit, MinutesInitial>(
+      builder: (context, state) => BlocBuilder<DecisionReservationCubit, DecisionReservationInitial>(
+        builder: (context, reservation) => RecordsScreen(
+          meeting: m,
+          minutes: state,
+          busyDecisionId: reservation.busyId,
+          onBack: onBack,
+          onRefresh: () => _meetingCubit.getData(newData: true),
+          actions: RecordsActions(
+            onApprove: () => minutes.answer(isApproved: true),
+            onReject: (reason) => minutes.answer(isApproved: false, reason: reason),
+            onReserve: (d, reason) => reload(decisions.reserve(d.id, reason: reason)),
+            onWithdraw: (d) => reload(decisions.withdraw(d.id)),
+            onOpenFile: LauncherHelper.openPage,
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _part(BuildContext context, Meeting m, MeetingPart part) {
     final s = S.of(context);
     Widget empty(IconData icon, String title) => DsCard(
@@ -369,13 +400,6 @@ class _MeetingPageState extends State<MeetingPage> with WidgetsBindingObserver {
           number: part.number,
           canDeclare: m.status != MeetingStatus.archived && m.status != MeetingStatus.canceled,
         );
-      case MeetingPartKind.records:
-        final parts = [
-          if (DecisionsSection.showsFor(m)) DecisionsSection(meeting: m),
-          if (MinutesSection.showsFor(m)) MinutesSection(meeting: m),
-        ];
-        if (parts.isEmpty) return empty(Symbols.gavel_rounded, s.mgNoRecords);
-        return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: parts);
       case MeetingPartKind.tools:
         final parts = [
           if (CheckInCodeEntry.showsFor(m)) CheckInCodeEntry(meeting: m),

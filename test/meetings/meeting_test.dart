@@ -119,7 +119,9 @@ Widget _app({
       committee: _committee,
       now: _now,
       quorumMet: quorumMet,
-      showRecords: m.status == MeetingStatus.completed,
+      recordsBuilder: m.status == MeetingStatus.completed
+          ? (_, onBack) => TextButton(onPressed: onBack, child: const Text('records'))
+          : null,
       showTools: lead,
       toolsBadge: lead ? 2 : 0,
       checkedInAt: m.attendeesList.where((e) => e.partyId == 'me').firstOrNull?.checkedInAt,
@@ -311,7 +313,10 @@ void main() {
     expect(find.text('Join online'), findsNothing);
     await tester.tap(find.text('Minutes and decisions'));
     await tester.pump();
-    expect(find.text('part:records'), findsOneWidget);
+    expect(find.text('records'), findsOneWidget);
+    await tester.tap(find.text('records'));
+    await tester.pump();
+    expect(find.text('records'), findsNothing);
   });
 
   testWidgets('phone: a canceled meeting has no actions', (tester) async {

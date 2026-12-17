@@ -117,7 +117,10 @@ class DsButton extends StatelessWidget {
         if (loading || icon != null) const SizedBox(width: 8),
         // Shrinks a little rather than cut the label in a narrow button.
         Flexible(
-          child: FittedBox(fit: BoxFit.scaleDown, child: Text(label, style: text, maxLines: 1)),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(label, style: text, maxLines: 1),
+          ),
         ),
       ],
     );
@@ -258,7 +261,9 @@ class DsLink extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (icon != null) ...[DsIcon.small(icon!, color: c.primary), const SizedBox(width: 6)],
-              Text(label, style: DsText.link.copyWith(color: c.primary)),
+              Flexible(
+                child: Text(label, style: DsText.link.copyWith(color: c.primary)),
+              ),
             ],
           ),
         ),
