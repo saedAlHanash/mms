@@ -16065,6 +16065,405 @@ class S {
       args: [pct],
     );
   }
+
+  /// `Committee reports`
+  String get rtTitle {
+    return Intl.message(
+      'Committee reports',
+      name: 'rtTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose the year`
+  String get rtPickYear {
+    return Intl.message(
+      'Choose the year',
+      name: 'rtPickYear',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Attendance`
+  String get rtAttendance {
+    return Intl.message('Attendance', name: 'rtAttendance', desc: '', args: []);
+  }
+
+  /// `Annual`
+  String get rtAnnual {
+    return Intl.message('Annual', name: 'rtAnnual', desc: '', args: []);
+  }
+
+  /// `meetings attended in {year}`
+  String rtAttended(Object year) {
+    return Intl.message(
+      'meetings attended in $year',
+      name: 'rtAttended',
+      desc: '',
+      args: [year],
+    );
+  }
+
+  /// `within the absence limit`
+  String get rtWithin {
+    return Intl.message(
+      'within the absence limit',
+      name: 'rtWithin',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `near the absence limit`
+  String get rtNear {
+    return Intl.message(
+      'near the absence limit',
+      name: 'rtNear',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `over the absence limit`
+  String get rtOver {
+    return Intl.message(
+      'over the absence limit',
+      name: 'rtOver',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Absent`
+  String get rtMissed {
+    return Intl.message('Absent', name: 'rtMissed', desc: '', args: []);
+  }
+
+  /// `No meetings yet`
+  String get rtNoMeetingsT {
+    return Intl.message(
+      'No meetings yet',
+      name: 'rtNoMeetingsT',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your attendance shows here after the first meeting of the year.`
+  String get rtNoMeetingsS {
+    return Intl.message(
+      'Your attendance shows here after the first meeting of the year.',
+      name: 'rtNoMeetingsS',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `average attendance`
+  String get rtAvg {
+    return Intl.message(
+      'average attendance',
+      name: 'rtAvg',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `at or near the absence limit`
+  String get rtRisk {
+    return Intl.message(
+      'at or near the absence limit',
+      name: 'rtRisk',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `meetings held`
+  String get rtHeld {
+    return Intl.message('meetings held', name: 'rtHeld', desc: '', args: []);
+  }
+
+  /// `scheduled`
+  String get rtScheduled {
+    return Intl.message('scheduled', name: 'rtScheduled', desc: '', args: []);
+  }
+
+  /// `Absence limit: {limit}`
+  String rtLimitIs(Object limit) {
+    return Intl.message(
+      'Absence limit: $limit',
+      name: 'rtLimitIs',
+      desc: '',
+      args: [limit],
+    );
+  }
+
+  /// `{n} a year`
+  String rtPerYear(Object n) {
+    return Intl.message('$n a year', name: 'rtPerYear', desc: '', args: [n]);
+  }
+
+  /// `{n} in a row`
+  String rtInRow(Object n) {
+    return Intl.message('$n in a row', name: 'rtInRow', desc: '', args: [n]);
+  }
+
+  /// `{name} missed {a} of {n} meetings.`
+  String rtRiskOne(Object name, Object a, Object n) {
+    return Intl.message(
+      '$name missed $a of $n meetings.',
+      name: 'rtRiskOne',
+      desc: '',
+      args: [name, a, n],
+    );
+  }
+
+  /// `{n, plural, =1{1 member is at or near the absence limit.} other{{n} members are at or near the absence limit.}}`
+  String rtRiskMany(num n) {
+    return Intl.plural(
+      n,
+      one: '1 member is at or near the absence limit.',
+      other: '$n members are at or near the absence limit.',
+      name: 'rtRiskMany',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `Meetings in {year}`
+  String rtMeetingsIn(Object year) {
+    return Intl.message(
+      'Meetings in $year',
+      name: 'rtMeetingsIn',
+      desc: '',
+      args: [year],
+    );
+  }
+
+  /// `{n} held`
+  String rtHeldN(Object n) {
+    return Intl.message('$n held', name: 'rtHeldN', desc: '', args: [n]);
+  }
+
+  /// `{n} scheduled`
+  String rtScheduledN(Object n) {
+    return Intl.message(
+      '$n scheduled',
+      name: 'rtScheduledN',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `minimum {n}`
+  String rtMinN(Object n) {
+    return Intl.message('minimum $n', name: 'rtMinN', desc: '', args: [n]);
+  }
+
+  /// `{n} more needed`
+  String rtMissingN(Object n) {
+    return Intl.message(
+      '$n more needed',
+      name: 'rtMissingN',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `Attendance by member`
+  String get rtByMember {
+    return Intl.message(
+      'Attendance by member',
+      name: 'rtByMember',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Attendance by meeting`
+  String get rtByMeeting {
+    return Intl.message(
+      'Attendance by meeting',
+      name: 'rtByMeeting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `open tasks`
+  String get rtOpen {
+    return Intl.message('open tasks', name: 'rtOpen', desc: '', args: []);
+  }
+
+  /// `overdue`
+  String get rtOverdue {
+    return Intl.message('overdue', name: 'rtOverdue', desc: '', args: []);
+  }
+
+  /// `done this year`
+  String get rtDone {
+    return Intl.message('done this year', name: 'rtDone', desc: '', args: []);
+  }
+
+  /// `with no owner`
+  String get rtNoOwner {
+    return Intl.message('with no owner', name: 'rtNoOwner', desc: '', args: []);
+  }
+
+  /// `Open tasks with no owner: {n}`
+  String rtNoOwnerN(Object n) {
+    return Intl.message(
+      'Open tasks with no owner: $n',
+      name: 'rtNoOwnerN',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `{n} overdue`
+  String rtOverdueN(Object n) {
+    return Intl.message('$n overdue', name: 'rtOverdueN', desc: '', args: [n]);
+  }
+
+  /// `{n} due this week`
+  String rtSoonN(Object n) {
+    return Intl.message(
+      '$n due this week',
+      name: 'rtSoonN',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `Done this year: {n}`
+  String rtDoneN(Object n) {
+    return Intl.message(
+      'Done this year: $n',
+      name: 'rtDoneN',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `Was due {date}`
+  String rtWasDue(Object date) {
+    return Intl.message(
+      'Was due $date',
+      name: 'rtWasDue',
+      desc: '',
+      args: [date],
+    );
+  }
+
+  /// `Due {date}`
+  String rtDue(Object date) {
+    return Intl.message('Due $date', name: 'rtDue', desc: '', args: [date]);
+  }
+
+  /// `Overdue`
+  String get rtLate {
+    return Intl.message('Overdue', name: 'rtLate', desc: '', args: []);
+  }
+
+  /// `No tasks for you`
+  String get rtNoTasksT {
+    return Intl.message(
+      'No tasks for you',
+      name: 'rtNoTasksT',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tasks given to you in meetings show here with their due dates.`
+  String get rtNoTasksS {
+    return Intl.message(
+      'Tasks given to you in meetings show here with their due dates.',
+      name: 'rtNoTasksS',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Couldn’t load the tasks`
+  String get rtTasksFail {
+    return Intl.message(
+      'Couldn’t load the tasks',
+      name: 'rtTasksFail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `decisions made`
+  String get rtDecisions {
+    return Intl.message(
+      'decisions made',
+      name: 'rtDecisions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `approved by circulation`
+  String get rtCircs {
+    return Intl.message(
+      'approved by circulation',
+      name: 'rtCircs',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `of decisions carried out`
+  String get rtCarried {
+    return Intl.message(
+      'of decisions carried out',
+      name: 'rtCarried',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{n} carried out`
+  String rtCarriedN(Object n) {
+    return Intl.message(
+      '$n carried out',
+      name: 'rtCarriedN',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `{n} approved`
+  String rtHeldApproved(Object n) {
+    return Intl.message(
+      '$n approved',
+      name: 'rtHeldApproved',
+      desc: '',
+      args: [n],
+    );
+  }
+
+  /// `Workload`
+  String get rtWorkload {
+    return Intl.message('Workload', name: 'rtWorkload', desc: '', args: []);
+  }
+
+  /// `{n, plural, =1{1 absence} other{{n} absences}}`
+  String rtAbsences(num n) {
+    return Intl.plural(
+      n,
+      one: '1 absence',
+      other: '$n absences',
+      name: 'rtAbsences',
+      desc: '',
+      args: [n],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

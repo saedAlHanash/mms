@@ -40,14 +40,16 @@ abstract final class CommitteeNav {
   static void info(BuildContext context, Committee c) =>
       Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => CommitteeInfoPage(committee: c)));
 
-  static void compliance(BuildContext context, Committee c) =>
-      context.pushNamed(RouteName.compliance, queryParameters: _q(c));
+  static void _reports(BuildContext context, Committee c, String route) => context.pushNamed(
+    route,
+    queryParameters: {..._q(c), 'lead': c.member.membershipType.isLead ? '1' : '0'},
+  );
 
-  static void workload(BuildContext context, Committee c) =>
-      context.pushNamed(RouteName.workload, queryParameters: _q(c));
+  static void compliance(BuildContext context, Committee c) => _reports(context, c, RouteName.compliance);
 
-  static void annualReport(BuildContext context, Committee c) =>
-      context.pushNamed(RouteName.annualReport, queryParameters: _q(c));
+  static void workload(BuildContext context, Committee c) => _reports(context, c, RouteName.workload);
+
+  static void annualReport(BuildContext context, Committee c) => _reports(context, c, RouteName.annualReport);
 
   /// Leads, and a delegate with the Decisions area, answer recommendations.
   static void recommendations(BuildContext context, Committee c) {
@@ -67,37 +69,6 @@ abstract final class CommitteeNav {
       MaterialPageRoute<void>(
         settings: const RouteSettings(name: delegationRoute),
         builder: (_) => BlocProvider.value(value: cubit, child: page),
-      ),
-    );
-  }
-
-  /// A member's reports: their attendance and the workload.
-  static void myReports(BuildContext context, Committee c) {
-    final s = S.of(context);
-    showDsSheet<void>(
-      context: context,
-      title: s.cmMyReports,
-      builder: (sheet) => DsRowGroup(
-        children: [
-          DsListRow(
-            icon: Symbols.fact_check_rounded,
-            title: s.cmMyAttendanceTitle,
-            subtitle: s.cmMyAttendanceSub,
-            onTap: () {
-              Navigator.pop(sheet);
-              compliance(context, c);
-            },
-          ),
-          DsListRow(
-            icon: Symbols.work_rounded,
-            title: s.cmWorkload,
-            subtitle: s.cmWorkloadSub,
-            onTap: () {
-              Navigator.pop(sheet);
-              workload(context, c);
-            },
-          ),
-        ],
       ),
     );
   }
@@ -357,7 +328,7 @@ class CommitteeRows extends StatelessWidget {
               CommitteeRow(
                 icon: Symbols.bar_chart_rounded,
                 label: withMembers ? s.cmMyReports : s.cmReports,
-                onTap: () => CommitteeNav.myReports(context, committee),
+                onTap: () => CommitteeNav.compliance(context, committee),
               ),
           ],
         ),

@@ -2,17 +2,14 @@ import 'package:flutter/foundation.dart';
 import 'package:mms/core/widgets/ds/ds_gallery_page.dart';
 import 'package:mms/core/widgets/mc/mc_preview_page.dart';
 import 'package:mms/features/annual_report/bloc/annual_report_cubit/annual_report_cubit.dart';
-import 'package:mms/features/annual_report/ui/pages/annual_report_page.dart';
 import 'package:mms/features/decision/bloc/decision_reservation_cubit/decision_reservation_cubit.dart';
 import 'package:mms/features/compliance/bloc/compliance_cubit/compliance_cubit.dart';
-import 'package:mms/features/compliance/ui/pages/compliance_page.dart';
 import 'package:mms/features/minutes/bloc/minutes_cubit/minutes_cubit.dart';
 import 'package:mms/features/absence/bloc/absence_review_cubit/absence_review_cubit.dart';
 import 'package:mms/features/agenda_request/bloc/review_agenda_requests_cubit/review_agenda_requests_cubit.dart';
 import 'package:mms/features/workload/bloc/workload_cubit/workload_cubit.dart';
 import 'package:mms/features/sub_committee/bloc/recommendations_cubit/recommendations_cubit.dart';
 import 'package:mms/features/hall_service/bloc/hall_services_cubit/hall_services_cubit.dart';
-import 'package:mms/features/workload/ui/pages/workload_page.dart';
 import 'package:mms/features/sub_committee/ui/pages/recommendations_page.dart';
 import 'package:mms/features/delegation/bloc/delegations_cubit/delegations_cubit.dart';
 import 'package:mms/features/quorum/bloc/quorum_cubit/quorum_cubit.dart';
@@ -56,6 +53,8 @@ import 'package:mms/features/home/ui/pages/home_page.dart';
 import 'package:mms/features/meeting_hub/bloc/meeting_hub_cubit/meeting_hub_cubit.dart';
 import 'package:mms/features/agenda_request/bloc/my_agenda_requests_cubit/my_agenda_requests_cubit.dart';
 import 'package:mms/features/circulation/bloc/circulation_cubit/circulation_cubit.dart';
+import 'package:mms/features/committees/ui/pages/reports_page.dart';
+import 'package:mms/features/committees/ui/widgets/reports_screen.dart';
 import 'package:mms/features/circulation/bloc/circulations_cubit/circulations_cubit.dart';
 import 'package:mms/features/circulation/ui/pages/circulation_page.dart';
 import 'package:mms/features/circulation/ui/pages/circulations_page.dart';
@@ -246,27 +245,27 @@ final goRouter = GoRouter(
         child: const CommitteePage(),
       ),
     ),
-    _route(
-      RouteName.annualReport,
-      (_, state) => BlocProvider(
-        create: (_) => sl<AnnualReportCubit>()..getData(committeeId: state.uri.queryParameters[RouteParam.id] ?? ''),
-        child: AnnualReportPage(committeeName: state.uri.queryParameters[RouteParam.name] ?? ''),
-      ),
-    ),
-    _route(
-      RouteName.compliance,
-      (_, state) => BlocProvider(
-        create: (_) => sl<ComplianceCubit>()..getData(committeeId: state.uri.queryParameters[RouteParam.id] ?? ''),
-        child: CompliancePage(committeeName: state.uri.queryParameters[RouteParam.name] ?? ''),
-      ),
-    ),
-    _route(
-      RouteName.workload,
-      (_, state) => BlocProvider(
-        create: (_) => sl<WorkloadCubit>()..getData(committeeId: state.uri.queryParameters[RouteParam.id] ?? ''),
-        child: WorkloadPage(committeeName: state.uri.queryParameters[RouteParam.name] ?? ''),
-      ),
-    ),
+    for (final (name, tab) in const [
+      (RouteName.annualReport, ReportTab.annual),
+      (RouteName.compliance, ReportTab.attendance),
+      (RouteName.workload, ReportTab.workload),
+    ])
+      _route(name, (_, state) {
+        final id = state.uri.queryParameters[RouteParam.id] ?? '';
+        return MultiBlocProvider(
+          providers: [
+            BlocProvider(create: (_) => sl<ComplianceCubit>()..getData(committeeId: id)),
+            BlocProvider(create: (_) => sl<WorkloadCubit>()..getData(committeeId: id)),
+            // Read (so asked for) only for the leads.
+            BlocProvider(create: (_) => sl<AnnualReportCubit>()..getData(committeeId: id)),
+          ],
+          child: ReportsPage(
+            tab: tab,
+            lead: state.uri.queryParameters['lead'] == '1',
+            committeeName: state.uri.queryParameters[RouteParam.name] ?? '',
+          ),
+        );
+      }),
     _route(
       RouteName.recommendations,
       (_, state) => BlocProvider(
